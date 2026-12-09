@@ -9,6 +9,7 @@ const env = {
   jwtRefreshSecret: process.env.JWT_REFRESH_SECRET,
   accessTokenExpiry: process.env.ACCESS_TOKEN_EXPIRY || '15m',
   refreshTokenExpiry: process.env.REFRESH_TOKEN_EXPIRY || '7d',
+  passwordResetTokenExpiry: process.env.PASSWORD_RESET_TOKEN_EXPIRY || '15m',
   logLevel: process.env.LOG_LEVEL || 'info',
 };
 

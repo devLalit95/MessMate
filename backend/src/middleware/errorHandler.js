@@ -9,7 +9,7 @@ export function notFoundHandler(req, res) {
   });
 }
 
-export function errorHandler(error, req, res, next) {
+export function errorHandler(error, req, res, _next) {
   const statusCode = error.statusCode || 500;
 
   logger.error(error.message, {

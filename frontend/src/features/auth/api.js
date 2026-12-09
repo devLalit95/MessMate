@@ -1,0 +1,92 @@
+import axios from 'axios';
+
+const api = axios.create({
+  baseURL: import.meta.env.VITE_API_URL || '/api/v1',
+  withCredentials: true,
+  headers: {
+    'Content-Type': 'application/json',
+  },
+});
+
+let refreshPromise;
+let logoutInProgress = false;
+
+api.interceptors.response.use(
+  (response) => response,
+  async (error) => {
+    const request = error.config;
+    const authEndpoint =
+      /\/auth\/(login|register|refresh|logout|forgot-password|reset-password)(?:$|\?)/.test(
+        request?.url || '',
+      );
+
+    if (
+      error.response?.status !== 401 ||
+      !request ||
+      request._authRetry ||
+      logoutInProgress ||
+      authEndpoint
+    ) {
+      return Promise.reject(error);
+    }
+
+    request._authRetry = true;
+    try {
+      refreshPromise ??= api
+        .post('/auth/refresh')
+        .finally(() => {
+          refreshPromise = undefined;
+        });
+      await refreshPromise;
+      return api(request);
+    } catch (refreshError) {
+      return Promise.reject(refreshError);
+    }
+  },
+);
+
+export async function login(credentials) {
+  logoutInProgress = false;
+  const response = await api.post('/auth/login', credentials);
+  return response.data.data;
+}
+
+export async function register(details) {
+  const response = await api.post('/auth/register', details);
+  return response.data.data;
+}
+
+export async function logout() {
+  logoutInProgress = true;
+  try {
+    await api.post('/auth/logout');
+  } catch (error) {
+    logoutInProgress = false;
+    throw error;
+  }
+}
+
+export async function getCurrentUser({ signal } = {}) {
+  const response = await api.get('/auth/me', { signal });
+  return response.data.data;
+}
+
+export async function getPendingRegistrations() {
+  const response = await api.get('/auth/registrations');
+  return response.data.data;
+}
+
+export async function approveRegistration(userId) {
+  const response = await api.patch(`/auth/registrations/${userId}/approve`);
+  return response.data.data.user;
+}
+
+export async function requestPasswordReset(email) {
+  const response = await api.post('/auth/forgot-password', { email });
+  return response.data.data;
+}
+
+export async function resetPassword(details) {
+  const response = await api.post('/auth/reset-password', details);
+  return response.data;
+}
