@@ -76,9 +76,44 @@ export async function getPendingRegistrations() {
   return response.data.data;
 }
 
+export async function changePassword(details) {
+  const response = await api.post('/auth/change-password', details);
+  return response.data.data;
+}
+
 export async function approveRegistration(userId) {
   const response = await api.patch(`/auth/registrations/${userId}/approve`);
   return response.data.data.user;
+}
+
+export async function listResidents(params) {
+  const response = await api.get('/residents', { params });
+  return response.data;
+}
+
+export async function createResident(details) {
+  const response = await api.post('/residents', details);
+  return response.data.data.resident;
+}
+
+export async function updateResident(residentId, details) {
+  const response = await api.patch(`/residents/${residentId}`, details);
+  return response.data.data.resident;
+}
+
+export async function updateResidentStatus(residentId, status) {
+  const response = await api.patch(`/residents/${residentId}/status`, { status });
+  return response.data.data.resident;
+}
+
+export async function getOwnResidentProfile() {
+  const response = await api.get('/residents/me');
+  return response.data.data.resident;
+}
+
+export async function updateOwnResidentProfile(details) {
+  const response = await api.patch('/residents/me', details);
+  return response.data.data.resident;
 }
 
 export async function requestPasswordReset(email) {

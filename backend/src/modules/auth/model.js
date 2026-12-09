@@ -1,5 +1,26 @@
 import mongoose from 'mongoose';
 
+const emergencyContactSchema = new mongoose.Schema(
+  {
+    name: { type: String, trim: true, maxlength: 100 },
+    phone: { type: String, trim: true, maxlength: 30 },
+    relationship: { type: String, trim: true, maxlength: 50 },
+  },
+  { _id: false },
+);
+
+const residentProfileSchema = new mongoose.Schema(
+  {
+    address: { type: String, trim: true, maxlength: 500 },
+    emergencyContact: { type: emergencyContactSchema, default: undefined },
+    roomNumber: { type: String, trim: true, maxlength: 30 },
+    joiningDate: Date,
+    leavingDate: Date,
+    monthlyRent: mongoose.Schema.Types.Decimal128,
+  },
+  { _id: false },
+);
+
 const userSchema = new mongoose.Schema(
   {
     fullName: {
@@ -40,6 +61,14 @@ const userSchema = new mongoose.Schema(
       required: true,
       default: 'PENDING_APPROVAL',
     },
+    mustChangePassword: {
+      type: Boolean,
+      default: false,
+    },
+    residentProfile: {
+      type: residentProfileSchema,
+      default: undefined,
+    },
     authVersion: {
       type: Number,
       default: 0,
@@ -66,6 +95,9 @@ userSchema.set('toJSON', {
     return result;
   },
 });
+
+userSchema.index({ role: 1, status: 1, createdAt: -1 });
+userSchema.index({ 'residentProfile.roomNumber': 1 });
 
 const User = mongoose.models.User || mongoose.model('User', userSchema);
 

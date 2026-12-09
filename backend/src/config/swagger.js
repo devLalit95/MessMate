@@ -83,6 +83,16 @@ export function createSwaggerSpec() {
             },
           },
         },
+        '/auth/change-password': {
+          post: {
+            summary: 'Change a password, including a required temporary password',
+            security: [{ accessCookie: [] }],
+            responses: {
+              200: { description: 'Password changed and session renewed' },
+              400: { description: 'Current password is incorrect or input is invalid' },
+            },
+          },
+        },
         '/auth/registrations': {
           get: {
             summary: 'List pending resident registrations',
@@ -127,6 +137,95 @@ export function createSwaggerSpec() {
             responses: {
               200: { description: 'Resident status updated' },
               403: { description: 'Admin role required' },
+              404: { description: 'Resident not found' },
+            },
+          },
+        },
+        '/residents': {
+          get: {
+            summary: 'Search, filter, and paginate residents (admin)',
+            security: [{ accessCookie: [] }],
+            responses: {
+              200: { description: 'Resident page' },
+              403: { description: 'Admin role required' },
+            },
+          },
+          post: {
+            summary: 'Create a resident with a temporary password (admin)',
+            security: [{ accessCookie: [] }],
+            responses: {
+              201: { description: 'Resident created; password change required' },
+              409: { description: 'Email is already registered' },
+            },
+          },
+        },
+        '/residents/me': {
+          get: {
+            summary: 'Get the current resident profile',
+            security: [{ accessCookie: [] }],
+            responses: {
+              200: { description: 'Resident profile' },
+              403: { description: 'Resident role required' },
+            },
+          },
+          patch: {
+            summary: 'Update permitted fields on the current resident profile',
+            security: [{ accessCookie: [] }],
+            responses: {
+              200: { description: 'Resident profile updated' },
+              400: { description: 'Invalid or restricted profile fields' },
+            },
+          },
+        },
+        '/residents/{residentId}': {
+          get: {
+            summary: 'Get a resident by ID (admin)',
+            security: [{ accessCookie: [] }],
+            parameters: [
+              {
+                name: 'residentId',
+                in: 'path',
+                required: true,
+                schema: { type: 'string' },
+              },
+            ],
+            responses: {
+              200: { description: 'Resident profile' },
+              404: { description: 'Resident not found' },
+            },
+          },
+          patch: {
+            summary: 'Update resident details (admin)',
+            security: [{ accessCookie: [] }],
+            parameters: [
+              {
+                name: 'residentId',
+                in: 'path',
+                required: true,
+                schema: { type: 'string' },
+              },
+            ],
+            responses: {
+              200: { description: 'Resident updated' },
+              400: { description: 'Invalid resident data' },
+              404: { description: 'Resident not found' },
+            },
+          },
+        },
+        '/residents/{residentId}/status': {
+          patch: {
+            summary: 'Activate or deactivate a resident account (admin)',
+            security: [{ accessCookie: [] }],
+            parameters: [
+              {
+                name: 'residentId',
+                in: 'path',
+                required: true,
+                schema: { type: 'string' },
+              },
+            ],
+            responses: {
+              200: { description: 'Resident status updated' },
               404: { description: 'Resident not found' },
             },
           },

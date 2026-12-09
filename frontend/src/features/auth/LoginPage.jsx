@@ -9,7 +9,12 @@ import { login } from './api.js';
 
 const loginSchema = z.object({
   email: z.email().max(254),
-  password: z.string().min(1).max(72),
+  password: z
+    .string()
+    .min(1)
+    .refine((value) => new TextEncoder().encode(value).length <= 72, {
+      message: 'Password must be at most 72 bytes',
+    }),
 });
 
 export function LoginPage({ onLogin }) {
@@ -23,7 +28,9 @@ export function LoginPage({ onLogin }) {
     mutationFn: login,
     onSuccess: (result) => {
       onLogin(result.user);
-      navigate('/app', { replace: true });
+      navigate(result.user.mustChangePassword ? '/change-password' : '/app', {
+        replace: true,
+      });
     },
   });
 

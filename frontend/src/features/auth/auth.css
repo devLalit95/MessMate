@@ -275,3 +275,254 @@
     padding: 20px;
   }
 }
+
+.dashboard-actions {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+}
+
+.resident-page-heading {
+  display: grid;
+  gap: 16px;
+  align-items: start;
+}
+
+.resident-form {
+  display: grid;
+  gap: 18px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+}
+
+.resident-form-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.resident-form-heading h2 {
+  margin-top: 4px;
+  font-size: 1.25rem;
+}
+
+.resident-form-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.resident-contact-fields {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  margin: 0;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.resident-contact-fields legend {
+  padding-inline: 5px;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.resident-filters {
+  display: grid;
+  gap: 12px;
+  align-items: end;
+}
+
+.resident-filters select {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid var(--input);
+  border-radius: calc(var(--radius) - 0.25rem);
+  color: var(--foreground);
+  background: var(--background);
+}
+
+.resident-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.resident-list-card {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+}
+
+.resident-list-main {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.resident-list-main > p {
+  color: var(--muted-foreground);
+}
+
+.resident-list-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.resident-list-title h2 {
+  font-size: 1.05rem;
+}
+
+.status-badge {
+  display: inline-flex;
+  min-height: 24px;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+
+.status-inactive {
+  color: var(--destructive);
+  background: color-mix(in srgb, var(--destructive) 10%, var(--card));
+}
+
+.status-pending_approval {
+  color: var(--muted-foreground);
+  background: var(--muted);
+}
+
+.resident-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 10px 0 0;
+}
+
+.resident-details > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.resident-details dt {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+.resident-details dd {
+  margin: 2px 0 0;
+  color: var(--foreground);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.resident-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pagination {
+  display: grid;
+  gap: 12px;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.pagination > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.profile-readonly {
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+}
+
+.profile-form {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.profile-form h2 {
+  font-size: 1.125rem;
+}
+
+@media (min-width: 40rem) {
+  .dashboard-actions {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .resident-page-heading {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .resident-form {
+    padding: 24px;
+  }
+
+  .resident-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .resident-contact-fields {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .resident-contact-fields legend {
+    grid-column: 1 / -1;
+  }
+
+  .resident-filters {
+    grid-template-columns: minmax(0, 1fr) minmax(180px, 0.5fr) auto;
+  }
+
+  .resident-list-card {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    padding: 20px;
+  }
+
+  .resident-details {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .resident-actions {
+    justify-content: flex-end;
+  }
+
+  .pagination {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+
+  .profile-readonly {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

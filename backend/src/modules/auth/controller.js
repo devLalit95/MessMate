@@ -85,9 +85,20 @@ export const me = asyncHandler(async (req, res) =>
       phone: req.user.phone,
       role: req.user.role,
       status: req.user.status,
+      mustChangePassword: req.user.mustChangePassword,
     },
   }),
 );
+
+export const changePassword = asyncHandler(async (req, res) => {
+  const result = await authService.changePassword(
+    req.user.id,
+    req.body.currentPassword,
+    req.body.newPassword,
+  );
+  setAuthCookies(res, result.tokens);
+  return success(res, 'Password changed successfully', { user: result.user });
+});
 
 export const pendingRegistrations = asyncHandler(async (req, res) => {
   const registrations = await authService.getPendingRegistrations();

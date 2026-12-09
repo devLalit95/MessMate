@@ -51,6 +51,7 @@ function publicUser(user) {
     phone: user.phone,
     role: user.role,
     status: user.status,
+    mustChangePassword: user.mustChangePassword,
   };
 }
 
@@ -262,4 +263,25 @@ export async function resetPassword(resetToken, password) {
   if (!user) {
     throw new AppError('Reset token is invalid or expired', 400);
   }
+}
+
+export async function changePassword(userId, currentPassword, newPassword) {
+  const user = await User.findById(userId).select('+passwordHash +authVersion');
+  if (!user || !(await bcrypt.compare(currentPassword, user.passwordHash))) {
+    throw new AppError('Current password is incorrect', 400);
+  }
+  if (currentPassword === newPassword) {
+    throw new AppError('New password must be different from the current password', 400);
+  }
+
+  user.passwordHash = await bcrypt.hash(newPassword, PASSWORD_HASH_ROUNDS);
+  user.mustChangePassword = false;
+  user.authVersion += 1;
+  await user.save();
+  await RefreshSession.deleteMany({ user: user._id });
+
+  return {
+    user: publicUser(user),
+    tokens: await createSession(user),
+  };
 }

@@ -47,6 +47,22 @@ const authenticate = asyncHandler(async (req, res, next) => {
 
   req.user = user;
   req.authSessionId = claims.sid;
+  const passwordChangePaths = new Set(['/me', '/change-password']);
+  if (
+    user.mustChangePassword &&
+    !(
+      req.baseUrl === '/api/v1/auth' &&
+      passwordChangePaths.has(req.path) &&
+      (req.path !== '/change-password' || req.method === 'POST')
+    )
+  ) {
+    throw new AppError(
+      'Change your temporary password to continue',
+      403,
+      [],
+      'PASSWORD_CHANGE_REQUIRED',
+    );
+  }
   return next();
 });
 

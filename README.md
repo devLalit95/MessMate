@@ -51,6 +51,19 @@ logout, current profile, password reset, and admin registration approval.
 Backend integration tests use a separate `messmate_test` database on the local
 MongoDB instance; set `MONGODB_TEST_URI` to override it.
 
+## Resident management
+
+Administrators can create residents, search/filter/paginate the directory, edit
+resident details, and activate or deactivate accounts under `/api/v1/residents`.
+Admin-created residents sign in using the temporary password supplied at
+creation, then must change it before using resident features. Residents can read
+their own profile and edit only their contact phone, address, and emergency
+contact. Rent, room allocation, account status, and identity fields remain
+admin-controlled.
+
+Resident information is stored as an embedded profile on the `users` collection;
+see [database relationships](./backend/docs/database-relationships.md).
+
 The current local MongoDB connection is standalone for foundational development.
 MongoDB transactions used by financial workflows require a replica set; configure
 the local MongoDB service as a replica set before implementing those workflows.

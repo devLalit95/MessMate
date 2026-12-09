@@ -1,22 +1,52 @@
 import { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query';
-import { BrowserRouter, Link, Navigate, Route, Routes, useNavigate } from 'react-router-dom';
-import { useEffect, useState } from 'react';
+import { BrowserRouter, Link, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import {
   approveRegistration,
   getCurrentUser,
   getPendingRegistrations,
   logout,
 } from './features/auth/api.js';
-import { LoginPage } from './features/auth/LoginPage.jsx';
-import { RegisterPage } from './features/auth/RegisterPage.jsx';
-import {
-  ForgotPasswordPage,
-  ResetPasswordPage,
-} from './features/auth/PasswordResetPages.jsx';
 import { useAuthStore } from './features/auth/authStore.js';
 import { AuthFormLayout } from './features/auth/AuthFormLayout.jsx';
 import { getApiErrorMessage } from './features/auth/errors.js';
 import './features/auth/auth.css';
+
+const LoginPage = lazy(() =>
+  import('./features/auth/LoginPage.jsx').then((module) => ({
+    default: module.LoginPage,
+  })),
+);
+const RegisterPage = lazy(() =>
+  import('./features/auth/RegisterPage.jsx').then((module) => ({
+    default: module.RegisterPage,
+  })),
+);
+const ChangePasswordPage = lazy(() =>
+  import('./features/auth/ChangePasswordPage.jsx').then((module) => ({
+    default: module.ChangePasswordPage,
+  })),
+);
+const ForgotPasswordPage = lazy(() =>
+  import('./features/auth/PasswordResetPages.jsx').then((module) => ({
+    default: module.ForgotPasswordPage,
+  })),
+);
+const ResetPasswordPage = lazy(() =>
+  import('./features/auth/PasswordResetPages.jsx').then((module) => ({
+    default: module.ResetPasswordPage,
+  })),
+);
+const ResidentManagementPage = lazy(() =>
+  import('./features/residents/ResidentManagementPage.jsx').then((module) => ({
+    default: module.ResidentManagementPage,
+  })),
+);
+const ResidentProfilePage = lazy(() =>
+  import('./features/residents/ResidentProfilePage.jsx').then((module) => ({
+    default: module.ResidentProfilePage,
+  })),
+);
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -30,6 +60,7 @@ const queryClient = new QueryClient({
 function ProtectedRoute({ children, requiredRole }) {
   const setUser = useAuthStore((state) => state.setUser);
   const isLoggingOut = useAuthStore((state) => state.isLoggingOut);
+  const location = useLocation();
   const { data, isLoading } = useQuery({
     queryKey: ['auth', 'me'],
     queryFn: ({ signal }) => getCurrentUser({ signal }),
@@ -49,6 +80,20 @@ function ProtectedRoute({ children, requiredRole }) {
 
   if (!data?.user) {
     return <Navigate to="/login" replace />;
+  }
+
+  if (
+    data.user.mustChangePassword &&
+    location.pathname !== '/change-password'
+  ) {
+    return <Navigate to="/change-password" replace />;
+  }
+
+  if (
+    !data.user.mustChangePassword &&
+    location.pathname === '/change-password'
+  ) {
+    return <Navigate to="/app" replace />;
   }
 
   if (requiredRole && data.user.role !== requiredRole) {
@@ -112,8 +157,18 @@ function HomePage() {
           You’re signed in as {user?.role}.
         </p>
         {user?.role === 'admin' && (
-          <Link className="button button-primary" to="/admin/registrations">
-            Review resident registrations
+          <div className="dashboard-actions">
+            <Link className="button button-primary" to="/admin/residents">
+              Manage residents
+            </Link>
+            <Link className="button button-secondary" to="/admin/registrations">
+              Review registrations
+            </Link>
+          </div>
+        )}
+        {user?.role === 'resident' && (
+          <Link className="button button-primary" to="/profile">
+            View my profile
           </Link>
         )}
       </section>
@@ -194,6 +249,7 @@ function AppRoutes() {
   const setLoggingOut = useAuthStore((state) => state.setLoggingOut);
 
   return (
+    <Suspense fallback={<main className="page-status">Loading page…</main>}>
     <Routes>
       <Route path="/" element={<Navigate to="/app" replace />} />
       <Route
@@ -205,6 +261,14 @@ function AppRoutes() {
         }} />}
       />
       <Route path="/register" element={<RegisterPage />} />
+      <Route
+        path="/change-password"
+        element={
+          <ProtectedRoute>
+            <ChangePasswordPage />
+          </ProtectedRoute>
+        }
+      />
       <Route path="/forgot-password" element={<ForgotPasswordPage />} />
       <Route path="/reset-password" element={<ResetPasswordPage />} />
       <Route
@@ -212,6 +276,22 @@ function AppRoutes() {
         element={
           <ProtectedRoute>
             <HomePage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/residents"
+        element={
+          <ProtectedRoute requiredRole="admin">
+            <ResidentManagementPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/profile"
+        element={
+          <ProtectedRoute requiredRole="resident">
+            <ResidentProfilePage />
           </ProtectedRoute>
         }
       />
@@ -228,6 +308,7 @@ function AppRoutes() {
         <Link className="button button-primary" to="/login">Go to sign in</Link>
       </AuthFormLayout>} />
     </Routes>
+    </Suspense>
   );
 }
 

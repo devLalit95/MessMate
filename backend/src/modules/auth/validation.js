@@ -43,6 +43,13 @@ export const resetPasswordSchema = z
   })
   .strict();
 
+export const changePasswordSchema = z
+  .object({
+    currentPassword: loginPassword,
+    newPassword: password,
+  })
+  .strict();
+
 export const residentStatusSchema = z
   .object({
     status: z.enum(['ACTIVE', 'INACTIVE']),

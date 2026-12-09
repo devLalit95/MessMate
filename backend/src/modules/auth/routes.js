@@ -6,6 +6,7 @@ import validateRequest from '../../middleware/validateRequest.js';
 import env from '../../config/env.js';
 import {
   forgotPasswordSchema,
+  changePasswordSchema,
   loginSchema,
   registerSchema,
   residentStatusSchema,
@@ -13,6 +14,7 @@ import {
 } from './validation.js';
 import {
   approveRegistration,
+  changePassword,
   forgotPassword,
   login,
   logout,
@@ -51,6 +53,12 @@ router.post('/login', loginRateLimit, validateRequest(loginSchema), login);
 router.post('/refresh', refreshRateLimit, refresh);
 router.post('/logout', logout);
 router.get('/me', authenticate, me);
+router.post(
+  '/change-password',
+  authenticate,
+  validateRequest(changePasswordSchema),
+  changePassword,
+);
 router.post(
   '/forgot-password',
   passwordRequestRateLimit,

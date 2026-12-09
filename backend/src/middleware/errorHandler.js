@@ -22,6 +22,7 @@ export function errorHandler(error, req, res, _next) {
   res.status(statusCode).json({
     success: false,
     message: statusCode === 500 ? 'Internal server error' : error.message,
+    ...(error.code ? { code: error.code } : {}),
     errors: env.nodeEnv === 'development' ? error.errors || [] : [],
   });
 }
