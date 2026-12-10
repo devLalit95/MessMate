@@ -527,6 +527,143 @@
   }
 }
 
+.attendance-page-heading {
+  display: grid;
+  gap: 16px;
+  align-items: start;
+}
+
+.attendance-date-field {
+  max-width: 220px;
+}
+
+.attendance-meal-list,
+.attendance-admin-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.attendance-meal-card,
+.attendance-admin-card {
+  display: grid;
+  gap: 12px;
+  align-items: center;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+}
+
+.attendance-meal-card h2,
+.attendance-admin-card h2 {
+  margin-top: 4px;
+  font-size: 1.125rem;
+}
+
+.attendance-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.attendance-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.attendance-summary div {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+}
+
+.attendance-summary dt {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+.attendance-summary dd {
+  margin: 2px 0 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.attendance-admin-card p {
+  margin-top: 4px;
+}
+
+.attendance-reason {
+  color: var(--muted-foreground);
+  overflow-wrap: anywhere;
+}
+
+.attendance-correction-form {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+}
+
+.attendance-correction-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.attendance-correction-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--input);
+  border-radius: calc(var(--radius) - 0.25rem);
+  color: var(--foreground);
+  background: var(--background);
+  resize: vertical;
+}
+
+.status-present {
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+}
+
+.status-absent {
+  color: var(--destructive);
+  background: color-mix(in srgb, var(--destructive) 10%, var(--card));
+}
+
+.status-cancelled {
+  color: var(--muted-foreground);
+  background: var(--muted);
+}
+
+@media (min-width: 40rem) {
+  .attendance-page-heading {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+
+  .attendance-meal-card,
+  .attendance-admin-card {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .attendance-card-actions {
+    justify-content: flex-end;
+  }
+
+  .attendance-correction-form {
+    width: min(100%, 36rem);
+  }
+}
+
 .meal-page-heading {
   display: grid;
   gap: 16px;

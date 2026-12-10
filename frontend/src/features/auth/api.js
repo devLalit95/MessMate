@@ -131,6 +131,33 @@ export async function updateMeal(mealId, details) {
   return response.data.data.meal;
 }
 
+export async function listOwnAttendance(params) {
+  const response = await api.get('/attendance/me', { params });
+  return response.data;
+}
+
+export async function listAttendance(params) {
+  const response = await api.get('/attendance', { params });
+  return response.data;
+}
+
+export async function markAttendance(mealId) {
+  const response = await api.post(`/attendance/meals/${mealId}`, {
+    status: 'PRESENT',
+  });
+  return response.data.data.attendance;
+}
+
+export async function cancelAttendance(mealId) {
+  const response = await api.delete(`/attendance/meals/${mealId}`);
+  return response.data.data.attendance;
+}
+
+export async function correctAttendance(attendanceId, details) {
+  const response = await api.patch(`/attendance/${attendanceId}`, details);
+  return response.data.data.attendance;
+}
+
 export async function requestPasswordReset(email) {
   const response = await api.post('/auth/forgot-password', { email });
   return response.data.data;

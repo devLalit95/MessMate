@@ -284,6 +284,80 @@ export function createSwaggerSpec() {
               404: { description: 'Meal not found' },
             },
           },
+          '/attendance/me': {
+            get: {
+              summary: 'Get the current resident attendance history',
+              security: [{ accessCookie: [] }],
+              responses: {
+                200: { description: 'Resident attendance history' },
+              },
+            },
+          },
+          '/attendance/meals/{mealId}': {
+            post: {
+              summary: 'Mark current resident attendance as present',
+              security: [{ accessCookie: [] }],
+              parameters: [
+                {
+                  name: 'mealId',
+                  in: 'path',
+                  required: true,
+                  schema: { type: 'string' },
+                },
+              ],
+              responses: {
+                201: { description: 'Attendance marked' },
+                400: { description: 'Attendance cutoff has passed' },
+                409: { description: 'Attendance already marked' },
+              },
+            },
+            delete: {
+              summary: 'Cancel current resident attendance before cutoff',
+              security: [{ accessCookie: [] }],
+              parameters: [
+                {
+                  name: 'mealId',
+                  in: 'path',
+                  required: true,
+                  schema: { type: 'string' },
+                },
+              ],
+              responses: {
+                200: { description: 'Attendance cancelled' },
+                400: { description: 'Attendance cutoff has passed' },
+                404: { description: 'Attendance or published meal not found' },
+              },
+            },
+          },
+          '/attendance': {
+            get: {
+              summary: 'List and summarize meal attendance (admin)',
+              security: [{ accessCookie: [] }],
+              responses: {
+                200: { description: 'Attendance records and status summary' },
+                403: { description: 'Admin role required' },
+              },
+            },
+          },
+          '/attendance/{attendanceId}': {
+            patch: {
+              summary: 'Manually correct attendance with audit reason (admin)',
+              security: [{ accessCookie: [] }],
+              parameters: [
+                {
+                  name: 'attendanceId',
+                  in: 'path',
+                  required: true,
+                  schema: { type: 'string' },
+                },
+              ],
+              responses: {
+                200: { description: 'Attendance corrected' },
+                400: { description: 'Invalid correction data' },
+                404: { description: 'Attendance not found' },
+              },
+            },
+          },
         },
       },
     },
