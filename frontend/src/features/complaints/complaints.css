@@ -1,0 +1,248 @@
+.complaint-page {
+  gap: 24px;
+}
+
+.complaint-heading,
+.complaint-list-heading,
+.complaint-card-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.complaint-heading {
+  align-items: end;
+}
+
+.complaint-heading > div {
+  display: grid;
+  gap: 8px;
+}
+
+.complaint-heading h1 {
+  font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+}
+
+.complaint-heading .field {
+  width: min(100%, 14rem);
+}
+
+.complaint-heading .field select,
+.complaint-form .field select,
+.complaint-form .field textarea,
+.complaint-admin-form .field select,
+.complaint-admin-form .field input,
+.complaint-admin-form .field textarea,
+.complaint-feedback-form .field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 11px;
+  border: 1px solid var(--input);
+  border-radius: calc(var(--radius) - 0.25rem);
+  color: var(--foreground);
+  background: var(--background);
+}
+
+.complaint-form,
+.complaint-list-section {
+  display: grid;
+  gap: 16px;
+}
+
+.complaint-form {
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+}
+
+.complaint-form > div:first-child {
+  display: grid;
+  gap: 6px;
+}
+
+.complaint-form h2,
+.complaint-list-heading h2 {
+  font-size: 1.25rem;
+}
+
+.complaint-description {
+  grid-column: 1 / -1;
+}
+
+.complaint-form .field textarea,
+.complaint-admin-form .field textarea,
+.complaint-feedback-form .field textarea {
+  resize: vertical;
+}
+
+.complaint-images input {
+  padding: 7px;
+  border: 1px solid var(--input);
+  border-radius: calc(var(--radius) - 0.25rem);
+  color: var(--foreground);
+  background: var(--background);
+}
+
+.complaint-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.complaint-card {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+}
+
+.complaint-card-heading > div:first-child {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.complaint-card-heading h3 {
+  font-size: 1.05rem;
+}
+
+.complaint-card-status {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: end;
+  gap: 8px;
+}
+
+.complaint-status,
+.complaint-priority {
+  padding: 3px 9px;
+  border-radius: 999px;
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.complaint-status-resolved,
+.complaint-status-closed {
+  color: var(--primary-foreground);
+  background: var(--primary);
+}
+
+.complaint-priority-high,
+.complaint-priority-urgent {
+  color: var(--destructive);
+  background: color-mix(in srgb, var(--destructive) 10%, var(--card));
+}
+
+.complaint-description-copy {
+  overflow-wrap: anywhere;
+}
+
+.complaint-details-button {
+  justify-self: start;
+}
+
+.complaint-details {
+  display: grid;
+  gap: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.complaint-images-list,
+.complaint-history,
+.complaint-feedback {
+  display: grid;
+  gap: 10px;
+}
+
+.complaint-details h4 {
+  font-size: 0.95rem;
+}
+
+.complaint-images-list ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.complaint-images-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+
+.complaint-history ol {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding-left: 22px;
+}
+
+.complaint-history li {
+  padding-left: 4px;
+}
+
+.complaint-history li p,
+.complaint-history li span {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.complaint-admin-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.complaint-admin-form h4,
+.complaint-admin-notes {
+  grid-column: 1 / -1;
+}
+
+.complaint-feedback-form {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+@media (max-width: 40rem) {
+  .complaint-heading,
+  .complaint-list-heading,
+  .complaint-card-heading {
+    flex-direction: column;
+  }
+
+  .complaint-admin-form {
+    grid-template-columns: 1fr;
+  }
+
+  .complaint-admin-form h4,
+  .complaint-admin-notes {
+    grid-column: auto;
+  }
+
+  .complaint-card-status {
+    justify-content: start;
+  }
+}

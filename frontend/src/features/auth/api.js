@@ -274,6 +274,48 @@ export async function downloadExpenseReceipt(expenseId) {
   return response.data;
 }
 
+export async function createComplaint(details) {
+  const formData = new FormData();
+  formData.append('category', details.category);
+  formData.append('description', details.description);
+  details.images.forEach((image) => formData.append('images', image));
+  const response = await api.post('/complaints', formData);
+  return response.data.data.complaint;
+}
+
+export async function listOwnComplaints(params) {
+  const response = await api.get('/complaints/me', { params });
+  return response.data;
+}
+
+export async function listComplaints(params) {
+  const response = await api.get('/complaints', { params });
+  return response.data;
+}
+
+export async function getComplaint(complaintId) {
+  const response = await api.get(`/complaints/${complaintId}`);
+  return response.data.data.complaint;
+}
+
+export async function updateComplaint(complaintId, details) {
+  const response = await api.patch(`/complaints/${complaintId}`, details);
+  return response.data.data.complaint;
+}
+
+export async function submitComplaintFeedback(complaintId, details) {
+  const response = await api.post(`/complaints/${complaintId}/feedback`, details);
+  return response.data.data.complaint;
+}
+
+export async function downloadComplaintImage(complaintId, imageId) {
+  const response = await api.get(
+    `/complaints/${complaintId}/images/${imageId}`,
+    { responseType: 'blob' },
+  );
+  return response.data;
+}
+
 export async function requestPasswordReset(email) {
   const response = await api.post('/auth/forgot-password', { email });
   return response.data.data;

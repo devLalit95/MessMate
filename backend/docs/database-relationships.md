@@ -42,3 +42,12 @@ downloaded only through the authenticated admin API.
 
 Relationships: one category has zero or more expenses; one expense has zero or
 more expense payments and at most one current receipt.
+
+## Maintenance complaints
+
+Each complaint references its resident in `users`. Complaint images are stored
+as private files under `COMPLAINT_UPLOAD_DIR`; only the complaint owner and
+admins can retrieve them through the authenticated API. Status, priority,
+assignment, resolution notes, timestamps, and status history are stored with
+the complaint. Post-resolution feedback is stored on the complaint and can be
+submitted once by its resident.

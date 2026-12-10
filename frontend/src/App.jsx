@@ -72,6 +72,11 @@ const ExpenseManagementPage = lazy(() =>
     default: module.ExpenseManagementPage,
   })),
 );
+const ComplaintPage = lazy(() =>
+  import('./features/complaints/ComplaintPage.jsx').then((module) => ({
+    default: module.ComplaintPage,
+  })),
+);
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -204,6 +209,9 @@ function HomePage() {
             <Link className="button button-secondary" to="/admin/expenses">
               Expenses
             </Link>
+            <Link className="button button-secondary" to="/admin/complaints">
+              Complaints
+            </Link>
           </div>
         )}
         {user?.role === 'resident' && (
@@ -222,6 +230,9 @@ function HomePage() {
             </Link>
             <Link className="button button-secondary" to="/payments">
               My bills
+            </Link>
+            <Link className="button button-secondary" to="/complaints">
+              Maintenance complaints
             </Link>
           </div>
         )}
@@ -410,6 +421,22 @@ function AppRoutes() {
         element={
           <ProtectedRoute requiredRole="admin">
             <ExpenseManagementPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/complaints"
+        element={
+          <ProtectedRoute requiredRole="admin">
+            <ComplaintPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/complaints"
+        element={
+          <ProtectedRoute requiredRole="resident">
+            <ComplaintPage />
           </ProtectedRoute>
         }
       />

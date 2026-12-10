@@ -46,8 +46,8 @@ Useful architecture entry points:
 
 The latest committed work is **Phase 7: Resident Payment Management**
 (`825473d feat(payments): complete resident payment management module`). Phase 8
-Expense Management is implemented in the current worktree; Phases 1–8 are
-implemented:
+Expense Management and Phase 9 Maintenance & Complaints are implemented in the
+current worktree; Phases 1–9 are implemented:
 
 | SRS phase | Module | Current implementation |
 |---|---|---|
@@ -59,24 +59,26 @@ implemented:
 | 6 | Leave Management | Resident requests/cancellation; admin approval/rejection; attendance integration |
 | 7 | Resident Payment Management | Bill preview/generation, payment recording and allocation, resident bill view |
 | 8 | Expense Management | Admin expense records, custom categories, partial payments, monthly reports, private receipts |
+| 9 | Maintenance & Complaints | Resident complaints, private images, admin priority/status/assignment, history, resolution feedback |
 
-**Next planned module: Phase 9 — Maintenance & Complaints.** Continue in the
-roadmap order in Section 16 of [SRS.md](./SRS.md), then proceed to guest meals
-(10), dish voting and feedback (11), notifications (12), dashboard and reports
-(13), and final integration (14).
+**Next planned module: Phase 10 — Guest Meal Management.** Continue in the
+roadmap order in Section 16 of [SRS.md](./SRS.md), then proceed to dish voting
+and feedback (11), notifications (12), dashboard and reports (13), and final
+integration (14).
 
 Current feature UI routes:
 
 - Admin: `/admin/residents`, `/admin/meals`, `/admin/attendance`, `/admin/leave`,
-  `/admin/payments`, `/admin/expenses`
-- Resident: `/profile`, `/meals`, `/attendance`, `/leave`, `/payments`
+  `/admin/payments`, `/admin/expenses`, `/admin/complaints`
+- Resident: `/profile`, `/meals`, `/attendance`, `/leave`, `/payments`,
+  `/complaints`
 - Both roles use `/app` for the landing dashboard; role checks are applied by
   `ProtectedRoute` in `frontend/src/App.jsx`.
 
 Backend API prefixes, all under `/api/v1`:
 
 - `/auth`, `/residents`, `/meals`, `/attendance`, `/leave`, `/payments`,
-  `/expenses`
+  `/expenses`, `/complaints`
 - Health check: `GET /api/v1/health`
 - Swagger UI: `/api/v1/docs`
 
@@ -151,6 +153,20 @@ separate payment records and balance check are not transaction-safe under
 concurrent writes. Treat expense and resident financial writes as requiring
 transaction/replica-set work before production use.
 
+## Maintenance & complaints module
+
+Residents can submit categorized complaints with descriptions and up to five
+private JPEG/PNG/WebP images, view their own complaint status/history, and
+provide one text feedback after resolution. Admins can filter all complaints,
+set priorities, update lifecycle status, assign a staff name, add resolution
+notes, and view history. Staff assignment is intentionally free text because
+the current account model has no maintenance-staff role.
+
+Images default to `backend/storage/private/complaints` (or
+`COMPLAINT_UPLOAD_DIR`) and are accessible only to the complaint owner and
+admins through the authenticated API. Production deployments should configure
+a persistent private storage location.
+
 ## Validation commands
 
 Run commands from the package directory:
@@ -174,6 +190,7 @@ module, for example:
 cd backend
 npm test -- --run tests/payments.integration.test.js
 npm test -- --run tests/expenses.integration.test.js
+npm test -- --run tests/complaints.integration.test.js
 ```
 
 At Phase 7 completion, the full backend suite passed **34 tests**; backend and
@@ -181,3 +198,6 @@ frontend lint passed, and the frontend production build passed. Re-run checks
 after changes rather than relying on this historical result. A backend
 standalone runtime-validation plan is at
 `backend/.tsupgrader/runtime-validation/eval-plan.json`.
+
+At Phase 9 completion, the full backend suite passed **41 tests**; backend and
+frontend lint passed, and the frontend production build passed.

@@ -633,6 +633,107 @@ export function createSwaggerSpec() {
             responses: { 200: { description: 'Receipt removed' } },
           },
         },
+        '/complaints': {
+          get: {
+            summary: 'List and filter complaints (admin)',
+            security: [{ accessCookie: [] }],
+            responses: {
+              200: { description: 'Complaint page and pagination metadata' },
+              403: { description: 'Admin role required' },
+            },
+          },
+          post: {
+            summary: 'Submit a maintenance complaint with optional images (resident)',
+            security: [{ accessCookie: [] }],
+            requestBody: {
+              required: true,
+              content: {
+                'multipart/form-data': {
+                  schema: {
+                    type: 'object',
+                    required: ['category', 'description'],
+                    properties: {
+                      category: { type: 'string' },
+                      description: { type: 'string' },
+                      images: {
+                        type: 'array',
+                        items: { type: 'string', format: 'binary' },
+                      },
+                    },
+                  },
+                },
+              },
+            },
+            responses: {
+              201: { description: 'Complaint submitted' },
+              400: { description: 'Invalid complaint details or image upload' },
+              403: { description: 'Resident role required' },
+            },
+          },
+        },
+        '/complaints/me': {
+          get: {
+            summary: 'List the current resident complaints (resident)',
+            security: [{ accessCookie: [] }],
+            responses: {
+              200: { description: 'Resident complaints and pagination metadata' },
+            },
+          },
+        },
+        '/complaints/{complaintId}': {
+          get: {
+            summary: 'Get a complaint and status history (owner or admin)',
+            security: [{ accessCookie: [] }],
+            parameters: [
+              { name: 'complaintId', in: 'path', required: true, schema: { type: 'string' } },
+            ],
+            responses: {
+              200: { description: 'Complaint details' },
+              404: { description: 'Complaint not found' },
+            },
+          },
+          patch: {
+            summary: 'Update complaint status, priority, assignee, or resolution (admin)',
+            security: [{ accessCookie: [] }],
+            parameters: [
+              { name: 'complaintId', in: 'path', required: true, schema: { type: 'string' } },
+            ],
+            responses: {
+              200: { description: 'Complaint updated with history' },
+              400: { description: 'Invalid complaint update' },
+              403: { description: 'Admin role required' },
+              404: { description: 'Complaint not found' },
+            },
+          },
+        },
+        '/complaints/{complaintId}/feedback': {
+          post: {
+            summary: 'Submit feedback after complaint resolution (resident)',
+            security: [{ accessCookie: [] }],
+            parameters: [
+              { name: 'complaintId', in: 'path', required: true, schema: { type: 'string' } },
+            ],
+            responses: {
+              200: { description: 'Feedback submitted' },
+              400: { description: 'Complaint has not been resolved' },
+              409: { description: 'Feedback already exists' },
+            },
+          },
+        },
+        '/complaints/{complaintId}/images/{imageId}': {
+          get: {
+            summary: 'Download an attached image (complaint owner or admin)',
+            security: [{ accessCookie: [] }],
+            parameters: [
+              { name: 'complaintId', in: 'path', required: true, schema: { type: 'string' } },
+              { name: 'imageId', in: 'path', required: true, schema: { type: 'string' } },
+            ],
+            responses: {
+              200: { description: 'Private complaint image' },
+              404: { description: 'Complaint or image not found' },
+            },
+          },
+        },
       },
     },
     apis: [],
