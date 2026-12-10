@@ -811,6 +811,197 @@
   }
 }
 
+.payment-page-heading,
+.payment-filter-heading {
+  display: grid;
+  gap: 16px;
+  align-items: end;
+}
+
+.billing-form,
+.payment-form {
+  display: grid;
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+}
+
+.billing-form h2,
+.payment-form h2,
+.bill-preview h2,
+.payment-history h2 {
+  margin-top: 4px;
+  font-size: 1.25rem;
+}
+
+.billing-form-grid,
+.payment-form-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.billing-form textarea,
+.payment-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--input);
+  border-radius: calc(var(--radius) - 0.25rem);
+  color: var(--foreground);
+  background: var(--background);
+  resize: vertical;
+}
+
+.bill-preview {
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--secondary);
+}
+
+.bill-preview-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bill-preview-list li {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 12px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  font-size: 0.875rem;
+}
+
+.bill-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bill-card {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+}
+
+.bill-card-heading {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.bill-card-heading h2 {
+  margin-top: 4px;
+  font-size: 1.125rem;
+}
+
+.bill-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.bill-details dt {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+.bill-details dd {
+  margin: 2px 0 0;
+  font-weight: 700;
+}
+
+.payment-history {
+  display: grid;
+  gap: 12px;
+}
+
+.payment-history-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.payment-history-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+}
+
+.payment-history-list p {
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+}
+
+.status-paid {
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+}
+
+.status-partially_paid,
+.status-overdue {
+  color: var(--destructive);
+  background: color-mix(in srgb, var(--destructive) 10%, var(--card));
+}
+
+.status-unpaid,
+.status-draft {
+  color: var(--muted-foreground);
+  background: var(--muted);
+}
+
+@media (min-width: 40rem) {
+  .payment-filter-heading {
+    grid-template-columns: minmax(0, 1fr) 220px;
+  }
+
+  .billing-form,
+  .payment-form {
+    padding: 24px;
+  }
+
+  .billing-form-grid,
+  .payment-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .billing-charges-field,
+  .payment-reference-field {
+    grid-column: 1 / -1;
+  }
+
+  .bill-preview-list li {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .bill-details {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 .meal-page-heading {
   display: grid;
   gap: 16px;

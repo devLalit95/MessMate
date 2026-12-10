@@ -188,6 +188,36 @@ export async function rejectLeave(leaveId, reason) {
   return response.data.data.leave;
 }
 
+export async function previewBills(details) {
+  const response = await api.post('/payments/bills/preview', details);
+  return response.data.data.preview;
+}
+
+export async function generateBills(details) {
+  const response = await api.post('/payments/bills', details);
+  return response.data.data.bills;
+}
+
+export async function listBills(params) {
+  const response = await api.get('/payments/bills', { params });
+  return response.data;
+}
+
+export async function listOwnBills(params) {
+  const response = await api.get('/payments/bills/me', { params });
+  return response.data;
+}
+
+export async function recordPayment(details) {
+  const response = await api.post('/payments', details);
+  return response.data.data;
+}
+
+export async function listPayments(params) {
+  const response = await api.get('/payments', { params });
+  return response.data;
+}
+
 export async function requestPasswordReset(email) {
   const response = await api.post('/auth/forgot-password', { email });
   return response.data.data;

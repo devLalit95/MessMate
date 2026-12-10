@@ -427,6 +427,64 @@ export function createSwaggerSpec() {
                 },
               },
             },
+            '/payments/bills/preview': {
+              post: {
+                summary: 'Preview monthly resident bills (admin)',
+                security: [{ accessCookie: [] }],
+                responses: {
+                  200: { description: 'Calculated bill preview' },
+                  400: { description: 'Invalid billing configuration' },
+                  403: { description: 'Admin role required' },
+                },
+              },
+            },
+            '/payments/bills': {
+              get: {
+                summary: 'List monthly bills (admin)',
+                security: [{ accessCookie: [] }],
+                responses: {
+                  200: { description: 'Resident bills' },
+                  403: { description: 'Admin role required' },
+                },
+              },
+              post: {
+                summary: 'Confirm and generate monthly bills (admin)',
+                security: [{ accessCookie: [] }],
+                responses: {
+                  201: { description: 'Monthly bills generated' },
+                  400: { description: 'Invalid billing configuration' },
+                  409: { description: 'A resident bill already exists for the period' },
+                },
+              },
+            },
+            '/payments/bills/me': {
+              get: {
+                summary: 'Get the current resident monthly bills',
+                security: [{ accessCookie: [] }],
+                responses: {
+                  200: { description: 'Resident bill history' },
+                },
+              },
+            },
+            '/payments': {
+              get: {
+                summary: 'List recorded resident payments (admin)',
+                security: [{ accessCookie: [] }],
+                responses: {
+                  200: { description: 'Payment history' },
+                  403: { description: 'Admin role required' },
+                },
+              },
+              post: {
+                summary: 'Record a payment and allocate it to resident bills (admin)',
+                security: [{ accessCookie: [] }],
+                responses: {
+                  201: { description: 'Payment recorded and allocated' },
+                  400: { description: 'Invalid payment or allocation' },
+                  404: { description: 'Resident not found' },
+                },
+              },
+            },
           },
         },
       },

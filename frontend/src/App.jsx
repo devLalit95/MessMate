@@ -62,6 +62,11 @@ const LeavePage = lazy(() =>
     default: module.LeavePage,
   })),
 );
+const PaymentsPage = lazy(() =>
+  import('./features/payments/PaymentsPage.jsx').then((module) => ({
+    default: module.PaymentsPage,
+  })),
+);
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -188,6 +193,9 @@ function HomePage() {
             <Link className="button button-secondary" to="/admin/leave">
               Leave requests
             </Link>
+            <Link className="button button-secondary" to="/admin/payments">
+              Payments and bills
+            </Link>
           </div>
         )}
         {user?.role === 'resident' && (
@@ -203,6 +211,9 @@ function HomePage() {
             </Link>
             <Link className="button button-secondary" to="/leave">
               Leave applications
+            </Link>
+            <Link className="button button-secondary" to="/payments">
+              My bills
             </Link>
           </div>
         )}
@@ -375,6 +386,22 @@ function AppRoutes() {
         element={
           <ProtectedRoute requiredRole="resident">
             <LeavePage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/payments"
+        element={
+          <ProtectedRoute requiredRole="admin">
+            <PaymentsPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/payments"
+        element={
+          <ProtectedRoute requiredRole="resident">
+            <PaymentsPage />
           </ProtectedRoute>
         }
       />
