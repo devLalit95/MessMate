@@ -218,6 +218,62 @@ export async function listPayments(params) {
   return response.data;
 }
 
+export async function listExpenseCategories() {
+  const response = await api.get('/expenses/categories');
+  return response.data.data.categories;
+}
+
+export async function createExpenseCategory(details) {
+  const response = await api.post('/expenses/categories', details);
+  return response.data.data.category;
+}
+
+export async function listExpenses(params) {
+  const response = await api.get('/expenses', { params });
+  return response.data;
+}
+
+export async function createExpense(details) {
+  const response = await api.post('/expenses', details);
+  return response.data.data.expense;
+}
+
+export async function updateExpense(expenseId, details) {
+  const response = await api.patch(`/expenses/${expenseId}`, details);
+  return response.data.data.expense;
+}
+
+export async function getExpense(expenseId) {
+  const response = await api.get(`/expenses/${expenseId}`);
+  return response.data.data;
+}
+
+export async function recordExpensePayment(expenseId, details) {
+  const response = await api.post(`/expenses/${expenseId}/payments`, details);
+  return response.data.data;
+}
+
+export async function getMonthlyExpenseReport(periodMonth) {
+  const response = await api.get('/expenses/reports/monthly', {
+    params: { periodMonth },
+  });
+  return response.data.data.report;
+}
+
+export async function uploadExpenseReceipt(expenseId, file) {
+  const formData = new FormData();
+  formData.append('receipt', file);
+  const response = await api.post(`/expenses/${expenseId}/receipt`, formData);
+  return response.data.data.expense;
+}
+
+export async function downloadExpenseReceipt(expenseId) {
+  const response = await api.get(`/expenses/${expenseId}/receipt`, {
+    responseType: 'blob',
+  });
+  return response.data;
+}
+
 export async function requestPasswordReset(email) {
   const response = await api.post('/auth/forgot-password', { email });
   return response.data.data;

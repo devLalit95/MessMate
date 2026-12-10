@@ -67,6 +67,11 @@ const PaymentsPage = lazy(() =>
     default: module.PaymentsPage,
   })),
 );
+const ExpenseManagementPage = lazy(() =>
+  import('./features/expenses/ExpenseManagementPage.jsx').then((module) => ({
+    default: module.ExpenseManagementPage,
+  })),
+);
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -195,6 +200,9 @@ function HomePage() {
             </Link>
             <Link className="button button-secondary" to="/admin/payments">
               Payments and bills
+            </Link>
+            <Link className="button button-secondary" to="/admin/expenses">
+              Expenses
             </Link>
           </div>
         )}
@@ -394,6 +402,14 @@ function AppRoutes() {
         element={
           <ProtectedRoute requiredRole="admin">
             <PaymentsPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/expenses"
+        element={
+          <ProtectedRoute requiredRole="admin">
+            <ExpenseManagementPage />
           </ProtectedRoute>
         }
       />

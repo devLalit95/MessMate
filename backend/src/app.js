@@ -13,6 +13,7 @@ import mealRoutes from './modules/meals/routes.js';
 import attendanceRoutes from './modules/attendance/routes.js';
 import leaveRoutes from './modules/leave/routes.js';
 import paymentRoutes from './modules/payments/routes.js';
+import expenseRoutes from './modules/expenses/routes.js';
 
 const app = express();
 
@@ -45,6 +46,7 @@ app.use('/api/v1/meals', mealRoutes);
 app.use('/api/v1/attendance', attendanceRoutes);
 app.use('/api/v1/leave', leaveRoutes);
 app.use('/api/v1/payments', paymentRoutes);
+app.use('/api/v1/expenses', expenseRoutes);
 app.use('/api/v1/docs', swaggerUi.serve, swaggerUi.setup(createSwaggerSpec()));
 app.use(notFoundHandler);
 app.use(errorHandler);

@@ -284,6 +284,7 @@ export function createSwaggerSpec() {
               404: { description: 'Meal not found' },
             },
           },
+        },
           '/attendance/me': {
             get: {
               summary: 'Get the current resident attendance history',
@@ -356,6 +357,7 @@ export function createSwaggerSpec() {
                 400: { description: 'Invalid correction data' },
                 404: { description: 'Attendance not found' },
               },
+        },
             },
             '/leave': {
               post: {
@@ -485,6 +487,150 @@ export function createSwaggerSpec() {
                 },
               },
             },
+        '/expenses/categories': {
+          get: {
+            summary: 'List built-in and custom expense categories (admin)',
+            security: [{ accessCookie: [] }],
+            responses: {
+              200: { description: 'Expense categories' },
+              403: { description: 'Admin role required' },
+            },
+          },
+          post: {
+            summary: 'Create a custom expense category (admin)',
+            security: [{ accessCookie: [] }],
+            responses: {
+              201: { description: 'Expense category created' },
+              409: { description: 'Category name already exists' },
+            },
+          },
+        },
+        '/expenses': {
+          get: {
+            summary: 'List expenses with optional category and date filters (admin)',
+            security: [{ accessCookie: [] }],
+            responses: {
+              200: { description: 'Expenses and pagination metadata' },
+              403: { description: 'Admin role required' },
+            },
+          },
+          post: {
+            summary: 'Create an expense (admin)',
+            security: [{ accessCookie: [] }],
+            responses: {
+              201: { description: 'Expense created' },
+              400: { description: 'Invalid expense data' },
+            },
+          },
+        },
+        '/expenses/reports/monthly': {
+          get: {
+            summary: 'Generate the monthly expense report (admin)',
+            security: [{ accessCookie: [] }],
+            parameters: [
+              {
+                name: 'periodMonth',
+                in: 'query',
+                required: true,
+                schema: { type: 'string', pattern: '^\\d{4}-\\d{2}$' },
+              },
+            ],
+            responses: {
+              200: { description: 'Monthly incurred, paid, and outstanding totals' },
+              400: { description: 'Invalid month' },
+            },
+          },
+        },
+        '/expenses/{expenseId}': {
+          get: {
+            summary: 'Get an expense and its payment history (admin)',
+            security: [{ accessCookie: [] }],
+            parameters: [
+              { name: 'expenseId', in: 'path', required: true, schema: { type: 'string' } },
+            ],
+            responses: {
+              200: { description: 'Expense and payments' },
+              404: { description: 'Expense not found' },
+            },
+          },
+          patch: {
+            summary: 'Update expense details (admin)',
+            security: [{ accessCookie: [] }],
+            parameters: [
+              { name: 'expenseId', in: 'path', required: true, schema: { type: 'string' } },
+            ],
+            responses: {
+              200: { description: 'Expense updated with audit history' },
+              400: { description: 'Invalid expense update' },
+              404: { description: 'Expense not found' },
+            },
+          },
+        },
+        '/expenses/{expenseId}/payments': {
+          get: {
+            summary: 'List payments for an expense (admin)',
+            security: [{ accessCookie: [] }],
+            parameters: [
+              { name: 'expenseId', in: 'path', required: true, schema: { type: 'string' } },
+            ],
+            responses: { 200: { description: 'Expense payment history' } },
+          },
+          post: {
+            summary: 'Record a full or partial expense payment (admin)',
+            security: [{ accessCookie: [] }],
+            parameters: [
+              { name: 'expenseId', in: 'path', required: true, schema: { type: 'string' } },
+            ],
+            responses: {
+              201: { description: 'Expense payment recorded' },
+              400: { description: 'Payment exceeds the remaining amount' },
+            },
+          },
+        },
+        '/expenses/{expenseId}/receipt': {
+          get: {
+            summary: 'Download the private expense receipt (admin)',
+            security: [{ accessCookie: [] }],
+            parameters: [
+              { name: 'expenseId', in: 'path', required: true, schema: { type: 'string' } },
+            ],
+            responses: {
+              200: { description: 'Receipt file' },
+              404: { description: 'Receipt not found' },
+            },
+          },
+          post: {
+            summary: 'Upload a private expense receipt (admin)',
+            security: [{ accessCookie: [] }],
+            parameters: [
+              { name: 'expenseId', in: 'path', required: true, schema: { type: 'string' } },
+            ],
+            requestBody: {
+              required: true,
+              content: {
+                'multipart/form-data': {
+                  schema: {
+                    type: 'object',
+                    required: ['receipt'],
+                    properties: {
+                      receipt: { type: 'string', format: 'binary' },
+                    },
+                  },
+                },
+              },
+            },
+            responses: {
+              200: { description: 'Receipt uploaded' },
+              400: { description: 'Unsupported or missing receipt file' },
+            },
+          },
+          delete: {
+            summary: 'Remove an expense receipt (admin)',
+            security: [{ accessCookie: [] }],
+            parameters: [
+              { name: 'expenseId', in: 'path', required: true, schema: { type: 'string' } },
+            ],
+            responses: { 200: { description: 'Receipt removed' } },
           },
         },
       },

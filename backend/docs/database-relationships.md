@@ -26,3 +26,19 @@ TTL index. Logout, password changes, password resets, and account deactivation
 revoke applicable sessions.
 
 Relationship: one user has zero or more refresh sessions.
+
+## Expense management
+
+`expensecategories` stores built-in and admin-created categories. Each expense
+references one category and records the incurred amount and audit history.
+`expensepayments` stores full or partial payments separately, with each record
+referencing one expense and one recording admin. Payment status, paid amount,
+and remaining balance are derived from those payment records rather than
+counting payments as new expenses.
+
+Receipt metadata is stored on the expense. Receipt files are stored under the
+private `EXPENSE_UPLOAD_DIR` (default `backend/storage/private/expenses`) and
+downloaded only through the authenticated admin API.
+
+Relationships: one category has zero or more expenses; one expense has zero or
+more expense payments and at most one current receipt.

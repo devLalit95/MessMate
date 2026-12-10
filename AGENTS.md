@@ -45,8 +45,9 @@ Useful architecture entry points:
 ## Current module status
 
 The latest committed work is **Phase 7: Resident Payment Management**
-(`825473d feat(payments): complete resident payment management module`). Phases
-1–7 are implemented:
+(`825473d feat(payments): complete resident payment management module`). Phase 8
+Expense Management is implemented in the current worktree; Phases 1–8 are
+implemented:
 
 | SRS phase | Module | Current implementation |
 |---|---|---|
@@ -57,23 +58,25 @@ The latest committed work is **Phase 7: Resident Payment Management**
 | 5 | Meal Attendance | Resident mark/cancel, cutoff enforcement, admin review/corrections |
 | 6 | Leave Management | Resident requests/cancellation; admin approval/rejection; attendance integration |
 | 7 | Resident Payment Management | Bill preview/generation, payment recording and allocation, resident bill view |
+| 8 | Expense Management | Admin expense records, custom categories, partial payments, monthly reports, private receipts |
 
-**Next planned module: Phase 8 — Expense Management.** Continue in the roadmap
-order in Section 16 of [SRS.md](./SRS.md), then proceed to maintenance and
-complaints (9), guest meals (10), dish voting and feedback (11), notifications
-(12), dashboard and reports (13), and final integration (14).
+**Next planned module: Phase 9 — Maintenance & Complaints.** Continue in the
+roadmap order in Section 16 of [SRS.md](./SRS.md), then proceed to guest meals
+(10), dish voting and feedback (11), notifications (12), dashboard and reports
+(13), and final integration (14).
 
 Current feature UI routes:
 
 - Admin: `/admin/residents`, `/admin/meals`, `/admin/attendance`, `/admin/leave`,
-  `/admin/payments`
+  `/admin/payments`, `/admin/expenses`
 - Resident: `/profile`, `/meals`, `/attendance`, `/leave`, `/payments`
 - Both roles use `/app` for the landing dashboard; role checks are applied by
   `ProtectedRoute` in `frontend/src/App.jsx`.
 
 Backend API prefixes, all under `/api/v1`:
 
-- `/auth`, `/residents`, `/meals`, `/attendance`, `/leave`, `/payments`
+- `/auth`, `/residents`, `/meals`, `/attendance`, `/leave`, `/payments`,
+  `/expenses`
 - Health check: `GET /api/v1/health`
 - Swagger UI: `/api/v1/docs`
 
@@ -135,6 +138,19 @@ flows, account for these known gaps:
 5. Review the current behavior against the payment SRS before adding features;
    in particular ensure allocation failures cannot leave partial writes.
 
+## Expense module: implemented scope and follow-ups
+
+The admin expense API and UI support built-in/custom categories, creating and
+editing expenses, separate partial/full payment records, incurred/paid/monthly
+outstanding reports, audit history, and private PDF/JPEG/PNG receipt upload and
+download. Receipt files default to `backend/storage/private/expenses` (or
+`EXPENSE_UPLOAD_DIR`) and are served only through authenticated admin routes.
+
+Expense-payment overpayment checks are correct for sequential requests, but the
+separate payment records and balance check are not transaction-safe under
+concurrent writes. Treat expense and resident financial writes as requiring
+transaction/replica-set work before production use.
+
 ## Validation commands
 
 Run commands from the package directory:
@@ -157,6 +173,7 @@ module, for example:
 ```bash
 cd backend
 npm test -- --run tests/payments.integration.test.js
+npm test -- --run tests/expenses.integration.test.js
 ```
 
 At Phase 7 completion, the full backend suite passed **34 tests**; backend and
