@@ -526,3 +526,144 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+.meal-page-heading {
+  display: grid;
+  gap: 16px;
+  align-items: start;
+}
+
+.meal-form {
+  display: grid;
+  gap: 18px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+}
+
+.meal-form-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.meal-form-heading h2 {
+  margin-top: 4px;
+  font-size: 1.25rem;
+}
+
+.meal-form-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.field textarea,
+.field select {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid var(--input);
+  border-radius: calc(var(--radius) - 0.25rem);
+  color: var(--foreground);
+  background: var(--background);
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.meal-filters {
+  display: grid;
+  gap: 12px;
+  align-items: end;
+}
+
+.meal-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.meal-card {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+}
+
+.meal-card-heading {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.meal-card-heading h2 {
+  margin-top: 4px;
+  font-size: 1.125rem;
+}
+
+.meal-time {
+  color: var(--primary);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.meal-description {
+  color: var(--muted-foreground);
+}
+
+.meal-items {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding-left: 18px;
+}
+
+.status-draft {
+  color: var(--muted-foreground);
+  background: var(--muted);
+}
+
+.status-published {
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+}
+
+.status-cancelled {
+  color: var(--destructive);
+  background: color-mix(in srgb, var(--destructive) 10%, var(--card));
+}
+
+@media (min-width: 40rem) {
+  .meal-page-heading {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .meal-form {
+    padding: 24px;
+  }
+
+  .meal-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .meal-items-field,
+  .meal-description-field {
+    grid-column: 1 / -1;
+  }
+
+  .meal-filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

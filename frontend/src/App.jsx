@@ -47,6 +47,11 @@ const ResidentProfilePage = lazy(() =>
     default: module.ResidentProfilePage,
   })),
 );
+const MealManagementPage = lazy(() =>
+  import('./features/meals/MealManagementPage.jsx').then((module) => ({
+    default: module.MealManagementPage,
+  })),
+);
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -164,12 +169,20 @@ function HomePage() {
             <Link className="button button-secondary" to="/admin/registrations">
               Review registrations
             </Link>
+            <Link className="button button-secondary" to="/admin/meals">
+              Manage meals
+            </Link>
           </div>
         )}
         {user?.role === 'resident' && (
-          <Link className="button button-primary" to="/profile">
-            View my profile
-          </Link>
+          <div className="dashboard-actions">
+            <Link className="button button-primary" to="/profile">
+              View my profile
+            </Link>
+            <Link className="button button-secondary" to="/meals">
+              View weekly menu
+            </Link>
+          </div>
         )}
       </section>
     </main>
@@ -292,6 +305,22 @@ function AppRoutes() {
         element={
           <ProtectedRoute requiredRole="resident">
             <ResidentProfilePage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/meals"
+        element={
+          <ProtectedRoute requiredRole="admin">
+            <MealManagementPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/meals"
+        element={
+          <ProtectedRoute requiredRole="resident">
+            <MealManagementPage />
           </ProtectedRoute>
         }
       />

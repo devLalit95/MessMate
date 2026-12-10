@@ -230,6 +230,61 @@ export function createSwaggerSpec() {
             },
           },
         },
+        '/meals': {
+          get: {
+            summary: 'List meal schedules; residents see published meals only',
+            security: [{ accessCookie: [] }],
+            responses: {
+              200: { description: 'Meal schedule list' },
+              400: { description: 'Invalid date or filter values' },
+            },
+          },
+          post: {
+            summary: 'Create a meal schedule (admin)',
+            security: [{ accessCookie: [] }],
+            responses: {
+              201: { description: 'Meal created' },
+              400: { description: 'Invalid meal data' },
+              409: { description: 'Duplicate date and meal type' },
+            },
+          },
+        },
+        '/meals/{mealId}': {
+          get: {
+            summary: 'Get a meal schedule',
+            security: [{ accessCookie: [] }],
+            parameters: [
+              {
+                name: 'mealId',
+                in: 'path',
+                required: true,
+                schema: { type: 'string' },
+              },
+            ],
+            responses: {
+              200: { description: 'Meal schedule' },
+              404: { description: 'Meal not found' },
+            },
+          },
+          patch: {
+            summary: 'Update a meal schedule or publish/cancel it (admin)',
+            security: [{ accessCookie: [] }],
+            parameters: [
+              {
+                name: 'mealId',
+                in: 'path',
+                required: true,
+                schema: { type: 'string' },
+              },
+            ],
+            responses: {
+              200: { description: 'Meal updated' },
+              400: { description: 'Invalid meal data' },
+              409: { description: 'Duplicate date and meal type' },
+              404: { description: 'Meal not found' },
+            },
+          },
+        },
       },
     },
     apis: [],

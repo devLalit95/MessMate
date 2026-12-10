@@ -116,6 +116,21 @@ export async function updateOwnResidentProfile(details) {
   return response.data.data.resident;
 }
 
+export async function listMeals(params) {
+  const response = await api.get('/meals', { params });
+  return response.data;
+}
+
+export async function createMeal(details) {
+  const response = await api.post('/meals', details);
+  return response.data.data.meal;
+}
+
+export async function updateMeal(mealId, details) {
+  const response = await api.patch(`/meals/${mealId}`, details);
+  return response.data.data.meal;
+}
+
 export async function requestPasswordReset(email) {
   const response = await api.post('/auth/forgot-password', { email });
   return response.data.data;
