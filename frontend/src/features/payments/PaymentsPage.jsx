@@ -216,6 +216,7 @@ export function PaymentsPage() {
                         <strong>{bill.residentName}</strong>
                         <span>Rent ₹{bill.roomRent}</span>
                         <span>Mess ₹{bill.messCharges}</span>
+                        <span>Guest meals ₹{bill.guestMealCharges}</span>
                         <span>Additional ₹{bill.additionalCharges}</span>
                         <span>Discount ₹{bill.discount}</span>
                         <strong>Total ₹{bill.totalPayable}</strong>
@@ -311,6 +312,7 @@ export function PaymentsPage() {
                   </span>
                 </div>
                 <dl className="bill-details">
+                  <div><dt>Guest meals</dt><dd>₹{bill.guestMealCharges}</dd></div>
                   <div><dt>Total payable</dt><dd>₹{bill.totalPayable}</dd></div>
                   <div><dt>Paid</dt><dd>₹{bill.amountPaid}</dd></div>
                   <div><dt>Balance</dt><dd>₹{bill.outstandingBalance}</dd></div>

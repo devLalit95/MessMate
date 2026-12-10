@@ -77,6 +77,11 @@ const ComplaintPage = lazy(() =>
     default: module.ComplaintPage,
   })),
 );
+const GuestMealPage = lazy(() =>
+  import('./features/guest-meals/GuestMealPage.jsx').then((module) => ({
+    default: module.GuestMealPage,
+  })),
+);
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -212,6 +217,9 @@ function HomePage() {
             <Link className="button button-secondary" to="/admin/complaints">
               Complaints
             </Link>
+            <Link className="button button-secondary" to="/admin/guest-meals">
+              Guest meals
+            </Link>
           </div>
         )}
         {user?.role === 'resident' && (
@@ -233,6 +241,9 @@ function HomePage() {
             </Link>
             <Link className="button button-secondary" to="/complaints">
               Maintenance complaints
+            </Link>
+            <Link className="button button-secondary" to="/guest-meals">
+              Guest meals
             </Link>
           </div>
         )}
@@ -437,6 +448,22 @@ function AppRoutes() {
         element={
           <ProtectedRoute requiredRole="resident">
             <ComplaintPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/guest-meals"
+        element={
+          <ProtectedRoute requiredRole="admin">
+            <GuestMealPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/guest-meals"
+        element={
+          <ProtectedRoute requiredRole="resident">
+            <GuestMealPage />
           </ProtectedRoute>
         }
       />

@@ -51,3 +51,20 @@ admins can retrieve them through the authenticated API. Status, priority,
 assignment, resolution notes, timestamps, and status history are stored with
 the complaint. Post-resolution feedback is stored on the complaint and can be
 submitted once by its resident.
+
+## Guest meal management
+
+`guestmealconfigs` stores historical and current per-meal-type guest meal rates
+(`breakfastRate`, `lunchRate`, `dinnerRate` as BSON `Decimal128`) updated by an
+admin (`updatedBy` -> `users._id`). The latest record by `createdAt` is the
+active tariff.
+
+`guestmeals` stores resident guest meal requests separate from regular resident
+attendance (`attendances`), with `resident` referencing `users._id` and
+`reviewedBy` referencing the reviewing admin in `users._id`. A partial unique
+index prevents duplicate `PENDING` or `APPROVED` requests for the same
+`{ resident, date, mealType }`. Approving a request snapshots `unitRate` and
+`totalCharge` (`Decimal128`) onto the request so subsequent tariff updates do
+not mutate historical charges. Monthly resident billing aggregates `APPROVED`
+guest meal `totalCharge` values within the billing period into
+`bills.guestMealCharges`.

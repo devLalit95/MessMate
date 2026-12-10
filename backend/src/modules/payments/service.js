@@ -4,6 +4,7 @@ import mongoose from 'mongoose';
 import AppError from '../../utils/AppError.js';
 import Attendance from '../attendance/model.js';
 import User from '../auth/model.js';
+import GuestMeal from '../guest-meals/model.js';
 import Bill from './bill.model.js';
 import Payment from './payment.model.js';
 import PaymentAllocation from './paymentAllocation.model.js';
@@ -114,10 +115,33 @@ function formatPayment(payment) {
 
 async function buildBillPreviews(input) {
   const { start, end } = periodBounds(input.periodMonth);
-  const residents = await User.find({
-    role: 'resident',
-    status: 'ACTIVE',
-  }).sort({ createdAt: 1 });
+  const [residents, guestMealSums] = await Promise.all([
+    User.find({
+      role: 'resident',
+      status: 'ACTIVE',
+    }).sort({ createdAt: 1 }),
+    GuestMeal.aggregate([
+      {
+        $match: {
+          status: 'APPROVED',
+          date: { $gte: start, $lte: end },
+        },
+      },
+      {
+        $group: {
+          _id: '$resident',
+          total: { $sum: '$totalCharge' },
+        },
+      },
+    ]),
+  ]);
+
+  const guestChargeMap = new Map(
+    guestMealSums.map((entry) => [
+      entry._id.toString(),
+      new Decimal(entry.total ? entry.total.toString() : '0.00'),
+    ]),
+  );
 
   const preview = [];
   for (const resident of residents) {
@@ -135,6 +159,7 @@ async function buildBillPreviews(input) {
         presentCount,
       );
     }
+    const guestMealCharges = guestChargeMap.get(resident.id) || new Decimal(0);
     const additionalCharges = input.additionalCharges || [];
     const additionalTotal = additionalCharges.reduce(
       (sum, charge) => sum.plus(charge.amount),
@@ -143,6 +168,7 @@ async function buildBillPreviews(input) {
     const discount = new Decimal(input.discount || '0.00');
     const total = new Decimal(roomRent)
       .plus(messCharges)
+      .plus(guestMealCharges)
       .plus(additionalTotal)
       .minus(discount);
     if (total.lt(0)) {
@@ -157,7 +183,7 @@ async function buildBillPreviews(input) {
       periodMonth: input.periodMonth,
       roomRent: new Decimal(roomRent).toFixed(2),
       messCharges: messCharges.toFixed(2),
-      guestMealCharges: '0.00',
+      guestMealCharges: guestMealCharges.toFixed(2),
       additionalCharges: additionalTotal.toFixed(2),
       discount: discount.toFixed(2),
       totalPayable: total.toFixed(2),
@@ -189,7 +215,7 @@ export async function generateBills(input, adminId) {
         periodEnd: end,
         roomRent: decimal(item.roomRent),
         messCharges: decimal(item.messCharges),
-        guestMealCharges: decimal('0.00'),
+        guestMealCharges: decimal(item.guestMealCharges),
         additionalCharges,
         discount: decimal(item.discount),
         totalPayable: decimal(item.totalPayable),

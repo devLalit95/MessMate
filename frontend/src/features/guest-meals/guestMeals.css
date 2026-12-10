@@ -1,0 +1,189 @@
+.guest-meal-page {
+  gap: 24px;
+}
+
+.guest-meal-heading {
+  display: grid;
+  gap: 12px;
+}
+
+.guest-meal-heading h1 {
+  font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+}
+
+.guest-meal-panel {
+  display: grid;
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+}
+
+.guest-meal-panel h2 {
+  margin-top: 4px;
+  font-size: 1.25rem;
+}
+
+.guest-meal-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.guest-meal-rates {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.guest-meal-rates div,
+.guest-meal-stat-card {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.guest-meal-rates dt,
+.guest-meal-stat-card dt {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+.guest-meal-rates dd,
+.guest-meal-stat-card dd {
+  margin: 4px 0 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.guest-meal-estimate {
+  margin: 0;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.guest-meal-filters {
+  display: grid;
+  gap: 12px;
+  align-items: end;
+}
+
+.guest-meal-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guest-meal-card {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+}
+
+.guest-meal-card-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.guest-meal-card-heading h3 {
+  margin-top: 4px;
+  font-size: 1.0625rem;
+}
+
+.guest-meal-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.guest-meal-notes,
+.guest-meal-rejection {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.guest-meal-rejection {
+  color: var(--destructive);
+}
+
+.guest-meal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.guest-meal-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.guest-meal-table-wrap {
+  overflow-x: auto;
+}
+
+.guest-meal-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.guest-meal-table th,
+.guest-meal-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.guest-meal-table th {
+  color: var(--muted-foreground);
+  font-weight: 600;
+}
+
+.guest-meal-success {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+@media (min-width: 40rem) {
+  .guest-meal-panel {
+    padding: 24px;
+  }
+
+  .guest-meal-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .guest-meal-notes-field {
+    grid-column: 1 / -1;
+  }
+
+  .guest-meal-filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .guest-meal-card {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .guest-meal-actions {
+    justify-content: flex-end;
+  }
+
+  .guest-meal-stats-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

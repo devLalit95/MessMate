@@ -60,25 +60,25 @@ current worktree; Phases 1–9 are implemented:
 | 7 | Resident Payment Management | Bill preview/generation, payment recording and allocation, resident bill view |
 | 8 | Expense Management | Admin expense records, custom categories, partial payments, monthly reports, private receipts |
 | 9 | Maintenance & Complaints | Resident complaints, private images, admin priority/status/assignment, history, resolution feedback |
+| 10 | Guest Meal Management | Resident requests/cancellation, admin tariff config, approval/rejection, daily counts, monthly reports, billing integration |
 
-**Next planned module: Phase 10 — Guest Meal Management.** Continue in the
-roadmap order in Section 16 of [SRS.md](./SRS.md), then proceed to dish voting
-and feedback (11), notifications (12), dashboard and reports (13), and final
-integration (14).
+**Next planned module: Phase 11 — Dish Voting & Feedback.** Continue in the
+roadmap order in Section 16 of [SRS.md](./SRS.md), then proceed to notifications
+(12), dashboard and reports (13), and final integration (14).
 
 Current feature UI routes:
 
 - Admin: `/admin/residents`, `/admin/meals`, `/admin/attendance`, `/admin/leave`,
-  `/admin/payments`, `/admin/expenses`, `/admin/complaints`
+  `/admin/payments`, `/admin/expenses`, `/admin/complaints`, `/admin/guest-meals`
 - Resident: `/profile`, `/meals`, `/attendance`, `/leave`, `/payments`,
-  `/complaints`
+  `/complaints`, `/guest-meals`
 - Both roles use `/app` for the landing dashboard; role checks are applied by
   `ProtectedRoute` in `frontend/src/App.jsx`.
 
 Backend API prefixes, all under `/api/v1`:
 
 - `/auth`, `/residents`, `/meals`, `/attendance`, `/leave`, `/payments`,
-  `/expenses`, `/complaints`
+  `/expenses`, `/complaints`, `/guest-meals`
 - Health check: `GET /api/v1/health`
 - Swagger UI: `/api/v1/docs`
 
@@ -129,8 +129,8 @@ flows, account for these known gaps:
 
 1. Billing settings are supplied when bills are previewed/generated; there is
    not yet a persisted effective-dated billing configuration.
-2. Guest meal charges currently contribute `0.00`; integrate them after Phase
-   10 exists.
+2. Approved guest meal charges from Phase 10 are now aggregated into
+   `guestMealCharges` during bill preview and generation.
 3. Payment receipts/PDFs and resident payment history/downloads are not yet
    implemented.
 4. Bill generation and payment allocation currently perform multiple database
@@ -200,4 +200,7 @@ standalone runtime-validation plan is at
 `backend/.tsupgrader/runtime-validation/eval-plan.json`.
 
 At Phase 9 completion, the full backend suite passed **41 tests**; backend and
+frontend lint passed, and the frontend production build passed.
+
+At Phase 10 completion, the full backend suite passed **44 tests**; backend and
 frontend lint passed, and the frontend production build passed.

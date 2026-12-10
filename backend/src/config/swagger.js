@@ -734,6 +734,117 @@ export function createSwaggerSpec() {
             },
           },
         },
+        '/guest-meals/config': {
+          get: {
+            summary: 'Get active guest meal rates per meal type',
+            security: [{ accessCookie: [] }],
+            responses: {
+              200: { description: 'Guest meal charge configuration' },
+            },
+          },
+          put: {
+            summary: 'Configure guest meal rates per meal type (admin)',
+            security: [{ accessCookie: [] }],
+            responses: {
+              200: { description: 'Guest meal charges updated' },
+              400: { description: 'Invalid charge amount' },
+              403: { description: 'Admin role required' },
+            },
+          },
+        },
+        '/guest-meals': {
+          get: {
+            summary: 'List guest meal requests (admin)',
+            security: [{ accessCookie: [] }],
+            responses: {
+              200: { description: 'Guest meal requests and pagination metadata' },
+              403: { description: 'Admin role required' },
+            },
+          },
+          post: {
+            summary: 'Submit a guest meal request (resident)',
+            security: [{ accessCookie: [] }],
+            responses: {
+              201: { description: 'Guest meal request submitted' },
+              400: { description: 'Invalid guest meal request' },
+              403: { description: 'Resident role required' },
+              409: { description: 'Duplicate active guest meal request' },
+            },
+          },
+        },
+        '/guest-meals/me': {
+          get: {
+            summary: 'List current resident guest meal requests (resident)',
+            security: [{ accessCookie: [] }],
+            responses: {
+              200: { description: 'Resident guest meal requests and metadata' },
+            },
+          },
+        },
+        '/guest-meals/{guestMealId}/cancel': {
+          patch: {
+            summary: 'Cancel a pending guest meal request (resident)',
+            security: [{ accessCookie: [] }],
+            parameters: [
+              { name: 'guestMealId', in: 'path', required: true, schema: { type: 'string' } },
+            ],
+            responses: {
+              200: { description: 'Guest meal request cancelled' },
+              400: { description: 'Only pending requests can be cancelled' },
+              404: { description: 'Guest meal request not found' },
+            },
+          },
+        },
+        '/guest-meals/{guestMealId}/approve': {
+          patch: {
+            summary: 'Approve a pending guest meal request (admin)',
+            security: [{ accessCookie: [] }],
+            parameters: [
+              { name: 'guestMealId', in: 'path', required: true, schema: { type: 'string' } },
+            ],
+            responses: {
+              200: { description: 'Guest meal request approved with locked charge' },
+              400: { description: 'Only pending requests can be approved' },
+              403: { description: 'Admin role required' },
+              404: { description: 'Guest meal request not found' },
+            },
+          },
+        },
+        '/guest-meals/{guestMealId}/reject': {
+          patch: {
+            summary: 'Reject a pending guest meal request with reason (admin)',
+            security: [{ accessCookie: [] }],
+            parameters: [
+              { name: 'guestMealId', in: 'path', required: true, schema: { type: 'string' } },
+            ],
+            responses: {
+              200: { description: 'Guest meal request rejected' },
+              400: { description: 'Invalid rejection reason or request state' },
+              403: { description: 'Admin role required' },
+              404: { description: 'Guest meal request not found' },
+            },
+          },
+        },
+        '/guest-meals/daily-counts': {
+          get: {
+            summary: 'Get daily guest meal counts by meal type (admin)',
+            security: [{ accessCookie: [] }],
+            responses: {
+              200: { description: 'Daily guest meal counts' },
+              403: { description: 'Admin role required' },
+            },
+          },
+        },
+        '/guest-meals/reports': {
+          get: {
+            summary: 'Generate guest meal summary and resident charges report (admin)',
+            security: [{ accessCookie: [] }],
+            responses: {
+              200: { description: 'Guest meal report' },
+              403: { description: 'Admin role required' },
+            },
+          },
+        },
       },
     },
     apis: [],

@@ -316,6 +316,58 @@ export async function downloadComplaintImage(complaintId, imageId) {
   return response.data;
 }
 
+export async function getGuestMealConfig() {
+  const response = await api.get('/guest-meals/config');
+  return response.data.data.config;
+}
+
+export async function updateGuestMealConfig(details) {
+  const response = await api.put('/guest-meals/config', details);
+  return response.data.data.config;
+}
+
+export async function createGuestMeal(details) {
+  const response = await api.post('/guest-meals', details);
+  return response.data.data.guestMeal;
+}
+
+export async function listOwnGuestMeals(params) {
+  const response = await api.get('/guest-meals/me', { params });
+  return response.data;
+}
+
+export async function listGuestMeals(params) {
+  const response = await api.get('/guest-meals', { params });
+  return response.data;
+}
+
+export async function cancelGuestMeal(guestMealId) {
+  const response = await api.patch(`/guest-meals/${guestMealId}/cancel`);
+  return response.data.data.guestMeal;
+}
+
+export async function approveGuestMeal(guestMealId) {
+  const response = await api.patch(`/guest-meals/${guestMealId}/approve`);
+  return response.data.data.guestMeal;
+}
+
+export async function rejectGuestMeal(guestMealId, reason) {
+  const response = await api.patch(`/guest-meals/${guestMealId}/reject`, {
+    reason,
+  });
+  return response.data.data.guestMeal;
+}
+
+export async function getDailyGuestMealCounts(params) {
+  const response = await api.get('/guest-meals/daily-counts', { params });
+  return response.data.data;
+}
+
+export async function getGuestMealReport(params) {
+  const response = await api.get('/guest-meals/reports', { params });
+  return response.data.data.report;
+}
+
 export async function requestPasswordReset(email) {
   const response = await api.post('/auth/forgot-password', { email });
   return response.data.data;
