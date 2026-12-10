@@ -1,6 +1,7 @@
 import mongoose from 'mongoose';
 import AppError from '../../utils/AppError.js';
 import Meal from '../meals/model.js';
+import Leave from '../leave/model.js';
 import Attendance from './model.js';
 
 function dateValue(value) {
@@ -74,6 +75,18 @@ async function findPublishedMeal(mealId) {
 
 export async function markAttendance(residentId, mealId) {
   const meal = await findPublishedMeal(mealId);
+  const approvedLeave = await Leave.findOne({
+    resident: residentId,
+    status: 'APPROVED',
+    startDate: { $lte: meal.date },
+    endDate: { $gte: meal.date },
+  });
+  if (approvedLeave) {
+    throw new AppError(
+      'Attendance cannot be marked during approved leave',
+      409,
+    );
+  }
   if (new Date() >= cutoffDate(meal)) {
     throw new AppError('Attendance cannot be changed after the meal cutoff', 400);
   }

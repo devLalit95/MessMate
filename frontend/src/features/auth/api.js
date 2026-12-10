@@ -158,6 +158,36 @@ export async function correctAttendance(attendanceId, details) {
   return response.data.data.attendance;
 }
 
+export async function createLeave(details) {
+  const response = await api.post('/leave', details);
+  return response.data.data.leave;
+}
+
+export async function listOwnLeaves(params) {
+  const response = await api.get('/leave/me', { params });
+  return response.data;
+}
+
+export async function listLeaves(params) {
+  const response = await api.get('/leave', { params });
+  return response.data;
+}
+
+export async function cancelLeave(leaveId) {
+  const response = await api.patch(`/leave/${leaveId}/cancel`);
+  return response.data.data.leave;
+}
+
+export async function approveLeave(leaveId) {
+  const response = await api.patch(`/leave/${leaveId}/approve`);
+  return response.data.data.leave;
+}
+
+export async function rejectLeave(leaveId, reason) {
+  const response = await api.patch(`/leave/${leaveId}/reject`, { reason });
+  return response.data.data.leave;
+}
+
 export async function requestPasswordReset(email) {
   const response = await api.post('/auth/forgot-password', { email });
   return response.data.data;

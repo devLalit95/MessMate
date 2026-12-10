@@ -664,6 +664,153 @@
   }
 }
 
+.leave-page-heading {
+  display: grid;
+  gap: 16px;
+  align-items: start;
+}
+
+.leave-form {
+  display: grid;
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+}
+
+.leave-form h2,
+.leave-rejection-form h2 {
+  margin-top: 4px;
+  font-size: 1.25rem;
+}
+
+.leave-form-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.leave-filters {
+  max-width: 220px;
+}
+
+.leave-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.leave-card {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+}
+
+.leave-card-heading {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.leave-card-heading h2 {
+  margin-top: 4px;
+  font-size: 1.125rem;
+}
+
+.leave-reason,
+.leave-rejection {
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+
+.leave-rejection {
+  color: var(--destructive);
+}
+
+.leave-actions,
+.leave-rejection-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.leave-rejection-form {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+}
+
+.leave-rejection-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--input);
+  border-radius: calc(var(--radius) - 0.25rem);
+  color: var(--foreground);
+  background: var(--background);
+  resize: vertical;
+}
+
+.status-approved {
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+}
+
+.status-rejected {
+  color: var(--destructive);
+  background: color-mix(in srgb, var(--destructive) 10%, var(--card));
+}
+
+.status-pending {
+  color: var(--muted-foreground);
+  background: var(--muted);
+}
+
+.status-cancelled {
+  color: var(--muted-foreground);
+  background: var(--muted);
+}
+
+@media (min-width: 40rem) {
+  .leave-form {
+    padding: 24px;
+  }
+
+  .leave-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .leave-reason-field {
+    grid-column: 1 / -1;
+  }
+
+  .leave-card {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .leave-actions {
+    justify-content: flex-end;
+  }
+
+  .leave-rejection-actions {
+    justify-content: flex-end;
+  }
+
+  .leave-rejection-form {
+    width: min(100%, 36rem);
+  }
+}
+
 .meal-page-heading {
   display: grid;
   gap: 16px;

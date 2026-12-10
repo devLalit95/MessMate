@@ -357,6 +357,76 @@ export function createSwaggerSpec() {
                 404: { description: 'Attendance not found' },
               },
             },
+            '/leave': {
+              post: {
+                summary: 'Submit a leave application (resident)',
+                security: [{ accessCookie: [] }],
+                responses: {
+                  201: { description: 'Leave application submitted' },
+                  400: { description: 'Invalid leave date range or reason' },
+                  409: { description: 'Overlapping leave exists' },
+                },
+              },
+              get: {
+                summary: 'List leave applications (admin)',
+                security: [{ accessCookie: [] }],
+                responses: {
+                  200: { description: 'Leave applications and pagination metadata' },
+                  403: { description: 'Admin role required' },
+                },
+              },
+            },
+            '/leave/me': {
+              get: {
+                summary: 'Get the current resident leave history',
+                security: [{ accessCookie: [] }],
+                responses: {
+                  200: { description: 'Resident leave applications' },
+                },
+              },
+            },
+            '/leave/{leaveId}/cancel': {
+              patch: {
+                summary: 'Cancel a pending leave application (resident)',
+                security: [{ accessCookie: [] }],
+                parameters: [
+                  { name: 'leaveId', in: 'path', required: true, schema: { type: 'string' } },
+                ],
+                responses: {
+                  200: { description: 'Leave application cancelled' },
+                  400: { description: 'Leave is no longer pending' },
+                  404: { description: 'Leave application not found' },
+                },
+              },
+            },
+            '/leave/{leaveId}/approve': {
+              patch: {
+                summary: 'Approve a pending leave application (admin)',
+                security: [{ accessCookie: [] }],
+                parameters: [
+                  { name: 'leaveId', in: 'path', required: true, schema: { type: 'string' } },
+                ],
+                responses: {
+                  200: { description: 'Leave application approved and attendance synchronized' },
+                  400: { description: 'Leave is no longer pending' },
+                  404: { description: 'Leave application not found' },
+                },
+              },
+            },
+            '/leave/{leaveId}/reject': {
+              patch: {
+                summary: 'Reject a pending leave application (admin)',
+                security: [{ accessCookie: [] }],
+                parameters: [
+                  { name: 'leaveId', in: 'path', required: true, schema: { type: 'string' } },
+                ],
+                responses: {
+                  200: { description: 'Leave application rejected' },
+                  400: { description: 'Invalid rejection reason or leave status' },
+                  404: { description: 'Leave application not found' },
+                },
+              },
+            },
           },
         },
       },

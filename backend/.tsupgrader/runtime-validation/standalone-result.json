@@ -1,0 +1,192 @@
+{
+  "planHash": "26e202a1a865d9d66e1fe5e097cabe25a8df8fe6a994cafe2e1e7c8b843df82d",
+  "phase": "standalone",
+  "recordedAtUtc": "2026-12-10T14:19:24.2433958Z",
+  "retryCount": 0,
+  "resetBaseline": false,
+  "complete": true,
+  "result": {
+    "setupSucceeded": true,
+    "setupDurationMs": 8595,
+    "setupFailureOutput": null,
+    "assertions": [
+      {
+        "name": "backend-lint",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "npm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\n\n\u003E backend@1.0.0 lint\n\u003E eslint .\n\n",
+        "durationMs": 694
+      },
+      {
+        "name": "health-endpoint-200",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n{\u0022success\u0022:true,\u0022message\u0022:\u0022MessMate API is healthy\u0022,\u0022data\u0022:{\u0022status\u0022:\u0022ok\u0022,\u0022environment\u0022:\u0022development\u0022},\u0022meta\u0022:null}\n--- server output ---\nnpm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\n\n\u003E backend@1.0.0 start\n\u003E node src/server.js\n\n{\u0022level\u0022:\u0022info\u0022,\u0022message\u0022:\u0022MongoDB connected\u0022,\u0022timestamp\u0022:\u00222026-12-10T14:19:19.238Z\u0022}\n{\u0022level\u0022:\u0022info\u0022,\u0022message\u0022:\u0022MessMate API listening on port 5000\u0022,\u0022timestamp\u0022:\u00222026-12-10T14:19:19.244Z\u0022}\n\u001B[0mGET /api/v1/health \u001B[32m200\u001B[0m 1.783 ms - 115\u001B[0m\n",
+        "durationMs": 1122
+      },
+      {
+        "name": "health-endpoint-response",
+        "kind": "http-probe",
+        "verificationMethod": "output-contains",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n{\u0022success\u0022:true,\u0022message\u0022:\u0022MessMate API is healthy\u0022,\u0022data\u0022:{\u0022status\u0022:\u0022ok\u0022,\u0022environment\u0022:\u0022development\u0022},\u0022meta\u0022:null}\n--- server output ---\nnpm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\n\n\u003E backend@1.0.0 start\n\u003E node src/server.js\n\n{\u0022level\u0022:\u0022info\u0022,\u0022message\u0022:\u0022MongoDB connected\u0022,\u0022timestamp\u0022:\u00222026-12-10T14:19:20.286Z\u0022}\n{\u0022level\u0022:\u0022info\u0022,\u0022message\u0022:\u0022MessMate API listening on port 5000\u0022,\u0022timestamp\u0022:\u00222026-12-10T14:19:20.291Z\u0022}\n\u001B[0mGET /api/v1/health \u001B[32m200\u001B[0m 2.515 ms - 115\u001B[0m\n",
+        "durationMs": 943
+      },
+      {
+        "name": "tests-pass",
+        "kind": "process",
+        "verificationMethod": "test-results",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "npm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\n\n\u003E backend@1.0.0 test\n\u003E vitest run\n\n\n RUN  v4.1.12 /home/lalit/React/MessMate/backend\n\n\u001B[0mGET /api/v1/health \u001B[32m200\u001B[0m 3.460 ms - 108\u001B[0m\n\u001B[0mPOST /api/v1/auth/login \u001B[32m200\u001B[0m 25.091 ms - 231\u001B[0m\n\u001B[0mPOST /api/v1/auth/login \u001B[32m200\u001B[0m 25.346 ms - 252\u001B[0m\n\u001B[0mPOST /api/v1/meals \u001B[32m201\u001B[0m 16.873 ms - 398\u001B[0m\n\u001B[0mPOST /api/v1/auth/login \u001B[32m200\u001B[0m 56.023 ms - 235\u001B[0m\n\u001B[0mPOST /api/v1/attendance/meals/6b1ab4ea14180ac2e99f8126 \u001B[32m201\u001B[0m 47.407 ms - 342\u001B[0m\n\u001B[0mPATCH /api/v1/meals/6b1ab4eaefe146c05f5941e9 \u001B[32m200\u001B[0m 48.579 ms - 367\u001B[0m\n\u001B[0mPOST /api/v1/attendance/meals/6b1ab4ea14180ac2e99f8126 \u001B[33m409\u001B[0m 19.193 ms - 90\u001B[0m\n\u001B[0mPOST /api/v1/auth/login \u001B[32m200\u001B[0m 7.398 ms - 241\u001B[0m\n\u001B[0mDELETE /api/v1/attendance/meals/6b1ab4ea14180ac2e99f8126 \u001B[32m200\u001B[0m 19.127 ms - 388\u001B[0m\n\u001B[0mPOST /api/v1/meals \u001B[32m201\u001B[0m 6.495 ms - 319\u001B[0m\n\u001B[0mPOST /api/v1/meals \u001B[33m409\u001B[0m 11.316 ms - 100\u001B[0m\n\u001B[0mPOST /api/v1/auth/login \u001B[32m200\u001B[0m 7.393 ms - 249\u001B[0m\n\u001B[0mPOST /api/v1/meals \u001B[33m400\u001B[0m 7.018 ms - 59\u001B[0m\n\u001B[0mPOST /api/v1/attendance/meals/6b1ab4ea14180ac2e99f812d \u001B[33m400\u001B[0m 6.472 ms - 92\u001B[0m\n\u001B[0mDELETE /api/v1/attendance/meals/6b1ab4ea14180ac2e99f8130 \u001B[33m400\u001B[0m 4.770 ms - 92\u001B[0m\n\u001B[0mPOST /api/v1/auth/login \u001B[32m200\u001B[0m 7.630 ms - 235\u001B[0m\n\u001B[0mPOST /api/v1/auth/login \u001B[32m200\u001B[0m 6.712 ms - 236\u001B[0m\n\u001B[0mPOST /api/v1/auth/login \u001B[32m200\u001B[0m 7.721 ms - 241\u001B[0m\n\u001B[0mPOST /api/v1/meals \u001B[32m201\u001B[0m 6.063 ms - 364\u001B[0m\n\u001B[0mPOST /api/v1/meals \u001B[32m201\u001B[0m 5.704 ms - 310\u001B[0m\n\u001B[0mGET /api/v1/attendance?date=2099-12-11\u0026mealType=lunch \u001B[32m200\u001B[0m 18.889 ms - 471\u001B[0m\n\u001B[0mGET /api/v1/meals?dateFrom=2026-12-14\u0026dateTo=2026-12-20 \u001B[32m200\u001B[0m 9.984 ms - 407\u001B[0m\n\u001B[0mPATCH /api/v1/attendance/6b1ab4ea14180ac2e99f8135 \u001B[32m200\u001B[0m 11.761 ms - 611\u001B[0m\n\u001B[0mPOST /api/v1/auth/login \u001B[32m200\u001B[0m 6.128 ms - 246\u001B[0m\n\u001B[0mPOST /api/v1/meals \u001B[33m403\u001B[0m 4.282 ms - 51\u001B[0m\n\u001B[0mPOST /api/v1/auth/login \u001B[32m200\u001B[0m 6.777 ms - 247\u001B[0m\n\u001B[0mPATCH /api/v1/meals/6b1ab4eaefe146c05f5941fa \u001B[33m403\u001B[0m 3.543 ms - 51\u001B[0m\n\u001B[0mGET /api/v1/attendance \u001B[33m403\u001B[0m 3.293 ms - 51\u001B[0m\n\u001B[0mPOST /api/v1/auth/login \u001B[32m200\u001B[0m 6.432 ms - 241\u001B[0m\n\u001B[0mPOST /api/v1/attendance/meals/6b1ab4ea14180ac2e99f8139 \u001B[32m201\u001B[0m 5.154 ms - 342\u001B[0m\n\u001B[0mGET /api/v1/attendance/me \u001B[32m200\u001B[0m 5.951 ms - 392\u001B[0m\n\u001B[0mPATCH /api/v1/attendance/6b1ab4ea14180ac2e99f813f \u001B[32m200\u001B[0m 6.735 ms - 565\u001B[0m\n\u001B[0mPOST /api/v1/auth/register \u001B[32m201\u001B[0m 297.926 ms - 267\u001B[0m\n\u001B[0mPOST /api/v1/auth/register \u001B[33m400\u001B[0m 3.239 ms - 59\u001B[0m\n\u001B[0mPOST /api/v1/residents \u001B[32m201\u001B[0m 287.694 ms - 551\u001B[0m\n\u001B[0mPOST /api/v1/auth/register \u001B[32m201\u001B[0m 234.434 ms - 264\u001B[0m\n\u001B[0mPOST /api/v1/auth/login \u001B[32m200\u001B[0m 239.942 ms - 253\u001B[0m\n\u001B[0mGET /api/v1/auth/me \u001B[32m200\u001B[0m 3.627 ms - 243\u001B[0m\n\u001B[0mGET /api/v1/residents/me \u001B[33m403\u001B[0m 5.569 ms - 118\u001B[0m\n\u001B[0mPOST /api/v1/auth/register \u001B[33m409\u001B[0m 244.979 ms - 83\u001B[0m\n\u001B[0mPOST /api/v1/auth/register \u001B[33m400\u001B[0m 0.854 ms - 59\u001B[0m\n\u001B[0mPOST /api/v1/auth/login \u001B[33m400\u001B[0m 0.864 ms - 59\u001B[0m\n\u001B[0mPOST /api/v1/auth/login \u001B[33m403\u001B[0m 3.991 ms - 81\u001B[0m\n\u001B[0mPOST /api/v1/auth/login \u001B[32m200\u001B[0m 12.010 ms - 233\u001B[0m\n\u001B[0mGET /api/v1/auth/me \u001B[32m200\u001B[0m 4.852 ms - 223\u001B[0m\n\u001B[0mPOST /api/v1/auth/login \u001B[32m200\u001B[0m 6.243 ms - 234\u001B[0m\n\u001B[0mPOST /api/v1/auth/refresh \u001B[32m200\u001B[0m 10.488 ms - 229\u001B[0m\n\u001B[0mPOST /api/v1/auth/refresh \u001B[33m401\u001B[0m 2.694 ms - 63\u001B[0m\n\u001B[0mPOST /api/v1/auth/login \u001B[32m200\u001B[0m 6.244 ms - 233\u001B[0m\n\u001B[0mPOST /api/v1/auth/logout \u001B[32m200\u001B[0m 2.991 ms - 76\u001B[0m\n\u001B[0mGET /api/v1/auth/me \u001B[33m401\u001B[0m 3.858 ms - 65\u001B[0m\n\u001B[0mPOST /api/v1/auth/login \u001B[32m200\u001B[0m 6.668 ms - 226\u001B[0m\n\u001B[0mPOST /api/v1/auth/login \u001B[32m200\u001B[0m 6.516 ms - 235\u001B[0m\n\u001B[0mGET /api/v1/auth/registrations \u001B[32m200\u001B[0m 5.270 ms - 210\u001B[0m\n\u001B[0mGET /api/v1/auth/registrations \u001B[33m403\u001B[0m 3.914 ms - 51\u001B[0m\n\u001B[0mPATCH /api/v1/auth/registrations/6b1ab4eb6a01e930c2c79118/approve \u001B[33m403\u001B[0m 2.755 ms - 51\u001B[0m\n\u001B[0mPATCH /api/v1/auth/registrations/6b1ab4eb6a\n\u2026[truncated]",
+        "durationMs": 3607,
+        "testResults": {
+          "testFramework": "vitest",
+          "runnerDetectedFrom": "package_json",
+          "testsTotal": 26,
+          "testsPassed": 26,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "parseFailed": false
+        }
+      }
+    ],
+    "executions": [
+      {
+        "source": "setup[0]",
+        "resolvedExecutable": "/usr/bin/npm",
+        "args": [
+          "ci"
+        ],
+        "cwd": "/home/lalit/React/MessMate/backend",
+        "env": {},
+        "prependPath": [],
+        "platform": "linux",
+        "nodeExecutable": "/usr/bin/node",
+        "nodeVersion": "v20.20.2",
+        "packageManager": "npm",
+        "packageManagerExecutable": "/usr/bin/npm",
+        "packageManagerVersion": "11.19.0",
+        "cleanup": {
+          "RootProcessId": 44443,
+          "Completed": true,
+          "ProcessesObserved": 1,
+          "ProcessesTerminated": 0,
+          "Failure": null
+        }
+      },
+      {
+        "source": "backend-lint",
+        "resolvedExecutable": "/usr/bin/npm",
+        "args": [
+          "run",
+          "lint"
+        ],
+        "cwd": "/home/lalit/React/MessMate/backend",
+        "env": {},
+        "prependPath": [],
+        "platform": "linux",
+        "nodeExecutable": "/usr/bin/node",
+        "nodeVersion": "v20.20.2",
+        "packageManager": "npm",
+        "packageManagerExecutable": "/usr/bin/npm",
+        "packageManagerVersion": "11.19.0",
+        "cleanup": {
+          "RootProcessId": 44563,
+          "Completed": true,
+          "ProcessesObserved": 1,
+          "ProcessesTerminated": 0,
+          "Failure": null
+        }
+      },
+      {
+        "source": "health-endpoint-200",
+        "resolvedExecutable": "/usr/bin/npm",
+        "args": [
+          "run",
+          "start"
+        ],
+        "cwd": "/home/lalit/React/MessMate/backend",
+        "env": {},
+        "prependPath": [],
+        "platform": "linux",
+        "nodeExecutable": "/usr/bin/node",
+        "nodeVersion": "v20.20.2",
+        "packageManager": "npm",
+        "packageManagerExecutable": "/usr/bin/npm",
+        "packageManagerVersion": "11.19.0",
+        "cleanup": {
+          "RootProcessId": 44586,
+          "Completed": true,
+          "ProcessesObserved": 1,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "health-endpoint-response",
+        "resolvedExecutable": "/usr/bin/npm",
+        "args": [
+          "run",
+          "start"
+        ],
+        "cwd": "/home/lalit/React/MessMate/backend",
+        "env": {},
+        "prependPath": [],
+        "platform": "linux",
+        "nodeExecutable": "/usr/bin/node",
+        "nodeVersion": "v20.20.2",
+        "packageManager": "npm",
+        "packageManagerExecutable": "/usr/bin/npm",
+        "packageManagerVersion": "11.19.0",
+        "cleanup": {
+          "RootProcessId": 44631,
+          "Completed": true,
+          "ProcessesObserved": 1,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "tests-pass",
+        "resolvedExecutable": "/usr/bin/npm",
+        "args": [
+          "test"
+        ],
+        "cwd": "/home/lalit/React/MessMate/backend",
+        "env": {},
+        "prependPath": [],
+        "platform": "linux",
+        "nodeExecutable": "/usr/bin/node",
+        "nodeVersion": "v20.20.2",
+        "packageManager": "npm",
+        "packageManagerExecutable": "/usr/bin/npm",
+        "packageManagerVersion": "11.19.0",
+        "cleanup": {
+          "RootProcessId": 44658,
+          "Completed": true,
+          "ProcessesObserved": 1,
+          "ProcessesTerminated": 0,
+          "Failure": null
+        }
+      }
+    ]
+  }
+}

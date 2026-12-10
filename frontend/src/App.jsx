@@ -57,6 +57,11 @@ const AttendancePage = lazy(() =>
     default: module.AttendancePage,
   })),
 );
+const LeavePage = lazy(() =>
+  import('./features/leave/LeavePage.jsx').then((module) => ({
+    default: module.LeavePage,
+  })),
+);
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -180,6 +185,9 @@ function HomePage() {
             <Link className="button button-secondary" to="/admin/attendance">
               Meal attendance
             </Link>
+            <Link className="button button-secondary" to="/admin/leave">
+              Leave requests
+            </Link>
           </div>
         )}
         {user?.role === 'resident' && (
@@ -192,6 +200,9 @@ function HomePage() {
             </Link>
             <Link className="button button-secondary" to="/attendance">
               My attendance
+            </Link>
+            <Link className="button button-secondary" to="/leave">
+              Leave applications
             </Link>
           </div>
         )}
@@ -348,6 +359,22 @@ function AppRoutes() {
         element={
           <ProtectedRoute requiredRole="resident">
             <AttendancePage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/leave"
+        element={
+          <ProtectedRoute requiredRole="admin">
+            <LeavePage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/leave"
+        element={
+          <ProtectedRoute requiredRole="resident">
+            <LeavePage />
           </ProtectedRoute>
         }
       />

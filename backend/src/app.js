@@ -11,6 +11,7 @@ import authRoutes from './modules/auth/routes.js';
 import residentRoutes from './modules/residents/routes.js';
 import mealRoutes from './modules/meals/routes.js';
 import attendanceRoutes from './modules/attendance/routes.js';
+import leaveRoutes from './modules/leave/routes.js';
 
 const app = express();
 
@@ -41,6 +42,7 @@ app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/residents', residentRoutes);
 app.use('/api/v1/meals', mealRoutes);
 app.use('/api/v1/attendance', attendanceRoutes);
+app.use('/api/v1/leave', leaveRoutes);
 app.use('/api/v1/docs', swaggerUi.serve, swaggerUi.setup(createSwaggerSpec()));
 app.use(notFoundHandler);
 app.use(errorHandler);
