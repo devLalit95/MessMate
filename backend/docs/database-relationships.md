@@ -84,3 +84,15 @@ resident per poll; vote changes update the existing `PollVote` record only when
 `foodfeedbacks` is kept strictly separate from poll voting and stores resident
 star ratings (`1`–`5`) and written comments per meal date and `mealType`, with a
 unique compound index `{ resident, date, mealType }`.
+
+## Notifications and announcements
+
+`announcements` stores property-wide announcements (`GENERAL`, `MENU_CHANGE`,
+`PAYMENT_DUE`, `MAINTENANCE`) published by admins (`publishedBy` -> `users._id`)
+so both current and newly onboarded residents can view previous announcements.
+
+`notifications` stores per-resident in-app notifications (`recipient` ->
+`users._id`) with `type` (`ANNOUNCEMENT`, `MENU_CHANGE`, `PAYMENT_DUE`,
+`LEAVE_UPDATE`, `COMPLAINT_UPDATE`, `GUEST_MEAL_UPDATE`), read state (`isRead`,
+`readAt`), optional `announcement` -> `announcements._id`, and optional
+`referenceId` / `referenceModel` linking to the triggering domain record.

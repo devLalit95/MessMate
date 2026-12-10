@@ -5,6 +5,7 @@ import AppError from '../../utils/AppError.js';
 import Attendance from '../attendance/model.js';
 import User from '../auth/model.js';
 import GuestMeal from '../guest-meals/model.js';
+import { notifyResident } from '../notifications/service.js';
 import Bill from './bill.model.js';
 import Payment from './payment.model.js';
 import PaymentAllocation from './paymentAllocation.model.js';
@@ -224,6 +225,15 @@ export async function generateBills(input, adminId) {
         dueDate: dateValue(input.dueDate),
         status: 'UNPAID',
         generatedBy: adminId,
+      });
+      await notifyResident({
+        recipientId: resident._id,
+        type: 'PAYMENT_DUE',
+        title: `Monthly bill generated (${item.periodMonth})`,
+        message: `Your bill for ${item.periodMonth} is ₹${item.totalPayable}, due on ${input.dueDate}.`,
+        referenceId: bill.id,
+        referenceModel: 'Bill',
+        createdBy: adminId,
       });
       generated.push(formatBill(bill));
     } catch (error) {

@@ -4,6 +4,7 @@ import path from 'node:path';
 import mongoose from 'mongoose';
 import AppError from '../../utils/AppError.js';
 import logger from '../../utils/logger.js';
+import { notifyResident } from '../notifications/service.js';
 import Complaint from './model.js';
 
 const imageTypes = new Map([
@@ -253,6 +254,15 @@ export async function updateComplaint(complaintId, input, adminId) {
       changedAt: now,
     });
     await complaint.save();
+    await notifyResident({
+      recipientId: complaint.resident,
+      type: 'COMPLAINT_UPDATE',
+      title: `Complaint ${complaint.complaintId} updated`,
+      message: `Your ${complaint.category.toLowerCase().replaceAll('_', ' ')} complaint is now ${complaint.status.replaceAll('_', ' ')} (priority: ${complaint.priority}).${complaint.resolutionNotes ? ` Notes: ${complaint.resolutionNotes}` : ''}`,
+      referenceId: complaint.id,
+      referenceModel: 'Complaint',
+      createdBy: adminId,
+    });
   }
   await populateComplaint(complaint);
   return formatComplaint(complaint);

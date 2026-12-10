@@ -1,5 +1,6 @@
 import mongoose from 'mongoose';
 import AppError from '../../utils/AppError.js';
+import { notifyActiveResidents } from '../notifications/service.js';
 import Meal from './model.js';
 
 function dateValue(value) {
@@ -39,6 +40,16 @@ export async function createMeal(input, userId) {
       createdBy: userId,
       updatedBy: userId,
     });
+    if (meal.status === 'PUBLISHED') {
+      await notifyActiveResidents({
+        type: 'MENU_CHANGE',
+        title: `Menu published for ${meal.date.toISOString().slice(0, 10)} (${meal.mealType})`,
+        message: `${meal.mealType} menu (${meal.startTime}–${meal.endTime}): ${meal.menuItems.join(', ')}.`,
+        referenceId: meal.id,
+        referenceModel: 'Meal',
+        createdBy: userId,
+      });
+    }
     return formatMeal(meal);
   } catch (error) {
     if (error?.code === 11000) {
@@ -116,6 +127,8 @@ export async function updateMeal(mealId, input, userId) {
     throw new AppError('Meal not found', 404);
   }
 
+  const wasPublished = meal.status === 'PUBLISHED';
+
   const nextStartTime = input.startTime ?? meal.startTime;
   const nextEndTime = input.endTime ?? meal.endTime;
   if (nextEndTime <= nextStartTime) {
@@ -156,6 +169,20 @@ export async function updateMeal(mealId, input, userId) {
       );
     }
     throw error;
+  }
+
+  if (meal.status === 'PUBLISHED' || (wasPublished && meal.status !== 'DRAFT')) {
+    await notifyActiveResidents({
+      type: 'MENU_CHANGE',
+      title: `Menu updated for ${meal.date.toISOString().slice(0, 10)} (${meal.mealType})`,
+      message:
+        meal.status === 'CANCELLED'
+          ? `The ${meal.mealType} meal on ${meal.date.toISOString().slice(0, 10)} has been cancelled.`
+          : `${meal.mealType} menu (${meal.startTime}–${meal.endTime}): ${meal.menuItems.join(', ')}.`,
+      referenceId: meal.id,
+      referenceModel: 'Meal',
+      createdBy: userId,
+    });
   }
 
   return formatMeal(meal);

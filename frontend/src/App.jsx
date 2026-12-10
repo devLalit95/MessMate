@@ -87,6 +87,11 @@ const VotingPage = lazy(() =>
     default: module.VotingPage,
   })),
 );
+const NotificationsPage = lazy(() =>
+  import('./features/notifications/NotificationsPage.jsx').then((module) => ({
+    default: module.NotificationsPage,
+  })),
+);
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -228,6 +233,9 @@ function HomePage() {
             <Link className="button button-secondary" to="/admin/voting">
               Dish voting
             </Link>
+            <Link className="button button-secondary" to="/admin/notifications">
+              Notifications
+            </Link>
           </div>
         )}
         {user?.role === 'resident' && (
@@ -255,6 +263,9 @@ function HomePage() {
             </Link>
             <Link className="button button-secondary" to="/voting">
               Dish voting &amp; feedback
+            </Link>
+            <Link className="button button-secondary" to="/notifications">
+              Notifications
             </Link>
           </div>
         )}
@@ -491,6 +502,22 @@ function AppRoutes() {
         element={
           <ProtectedRoute requiredRole="resident">
             <VotingPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/notifications"
+        element={
+          <ProtectedRoute requiredRole="admin">
+            <NotificationsPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/notifications"
+        element={
+          <ProtectedRoute requiredRole="resident">
+            <NotificationsPage />
           </ProtectedRoute>
         }
       />

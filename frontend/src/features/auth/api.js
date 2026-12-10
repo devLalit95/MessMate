@@ -408,6 +408,41 @@ export async function listFoodFeedback(params) {
   return response.data;
 }
 
+export async function publishAnnouncement(details) {
+  const response = await api.post('/notifications/announcements', details);
+  return response.data.data;
+}
+
+export async function listAnnouncements(params) {
+  const response = await api.get('/notifications/announcements', { params });
+  return response.data;
+}
+
+export async function notifyPaymentDues(details) {
+  const response = await api.post('/notifications/payment-dues', details);
+  return response.data.data;
+}
+
+export async function listOwnNotifications(params) {
+  const response = await api.get('/notifications/me', { params });
+  return response.data;
+}
+
+export async function listAdminNotifications(params) {
+  const response = await api.get('/notifications', { params });
+  return response.data;
+}
+
+export async function markNotificationAsRead(notificationId) {
+  const response = await api.patch(`/notifications/${notificationId}/read`);
+  return response.data.data.notification;
+}
+
+export async function markAllNotificationsAsRead() {
+  const response = await api.patch('/notifications/me/read-all');
+  return response.data.data;
+}
+
 export async function requestPasswordReset(email) {
   const response = await api.post('/auth/forgot-password', { email });
   return response.data.data;

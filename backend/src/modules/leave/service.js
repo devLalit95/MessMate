@@ -1,6 +1,7 @@
 import mongoose from 'mongoose';
 import AppError from '../../utils/AppError.js';
 import Attendance from '../attendance/model.js';
+import { notifyResident } from '../notifications/service.js';
 import Leave from './model.js';
 
 function dateValue(value) {
@@ -166,6 +167,16 @@ export async function approveLeave(leaveId, adminId) {
     await Promise.all(attendanceRecords.map((attendance) => attendance.save()));
   }
 
+  await notifyResident({
+    recipientId: leave.resident,
+    type: 'LEAVE_UPDATE',
+    title: 'Leave application approved',
+    message: `Your leave from ${leave.startDate.toISOString().slice(0, 10)} to ${leave.endDate.toISOString().slice(0, 10)} has been approved.`,
+    referenceId: leave.id,
+    referenceModel: 'Leave',
+    createdBy: adminId,
+  });
+
   return formatLeave(leave);
 }
 
@@ -184,6 +195,17 @@ export async function rejectLeave(leaveId, reason, adminId) {
   leave.reviewedBy = adminId;
   leave.reviewedAt = new Date();
   await leave.save();
+
+  await notifyResident({
+    recipientId: leave.resident,
+    type: 'LEAVE_UPDATE',
+    title: 'Leave application rejected',
+    message: `Your leave from ${leave.startDate.toISOString().slice(0, 10)} to ${leave.endDate.toISOString().slice(0, 10)} was rejected: ${reason}`,
+    referenceId: leave.id,
+    referenceModel: 'Leave',
+    createdBy: adminId,
+  });
+
   return formatLeave(leave);
 }
 

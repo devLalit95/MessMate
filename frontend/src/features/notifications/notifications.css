@@ -1,0 +1,117 @@
+.notifications-page {
+  gap: 24px;
+}
+
+.notifications-heading {
+  display: grid;
+  gap: 12px;
+}
+
+.notifications-heading h1 {
+  font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+}
+
+.notifications-panel {
+  display: grid;
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+}
+
+.notifications-panel h2 {
+  margin-top: 4px;
+  font-size: 1.25rem;
+}
+
+.notifications-panel-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.notifications-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.notifications-full-field {
+  grid-column: 1 / -1;
+}
+
+.notifications-filters {
+  display: grid;
+  gap: 12px;
+  align-items: end;
+}
+
+.notifications-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notification-card {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.notification-card-unread {
+  border-color: var(--primary);
+  background: var(--accent);
+}
+
+.notification-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.notification-card-header h3 {
+  margin-top: 4px;
+  font-size: 1.0625rem;
+}
+
+.notification-message {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.notification-meta {
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+}
+
+.notifications-success {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+@media (min-width: 40rem) {
+  .notifications-panel {
+    padding: 24px;
+  }
+
+  .notifications-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .notifications-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .notification-card {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+}

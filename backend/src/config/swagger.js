@@ -931,6 +931,74 @@ export function createSwaggerSpec() {
             },
           },
         },
+        '/notifications/announcements': {
+          get: {
+            summary: 'List published announcements (admin or resident)',
+            security: [{ accessCookie: [] }],
+            responses: {
+              200: { description: 'Announcements and pagination metadata' },
+            },
+          },
+          post: {
+            summary: 'Publish an announcement or menu change broadcast (admin)',
+            security: [{ accessCookie: [] }],
+            responses: {
+              201: { description: 'Announcement published and active residents notified' },
+              403: { description: 'Admin role required' },
+            },
+          },
+        },
+        '/notifications/payment-dues': {
+          post: {
+            summary: 'Send payment due reminders to residents with unpaid balances (admin)',
+            security: [{ accessCookie: [] }],
+            responses: {
+              201: { description: 'Payment due notifications sent' },
+              403: { description: 'Admin role required' },
+            },
+          },
+        },
+        '/notifications/me': {
+          get: {
+            summary: 'List current resident notifications and unread count (resident)',
+            security: [{ accessCookie: [] }],
+            responses: {
+              200: { description: 'Resident notifications and unreadCount' },
+            },
+          },
+        },
+        '/notifications/me/read-all': {
+          patch: {
+            summary: 'Mark all unread notifications as read (resident)',
+            security: [{ accessCookie: [] }],
+            responses: {
+              200: { description: 'Unread notifications marked as read' },
+            },
+          },
+        },
+        '/notifications/{notificationId}/read': {
+          patch: {
+            summary: 'Mark a single notification as read (resident)',
+            security: [{ accessCookie: [] }],
+            parameters: [
+              { name: 'notificationId', in: 'path', required: true, schema: { type: 'string' } },
+            ],
+            responses: {
+              200: { description: 'Notification marked as read' },
+              404: { description: 'Notification not found' },
+            },
+          },
+        },
+        '/notifications': {
+          get: {
+            summary: 'List sent notifications (admin)',
+            security: [{ accessCookie: [] }],
+            responses: {
+              200: { description: 'Notifications and pagination metadata' },
+              403: { description: 'Admin role required' },
+            },
+          },
+        },
       },
     },
     apis: [],
