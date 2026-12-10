@@ -845,6 +845,92 @@ export function createSwaggerSpec() {
             },
           },
         },
+        '/voting/polls': {
+          get: {
+            summary: 'List food polls (admin sees all counts; residents see published results only)',
+            security: [{ accessCookie: [] }],
+            responses: {
+              200: { description: 'Food polls and pagination metadata' },
+            },
+          },
+          post: {
+            summary: 'Create a dish voting poll (admin)',
+            security: [{ accessCookie: [] }],
+            responses: {
+              201: { description: 'Food poll created' },
+              400: { description: 'Invalid poll details' },
+              403: { description: 'Admin role required' },
+            },
+          },
+        },
+        '/voting/polls/{pollId}': {
+          patch: {
+            summary: 'Update poll status, end date, or vote-change setting (admin)',
+            security: [{ accessCookie: [] }],
+            parameters: [
+              { name: 'pollId', in: 'path', required: true, schema: { type: 'string' } },
+            ],
+            responses: {
+              200: { description: 'Food poll updated' },
+              404: { description: 'Poll not found' },
+            },
+          },
+        },
+        '/voting/polls/{pollId}/publish-results': {
+          patch: {
+            summary: 'Publish poll results to residents (admin)',
+            security: [{ accessCookie: [] }],
+            parameters: [
+              { name: 'pollId', in: 'path', required: true, schema: { type: 'string' } },
+            ],
+            responses: {
+              200: { description: 'Poll results published' },
+              404: { description: 'Poll not found' },
+            },
+          },
+        },
+        '/voting/polls/{pollId}/vote': {
+          post: {
+            summary: 'Cast or update a vote in an open dish poll (resident)',
+            security: [{ accessCookie: [] }],
+            parameters: [
+              { name: 'pollId', in: 'path', required: true, schema: { type: 'string' } },
+            ],
+            responses: {
+              200: { description: 'Vote recorded' },
+              400: { description: 'Poll closed, past deadline, or invalid option' },
+              409: { description: 'Already voted and vote changes disabled' },
+            },
+          },
+        },
+        '/voting/feedback': {
+          get: {
+            summary: 'View all food feedback and average ratings (admin)',
+            security: [{ accessCookie: [] }],
+            responses: {
+              200: { description: 'Food feedback list and rating summary' },
+              403: { description: 'Admin role required' },
+            },
+          },
+          post: {
+            summary: 'Submit food star rating and written feedback (resident)',
+            security: [{ accessCookie: [] }],
+            responses: {
+              201: { description: 'Food feedback submitted' },
+              400: { description: 'Invalid feedback payload' },
+              409: { description: 'Duplicate feedback for date and meal type' },
+            },
+          },
+        },
+        '/voting/feedback/me': {
+          get: {
+            summary: 'List current resident food feedback (resident)',
+            security: [{ accessCookie: [] }],
+            responses: {
+              200: { description: 'Own food feedback and pagination metadata' },
+            },
+          },
+        },
       },
     },
     apis: [],

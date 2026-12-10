@@ -61,24 +61,26 @@ current worktree; Phases 1–9 are implemented:
 | 8 | Expense Management | Admin expense records, custom categories, partial payments, monthly reports, private receipts |
 | 9 | Maintenance & Complaints | Resident complaints, private images, admin priority/status/assignment, history, resolution feedback |
 | 10 | Guest Meal Management | Resident requests/cancellation, admin tariff config, approval/rejection, daily counts, monthly reports, billing integration |
+| 11 | Dish Voting & Feedback | Admin dish polls, vote-change config, result publishing; resident voting; separate 1–5 star food feedback and admin rating summaries |
 
-**Next planned module: Phase 11 — Dish Voting & Feedback.** Continue in the
-roadmap order in Section 16 of [SRS.md](./SRS.md), then proceed to notifications
-(12), dashboard and reports (13), and final integration (14).
+**Next planned module: Phase 12 — Notifications.** Continue in the
+roadmap order in Section 16 of [SRS.md](./SRS.md), then proceed to dashboard
+and reports (13) and final integration (14).
 
 Current feature UI routes:
 
 - Admin: `/admin/residents`, `/admin/meals`, `/admin/attendance`, `/admin/leave`,
-  `/admin/payments`, `/admin/expenses`, `/admin/complaints`, `/admin/guest-meals`
+  `/admin/payments`, `/admin/expenses`, `/admin/complaints`, `/admin/guest-meals`,
+  `/admin/voting`
 - Resident: `/profile`, `/meals`, `/attendance`, `/leave`, `/payments`,
-  `/complaints`, `/guest-meals`
+  `/complaints`, `/guest-meals`, `/voting`
 - Both roles use `/app` for the landing dashboard; role checks are applied by
   `ProtectedRoute` in `frontend/src/App.jsx`.
 
 Backend API prefixes, all under `/api/v1`:
 
 - `/auth`, `/residents`, `/meals`, `/attendance`, `/leave`, `/payments`,
-  `/expenses`, `/complaints`, `/guest-meals`
+  `/expenses`, `/complaints`, `/guest-meals`, `/voting`
 - Health check: `GET /api/v1/health`
 - Swagger UI: `/api/v1/docs`
 
@@ -203,4 +205,7 @@ At Phase 9 completion, the full backend suite passed **41 tests**; backend and
 frontend lint passed, and the frontend production build passed.
 
 At Phase 10 completion, the full backend suite passed **44 tests**; backend and
+frontend lint passed, and the frontend production build passed.
+
+At Phase 11 completion, the full backend suite passed **48 tests**; backend and
 frontend lint passed, and the frontend production build passed.

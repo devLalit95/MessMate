@@ -368,6 +368,46 @@ export async function getGuestMealReport(params) {
   return response.data.data.report;
 }
 
+export async function createFoodPoll(details) {
+  const response = await api.post('/voting/polls', details);
+  return response.data.data.poll;
+}
+
+export async function listFoodPolls(params) {
+  const response = await api.get('/voting/polls', { params });
+  return response.data;
+}
+
+export async function updateFoodPoll(pollId, details) {
+  const response = await api.patch(`/voting/polls/${pollId}`, details);
+  return response.data.data.poll;
+}
+
+export async function publishFoodPollResults(pollId) {
+  const response = await api.patch(`/voting/polls/${pollId}/publish-results`);
+  return response.data.data.poll;
+}
+
+export async function castFoodVote(pollId, optionId) {
+  const response = await api.post(`/voting/polls/${pollId}/vote`, { optionId });
+  return response.data.data.poll;
+}
+
+export async function submitFoodFeedback(details) {
+  const response = await api.post('/voting/feedback', details);
+  return response.data.data.feedback;
+}
+
+export async function listOwnFoodFeedback(params) {
+  const response = await api.get('/voting/feedback/me', { params });
+  return response.data;
+}
+
+export async function listFoodFeedback(params) {
+  const response = await api.get('/voting/feedback', { params });
+  return response.data;
+}
+
 export async function requestPasswordReset(email) {
   const response = await api.post('/auth/forgot-password', { email });
   return response.data.data;

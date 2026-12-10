@@ -68,3 +68,19 @@ index prevents duplicate `PENDING` or `APPROVED` requests for the same
 not mutate historical charges. Monthly resident billing aggregates `APPROVED`
 guest meal `totalCharge` values within the billing period into
 `bills.guestMealCharges`.
+
+## Dish voting and food feedback
+
+`foodpolls` stores dish voting polls created by admins (`createdBy` ->
+`users._id`), containing dish options (`optionId`, `label`), `startDate` /
+`endDate`, `allowVoteChange`, `status` (`ACTIVE` or `CLOSED`), and
+`resultsPublished`.
+
+`pollvotes` stores individual resident votes referencing `foodpolls._id` and
+`users._id`. A unique compound index `{ poll, resident }` guarantees one vote per
+resident per poll; vote changes update the existing `PollVote` record only when
+`allowVoteChange` is enabled and the poll is still open.
+
+`foodfeedbacks` is kept strictly separate from poll voting and stores resident
+star ratings (`1`–`5`) and written comments per meal date and `mealType`, with a
+unique compound index `{ resident, date, mealType }`.

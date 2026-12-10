@@ -82,6 +82,11 @@ const GuestMealPage = lazy(() =>
     default: module.GuestMealPage,
   })),
 );
+const VotingPage = lazy(() =>
+  import('./features/voting/VotingPage.jsx').then((module) => ({
+    default: module.VotingPage,
+  })),
+);
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -220,6 +225,9 @@ function HomePage() {
             <Link className="button button-secondary" to="/admin/guest-meals">
               Guest meals
             </Link>
+            <Link className="button button-secondary" to="/admin/voting">
+              Dish voting
+            </Link>
           </div>
         )}
         {user?.role === 'resident' && (
@@ -244,6 +252,9 @@ function HomePage() {
             </Link>
             <Link className="button button-secondary" to="/guest-meals">
               Guest meals
+            </Link>
+            <Link className="button button-secondary" to="/voting">
+              Dish voting &amp; feedback
             </Link>
           </div>
         )}
@@ -464,6 +475,22 @@ function AppRoutes() {
         element={
           <ProtectedRoute requiredRole="resident">
             <GuestMealPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/voting"
+        element={
+          <ProtectedRoute requiredRole="admin">
+            <VotingPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/voting"
+        element={
+          <ProtectedRoute requiredRole="resident">
+            <VotingPage />
           </ProtectedRoute>
         }
       />
