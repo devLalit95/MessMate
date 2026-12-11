@@ -39,10 +39,12 @@ export function ResidentDashboard({ user }) {
   const bill = bills.data?.data.bills?.[0];
   const messages = notifications.data?.data.notifications ?? [];
   const firstName = user?.fullName?.trim().split(/\s+/)[0] || 'resident';
+  const hour = new Date(now).getHours();
+  const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
   const dateLabel = new Intl.DateTimeFormat('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
   const billCard = bill && { periodLabel: new Intl.DateTimeFormat('en-IN', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${bill.periodMonth}-01T00:00:00Z`)), dueLabel: bill.dueDate, status: bill.status, items: [{ label: 'Room rent', amount: bill.roomRent }, { label: 'Mess charges', amount: bill.messCharges }, { label: 'Guest meals', amount: bill.guestMealCharges }, ...bill.additionalCharges.map((item, index) => ({ label: `${item.name} (${index + 1})`, amount: item.amount })), { label: 'Discount', amount: bill.discount }], total: bill.totalPayable, paid: bill.amountPaid, balance: bill.outstandingBalance, percentPaid: bill.percentPaid };
   return <div className="resident-home">
-    <div><p className="resident-home-crumb">Resident / Home</p><h1>Welcome, {firstName}</h1><p className="muted-copy">{dateLabel}</p></div>
+    <div><p className="resident-home-crumb">Resident / Home</p><h1>{greeting}, {firstName}</h1><p className="muted-copy">{dateLabel}</p></div>
     <section className="resident-home-hero"><div><span className="mm-label">Your mess, your day</span><h2>What’s cooking today?</h2><p>Mark your meals before the cutoff and keep track of everything in one place.</p></div><Link className="mm-btn mm-btn-primary" to="/meals">Weekly menu</Link></section>
     <div className="resident-home-grid"><section><div className="resident-home-section-title"><h2>Today’s meals</h2><Link className="mm-btn" to="/meals">View menu</Link></div>
     <LoadState query={meals}><LoadState query={attendance}>
@@ -57,7 +59,7 @@ export function ResidentDashboard({ user }) {
       <Link to="/attendance">View attendance</Link>
     </LoadState></LoadState></section>
     <div className="resident-home-side"><LoadState query={bills}>{billCard ? <BillCard bill={billCard} footer={<Link className="mm-btn" to="/payments">View bills</Link>} /> : <article className="mm-card"><h3>Current bill</h3><p className="muted-copy">No bill for this month.</p><Link className="mm-btn" to="/payments">View bills</Link></article>}</LoadState>
-    <article className="mm-card resident-updates"><h3>Latest updates</h3><LoadState query={notifications}>{messages.length ? messages.map((item) => <div className="resident-update" key={item.id}><strong>{item.title}</strong><p>{item.message}</p></div>) : <p className="muted-copy">No notifications yet.</p>}</LoadState><Link className="mm-btn" to="/notifications">All notifications</Link></article></div></div>
+    <article className="mm-card resident-updates"><h3>Latest updates</h3><LoadState query={notifications}>{messages.length ? messages.map((item) => <div className="resident-update" key={item.id}><span className="resident-update-dot" data-read={item.isRead} aria-hidden="true" /><div><strong>{item.title}</strong><p>{item.message}</p></div>{item.createdAt && <time dateTime={item.createdAt}>{new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short' }).format(new Date(item.createdAt))}</time>}</div>) : <p className="muted-copy">No notifications yet.</p>}</LoadState><Link className="mm-btn" to="/notifications">All notifications</Link></article></div></div>
     <section><div className="resident-home-section-title"><h2>Quick actions</h2></div><div className="resident-quick-actions">{[{ title: 'Apply for leave', to: '/leave' }, { title: 'Request guest meal', to: '/guest-meals' }, { title: 'Report an issue', to: '/complaints' }].map((action) => <article className="mm-card" key={action.to}><h3>{action.title}</h3><Link className="mm-btn" to={action.to}>Open {action.title.toLowerCase()}</Link></article>)}</div></section>
   </div>;
 }

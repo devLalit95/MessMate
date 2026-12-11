@@ -15,6 +15,9 @@ import { AuthFormLayout } from './features/auth/AuthFormLayout.jsx';
 import { getApiErrorMessage } from './features/auth/errors.js';
 import './features/auth/auth.css';
 import { ResidentDashboard } from './features/dashboard/ResidentDashboard.jsx';
+import { ResidentMealsPage } from './features/meals/ResidentMealsPage.jsx';
+import { ResidentAttendancePage } from './features/attendance/ResidentAttendancePage.jsx';
+import { ResidentLeavePage } from './features/leave/ResidentLeavePage.jsx';
 import { ResidentSettingsPage } from './features/residents/ResidentSettingsPage.jsx';
 
 const LoginPage = lazy(() =>
@@ -446,7 +449,7 @@ function AppRoutes() {
         path="/meals"
         element={
           <ProtectedRoute requiredRole="resident">
-            <MealManagementPage />
+            <ResidentMealsPage />
           </ProtectedRoute>
         }
       />
@@ -462,7 +465,7 @@ function AppRoutes() {
         path="/attendance"
         element={
           <ProtectedRoute requiredRole="resident">
-            <AttendancePage />
+            <ResidentAttendancePage />
           </ProtectedRoute>
         }
       />
@@ -478,7 +481,7 @@ function AppRoutes() {
         path="/leave"
         element={
           <ProtectedRoute requiredRole="resident">
-            <LeavePage />
+            <ResidentLeavePage />
           </ProtectedRoute>
         }
       />

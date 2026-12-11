@@ -6,7 +6,9 @@
 
 /* buttons (used inside kit components; looks the same as shadcn Button in this theme) */
 .mm-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:500 14px var(--mm-font-sans);padding:8px 14px;border-radius:8px;border:1px solid var(--mm-border);background:var(--mm-card);color:var(--mm-foreground);cursor:pointer;text-decoration:none;transition:border-color .12s,box-shadow .12s}
-.mm-btn:hover{border-color:var(--mm-muted-foreground);box-shadow:var(--mm-shadow)}
+.mm-btn:hover:not(:disabled){border-color:var(--mm-muted-foreground);box-shadow:var(--mm-shadow);transform:translateY(-1px)}
+.mm-btn-primary:hover:not(:disabled){filter:brightness(1.08)}
+@media (prefers-reduced-motion:reduce){.mm-btn:hover:not(:disabled){transform:none}}
 .mm-btn:disabled{opacity:.5;pointer-events:none}
 .mm-btn-primary{background:var(--mm-primary);border-color:var(--mm-primary);color:var(--mm-primary-foreground)}
 .mm-btn-danger{background:var(--mm-danger-soft);border-color:var(--mm-danger-soft);color:var(--mm-danger-ink)}

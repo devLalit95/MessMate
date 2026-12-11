@@ -7,7 +7,7 @@
 .metric-card span,.financial-grid span,.report-card li span,.export-list > div > span { color: var(--muted-foreground); font-size: .88rem; text-transform: capitalize; }
 .metric-card strong,.financial-grid strong { display: block; margin-top: .35rem; font-size: 1.35rem; }
 .financial-card { margin: 1rem 0; }.financial-grid { grid-template-columns: repeat(3, 1fr); margin: 1rem 0; }.financial-grid > div { padding: .6rem 0; }
-.dashboard-split { grid-template-columns: repeat(2, 1fr); margin: 1rem 0; }.report-card ul { list-style: none; padding: 0; margin: 1rem 0 0; }.report-card li { display: flex; justify-content: space-between; padding: .5rem 0; border-top: 1px solid var(--border, #d9e0ea); }
+.dashboard-split { grid-template-columns: repeat(2, 1fr); margin: 1rem 0; }.report-card ul { list-style: none; padding: 0; margin: 1rem 0 0; }.report-card li { display: flex; justify-content: space-between; padding: .5rem 0; border-top: 1px solid var(--border); }
 .dashboard-chart-values { border: 0; padding: 0; }
 .reports-card { margin-top: 1rem; }.export-list { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: 1rem; }.export-list > div { display: flex; align-items: center; gap: .5rem; }.export-list span { flex: 1; }
 @media (max-width: 640px) { .dashboard-heading,.dashboard-split { grid-template-columns: 1fr; }.financial-grid { grid-template-columns: repeat(2, 1fr); }.dashboard-filters { width: 100%; }.export-list > div { flex-wrap: wrap; } }

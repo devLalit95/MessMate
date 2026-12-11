@@ -1,6 +1,5 @@
 .resident-layout{min-height:100dvh;display:grid;grid-template-columns:248px minmax(0,1fr);background:var(--mm-background);color:var(--mm-foreground)}
-.resident-sidebar{position:sticky;top:0;height:100dvh;overflow:auto;display:flex;flex-direction:column;padding:16px 10px 10px;border-right:1px solid var(--mm-border);background:var(--sidebar,#EAE5D5)}
-.dark .resident-sidebar{background:#151812}
+.resident-sidebar{position:sticky;top:0;height:100dvh;overflow:auto;display:flex;flex-direction:column;padding:16px 10px 10px;border-right:1px solid var(--mm-border);background:var(--mm-sidebar)}
 .resident-brand{padding:2px 8px 10px;color:inherit;text-decoration:none;font:600 22px var(--mm-font-serif)}
 .resident-brand small,.resident-account small{display:block;font:400 11px var(--mm-font-sans);color:var(--mm-muted-foreground)}
 .resident-nav-heading{margin:14px 10px 4px;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mm-muted-foreground)}

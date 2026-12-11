@@ -2,8 +2,9 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
-import { Link } from 'react-router-dom';
 import { z } from 'zod';
+import Money from '../../components/common/Money.jsx';
+import './resident-profile.css';
 import {
   getOwnResidentProfile,
   updateOwnResidentProfile,
@@ -97,34 +98,26 @@ export function ResidentProfilePage() {
   );
 
   return (
-    <main className="app-shell">
-      <header className="app-header">
-        <Link className="brand" to="/app">
-          <span className="brand-mark" aria-hidden="true">M</span>
-          <span>MessMate</span>
-        </Link>
-        <Link className="button button-secondary" to="/app">Dashboard</Link>
-      </header>
-      <section className="content-panel">
-        <p className="eyebrow">Resident account</p>
+    <main className="resident-profile">
+      <section>
+        <p className="resident-profile-crumb">Resident / My profile</p>
         <h1>My profile</h1>
+        <p className="muted-copy">Manage permitted personal information</p>
         {isLoading && <p className="page-status">Loading profile…</p>}
         {error && <p className="form-error" role="alert">{getApiErrorMessage(error)}</p>}
         {resident && (
-          <>
-            <dl className="resident-details profile-readonly">
-              <div><dt>Name</dt><dd>{resident.fullName}</dd></div>
-              <div><dt>Email</dt><dd>{resident.email}</dd></div>
-              <div><dt>Room</dt><dd>{resident.roomNumber || 'Not allocated'}</dd></div>
-              <div><dt>Monthly rent</dt><dd>{resident.monthlyRent ? `₹${resident.monthlyRent}` : 'Not set'}</dd></div>
-              <div><dt>Joining date</dt><dd>{resident.joiningDate || 'Not set'}</dd></div>
-            </dl>
+          <div className="resident-profile-grid">
+            <article className="mm-card resident-profile-info">
+              <h2>Resident information</h2>
+              <div className="resident-profile-identity"><span className="resident-profile-avatar" aria-hidden="true">{resident.fullName?.trim().split(/\s+/).slice(0, 2).map((part) => part[0]).join('').toUpperCase()}</span><div><strong>{resident.fullName}</strong><p className="muted-copy">{resident.roomNumber ? `Room ${resident.roomNumber}` : 'Room not allocated'} · {resident.status === 'ACTIVE' ? 'Active resident' : resident.status}</p></div></div>
+              <dl className="resident-profile-details"><div><dt>Joined</dt><dd>{resident.joiningDate || 'Not set'}</dd></div><div><dt>Monthly rent</dt><dd>{resident.monthlyRent != null ? <Money value={resident.monthlyRent} /> : 'Not set'}</dd></div><div><dt>Email</dt><dd>{resident.email}</dd></div></dl>
+            </article>
             <form
-              className="resident-form profile-form"
+              className="mm-card resident-profile-form"
               onSubmit={handleSubmit((values) => mutation.mutate(values))}
               noValidate
             >
-              <h2>Contact information</h2>
+              <h2>Edit contact details</h2>
               {mutation.error && (
                 <p className="form-error" role="alert">{getApiErrorMessage(mutation.error)}</p>
               )}
@@ -136,14 +129,14 @@ export function ResidentProfilePage() {
                 {field('emergencyPhone', 'Contact phone', 'tel')}
                 {field('emergencyRelationship', 'Relationship')}
               </fieldset>
-              <button className="button button-primary" disabled={mutation.isPending} type="submit">
-                {mutation.isPending ? 'Saving…' : 'Save profile'}
+              <button className="mm-btn mm-btn-primary" disabled={mutation.isPending} type="submit">
+                {mutation.isPending ? 'Saving…' : 'Save changes'}
               </button>
               {mutation.isSuccess && (
                 <p className="success-panel" role="status">Profile updated.</p>
               )}
             </form>
-          </>
+          </div>
         )}
       </section>
     </main>

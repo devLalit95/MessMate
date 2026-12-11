@@ -5,7 +5,9 @@
   --radius: 0.625rem;
   --mm-font-sans: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
   --mm-font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --mm-font-mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
   --background: #F2EEE3;
+  --sunk: #E8E3D4;
   --foreground: #2B2A22;
   --card: #FAF8F2;
   --card-foreground: #2B2A22;
@@ -54,6 +56,7 @@
 
 .dark {
   --background: #1A1D16;
+  --sunk: #141610;
   --foreground: #ECE8D9;
   --card: #23271E;
   --card-foreground: #ECE8D9;
@@ -97,12 +100,13 @@
   --sidebar-accent-foreground: #ECE8D9;
   --sidebar-border: #384030;
   --sidebar-ring: #9BBF7E;
-  --mm-shadow: 0 1px 2px rgba(0,0,0,.35);
+  --mm-shadow: 0 1px 2px rgba(0,0,0,.3);
 }
 
 /* Version-agnostic aliases: components.css and the JSX kit only read --mm-* */
 :root {
   --mm-background: var(--background);
+  --mm-sunk: var(--sunk);
   --mm-foreground: var(--foreground);
   --mm-card: var(--card);
   --mm-card-foreground: var(--card-foreground);
@@ -208,6 +212,5 @@
     font-family: var(--mm-font-sans);
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .35 0 0 0 0 .25 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
   }
-  .dark body { background-image: none; }
   h1, h2, h3, h4 { font-family: var(--mm-font-serif); font-weight: 600; letter-spacing: -0.01em; }
 }
