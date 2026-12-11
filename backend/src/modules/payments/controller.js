@@ -1,5 +1,6 @@
 import asyncHandler from '../../utils/asyncHandler.js';
 import * as paymentService from './service.js';
+import PDFDocument from 'pdfkit';
 
 function success(res, message, data, meta = null, status = 200) {
   return res.status(status).json({
@@ -71,4 +72,28 @@ export const listPayments = asyncHandler(async (req, res) => {
     { payments: result.payments },
     result.meta,
   );
+});
+
+export const listOwnPayments = asyncHandler(async (req, res) => {
+  const result = await paymentService.listPayments({ ...req.validatedQuery, residentId: req.user.id });
+  return success(res, 'Resident payments retrieved successfully', { payments: result.payments }, result.meta);
+});
+
+export const downloadReceipt = asyncHandler(async (req, res) => {
+  const { payment, allocations } = await paymentService.getReceipt(req.params.paymentId, req.user);
+  res.attachment(`receipt-${payment.transactionId}.pdf`);
+  res.type('application/pdf');
+  const document = new PDFDocument({ margin: 48 });
+  document.on('error', (error) => res.destroy(error));
+  document.pipe(res);
+  document.fontSize(20).text('MessMate payment receipt');
+  document.moveDown().fontSize(11).text(`Transaction: ${payment.transactionId}`);
+  document.text(`Resident: ${payment.residentName || 'Resident'}`);
+  document.text(`Payment date: ${payment.paymentDate}`);
+  document.text(`Method: ${payment.method}`);
+  document.text(`Amount: INR ${payment.amount}`);
+  if (payment.externalReference) document.text(`Reference: ${payment.externalReference}`);
+  document.moveDown().text('Allocations');
+  allocations.forEach((allocation) => document.text(`${allocation.periodMonth}: INR ${allocation.amount}`));
+  document.end();
 });

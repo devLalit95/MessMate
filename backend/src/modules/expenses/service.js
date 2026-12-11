@@ -133,6 +133,7 @@ function formatExpense(expense, paidAmount = new Decimal(0)) {
     incurredAmount: total.toFixed(2),
     amountPaid: paid.toFixed(2),
     remainingAmount: Decimal.max(total.minus(paid), 0).toFixed(2),
+    percentPaid: total.gt(0) ? paid.div(total).mul(100).toDecimalPlaces(2).toNumber() : 0,
     paymentStatus: paymentStatus(total, paid),
     expenseDate: expense.expenseDate.toISOString().slice(0, 10),
     vendor: expense.vendor,

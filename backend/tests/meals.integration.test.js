@@ -97,6 +97,7 @@ describe('meal management APIs', () => {
       status: 'PUBLISHED',
       startTime: '13:00',
       endTime: '14:30',
+      attendanceCutoff: '2026-12-11T13:00:00.000Z',
     });
 
     const updated = await request(app)

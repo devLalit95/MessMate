@@ -3,6 +3,7 @@ import AppError from '../../utils/AppError.js';
 import Meal from '../meals/model.js';
 import Leave from '../leave/model.js';
 import Attendance from './model.js';
+import { attendanceCutoff } from './cutoff.js';
 
 function dateValue(value) {
   return new Date(`${value}T00:00:00.000Z`);
@@ -12,13 +13,6 @@ function validId(value, label) {
   if (!mongoose.isValidObjectId(value)) {
     throw new AppError(`${label} not found`, 404);
   }
-}
-
-function cutoffDate(meal) {
-  const date = new Date(meal.date);
-  const [hours, minutes] = meal.startTime.split(':').map(Number);
-  date.setUTCHours(hours, minutes, 0, 0);
-  return date;
 }
 
 function formatAttendance(attendance) {
@@ -87,7 +81,7 @@ export async function markAttendance(residentId, mealId) {
       409,
     );
   }
-  if (new Date() >= cutoffDate(meal)) {
+  if (new Date() >= attendanceCutoff(meal)) {
     throw new AppError('Attendance cannot be changed after the meal cutoff', 400);
   }
 
@@ -112,7 +106,7 @@ export async function markAttendance(residentId, mealId) {
 
 export async function cancelAttendance(residentId, mealId) {
   const meal = await findPublishedMeal(mealId);
-  if (new Date() >= cutoffDate(meal)) {
+  if (new Date() >= attendanceCutoff(meal)) {
     throw new AppError('Attendance cannot be changed after the meal cutoff', 400);
   }
 

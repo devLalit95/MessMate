@@ -1,0 +1,2 @@
+# MessMate Resident Portal
+Open index.html after extracting the ZIP. Every screen is a separate HTML file sharing theme.css and app.js. For best results serve with `python3 -m http.server 8000` and open localhost:8000. Google Fonts require internet; fallback fonts are provided. Sample data and local interactions only; no backend requests, actual authentication, or financial changes. Meal state and theme persist locally; other actions are previews. Dates and sample statuses are fixed. API reference is proposed.

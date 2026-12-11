@@ -70,3 +70,9 @@ export const listPaymentsQuerySchema = z
     limit: z.coerce.number().int().min(1).max(100).default(50),
   })
   .strict();
+
+export const listOwnPaymentsQuerySchema = z.object({
+  method: z.enum(['CASH', 'UPI', 'BANK_TRANSFER']).optional(),
+  page: z.coerce.number().int().min(1).default(1),
+  limit: z.coerce.number().int().min(1).max(100).default(50),
+}).strict();

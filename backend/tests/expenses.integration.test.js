@@ -131,6 +131,7 @@ describe('expense management APIs', () => {
       incurredAmount: '5000.00',
       amountPaid: '3000.00',
       remainingAmount: '2000.00',
+      percentPaid: 60,
       paymentStatus: 'PARTIALLY_PAID',
     });
 
@@ -146,6 +147,7 @@ describe('expense management APIs', () => {
     expect(second.body.data.expense).toMatchObject({
       amountPaid: '5000.00',
       remainingAmount: '0.00',
+      percentPaid: 100,
       paymentStatus: 'PAID',
     });
     expect(second.body.data.payments).toHaveLength(2);

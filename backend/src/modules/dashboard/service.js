@@ -11,6 +11,7 @@ import Bill from '../payments/bill.model.js';
 import Payment from '../payments/payment.model.js';
 import Expense from '../expenses/expense.model.js';
 import ExpensePayment from '../expenses/expensePayment.model.js';
+import AppError from '../../utils/AppError.js';
 
 const money = (value) => new Decimal(value?.toString() || 0).toFixed(2);
 const dateAt = (value) => new Date(`${value}T00:00:00.000Z`);
@@ -33,7 +34,7 @@ export async function getDashboard({ periodMonth = currentMonth(), date = new Da
   const { start, end } = monthBounds(periodMonth);
   const dayStart = dateAt(date);
   const dayEnd = new Date(dayStart.getTime() + 86400000);
-  const [totalResidents, activeResidents, scheduledMeals, attendance, pendingLeaves, pendingComplaints, bills, payments, expenses, expensePayments] = await Promise.all([
+  const [totalResidents, activeResidents, scheduledMeals, attendance, pendingLeaves, pendingComplaints, bills, payments, expenses, expensePayments, billBalances, allExpenses, residentsOnLeave] = await Promise.all([
     User.countDocuments({ role: 'resident' }),
     User.countDocuments({ role: 'resident', status: 'ACTIVE' }),
     Meal.countDocuments({ date: { $gte: dayStart, $lt: dayEnd }, status: 'PUBLISHED' }),
@@ -44,16 +45,23 @@ export async function getDashboard({ periodMonth = currentMonth(), date = new Da
     Payment.find({ paymentDate: { $gte: start, $lt: end } }).lean(),
     Expense.find({ expenseDate: { $gte: start, $lt: end } }).populate('category', 'name').lean(),
     ExpensePayment.find({ paymentDate: { $gte: start, $lt: end } }).lean(),
+    Bill.aggregate([
+      { $match: { status: { $ne: 'DRAFT' }, outstandingBalance: { $gt: 0 } } },
+      { $group: { _id: null, total: { $sum: '$outstandingBalance' }, count: { $sum: 1 } } },
+    ]),
+    Expense.find().select('totalAmount').lean(),
+    Leave.distinct('resident', { status: 'APPROVED', startDate: { $lt: dayEnd }, endDate: { $gte: dayStart } }),
   ]);
   const incurred = sum(expenses, 'totalAmount');
   const expensePaid = sum(expensePayments, 'amount');
-  const expenseIds = expenses.map((expense) => expense._id);
+  const expenseIds = allExpenses.map((expense) => expense._id);
   const allExpensePayments = expenseIds.length ? await ExpensePayment.aggregate([{ $match: { expense: { $in: expenseIds } } }, { $group: { _id: '$expense', amount: { $sum: '$amount' } } }]) : [];
   const paidByExpense = new Map(allExpensePayments.map((item) => [item._id.toString(), new Decimal(item.amount.toString())]));
   const payable = sum(bills, 'totalPayable');
   const received = sum(payments, 'amount');
-  const outstanding = sum(bills, 'outstandingBalance');
-  const supplierPayable = expenses.reduce((total, expense) => total.plus(Decimal.max(new Decimal(expense.totalAmount.toString()).minus(paidByExpense.get(expense._id.toString()) || 0), 0)), new Decimal(0));
+  const outstanding = billBalances[0]?.total || 0;
+  const supplierPayable = allExpenses.reduce((total, expense) => total.plus(Decimal.max(new Decimal(expense.totalAmount.toString()).minus(paidByExpense.get(expense._id.toString()) || 0), 0)), new Decimal(0));
+  const activeOnLeave = residentsOnLeave.length ? await User.countDocuments({ _id: { $in: residentsOnLeave }, role: 'resident', status: 'ACTIVE' }) : 0;
   const byCategory = new Map();
   expenses.forEach((expense) => {
     const name = expense.category?.name || 'Uncategorized';
@@ -71,14 +79,14 @@ export async function getDashboard({ periodMonth = currentMonth(), date = new Da
   const trend = sixMonths.map((item) => ({ periodMonth: item.periodMonth, chargesGenerated: money(sum(trendBills.filter((bill) => bill.periodMonth === item.periodMonth), 'totalPayable')), expensesIncurred: money(sum(trendExpenses.filter((expense) => expense.expenseDate >= item.start && expense.expenseDate < item.end), 'totalAmount')) }));
   return {
     periodMonth, date,
-    statistics: { totalResidents, activeResidents, expectedMeals: activeResidents * scheduledMeals, mealAttendance: attendance, pendingPayments: bills.filter((bill) => new Decimal(bill.outstandingBalance.toString()).gt(0)).length, monthlyChargesGenerated: money(payable), totalPaymentsReceived: money(received), monthlyExpenses: money(incurred), pendingExpensePayments: money(supplierPayable), pendingComplaints, pendingLeaveRequests: pendingLeaves },
+    statistics: { totalResidents, activeResidents, expectedMeals: (activeResidents - activeOnLeave) * scheduledMeals, mealAttendance: attendance, pendingPayments: billBalances[0]?.count || 0, monthlyChargesGenerated: money(payable), totalPaymentsReceived: money(received), monthlyExpenses: money(incurred), pendingExpensePayments: money(supplierPayable), pendingComplaints, pendingLeaveRequests: pendingLeaves },
     financial: { chargesGenerated: money(payable), actualPaymentsReceived: money(received), expensesIncurred: money(incurred), actualExpensesPaid: money(expensePaid), outstandingResidentDues: money(outstanding), pendingSupplierPayables: money(supplierPayable) },
     analytics: { monthlyChargesVsExpenses: trend, expenseTrend: trend, expensesByCategory: [...byCategory].map(([category, amount]) => ({ category, amount: money(amount) })).sort((a, b) => Number(b.amount) - Number(a.amount)), residentPaymentCollection: residentCollections.map((item) => ({ residentName: item.resident.fullName, amount: money(item.amount) })) },
   };
 }
 
 const definitions = {
-  residents: { model: User, query: () => ({ role: 'resident' }), columns: ['Name', 'Email', 'Status', 'Room'], row: (x) => [x.fullName, x.email, x.status, x.residentProfile?.roomNumber || ''] },
+  residents: { model: User, query: (range) => ({ role: 'resident', ...(range ? { createdAt: range } : {}) }), columns: ['Name', 'Email', 'Status', 'Room'], row: (x) => [x.fullName, x.email, x.status, x.residentProfile?.roomNumber || ''] },
   attendance: { model: Attendance, query: (range) => range ? { date: range } : {}, columns: ['Date', 'Meal', 'Status'], row: (x) => [x.date.toISOString().slice(0, 10), x.mealType, x.status] },
   leaves: { model: Leave, query: (range) => range ? { startDate: range } : {}, columns: ['Start date', 'End date', 'Status', 'Reason'], row: (x) => [x.startDate.toISOString().slice(0, 10), x.endDate.toISOString().slice(0, 10), x.status, x.reason] },
   'guest-meals': { model: GuestMeal, query: (range) => range ? { date: range } : {}, columns: ['Date', 'Meal', 'Guests', 'Status', 'Charge'], row: (x) => [x.date.toISOString().slice(0, 10), x.mealType, x.guestCount, x.status, money(x.totalCharge)] },
@@ -89,7 +97,8 @@ const definitions = {
 
 export async function getReport(type, filters) {
   const definition = definitions[type];
-  const records = await definition.model.find(definition.query(dateRange(filters))).sort({ createdAt: -1 }).limit(1000).lean();
+  const records = await definition.model.find(definition.query(dateRange(filters))).sort({ createdAt: -1, _id: -1 }).limit(1001).lean();
+  if (records.length > 1000) throw new AppError('Report exceeds 1,000 records; narrow the date range', 413);
   return { title: `${type.replaceAll('-', ' ')} report`, columns: definition.columns, rows: records.map(definition.row) };
 }
 

@@ -8,6 +8,8 @@ import {
   listBills,
   listOwnBills,
   listPayments,
+  listOwnPayments,
+  downloadReceipt,
   previewBills,
   recordPayment,
 } from './controller.js';
@@ -15,6 +17,7 @@ import {
   generateBillsSchema,
   listBillsQuerySchema,
   listPaymentsQuerySchema,
+  listOwnPaymentsQuerySchema,
   previewBillsSchema,
   recordPaymentSchema,
 } from './validation.js';
@@ -22,6 +25,8 @@ import {
 const router = Router();
 
 router.use(authenticate);
+router.get('/me', authorize('resident'), validateQuery(listOwnPaymentsQuerySchema), listOwnPayments);
+router.get('/:paymentId/receipt', authorize('admin', 'resident'), downloadReceipt);
 router.post(
   '/bills/preview',
   authorize('admin'),

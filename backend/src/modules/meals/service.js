@@ -2,6 +2,7 @@ import mongoose from 'mongoose';
 import AppError from '../../utils/AppError.js';
 import { notifyActiveResidents } from '../notifications/service.js';
 import Meal from './model.js';
+import { attendanceCutoff } from '../attendance/cutoff.js';
 
 function dateValue(value) {
   return new Date(`${value}T00:00:00.000Z`);
@@ -14,6 +15,7 @@ function formatMeal(meal) {
     mealType: meal.mealType,
     menuItems: meal.menuItems,
     startTime: meal.startTime,
+    attendanceCutoff: attendanceCutoff(meal).toISOString(),
     endTime: meal.endTime,
     description: meal.description,
     status: meal.status,

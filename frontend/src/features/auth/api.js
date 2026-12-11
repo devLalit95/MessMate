@@ -218,6 +218,16 @@ export async function listPayments(params) {
   return response.data;
 }
 
+export async function listOwnPayments(params) {
+  const response = await api.get('/payments/me', { params });
+  return response.data;
+}
+
+export async function downloadPaymentReceipt(paymentId) {
+  const response = await api.get(`/payments/${paymentId}/receipt`, { responseType: 'blob' });
+  return response.data;
+}
+
 export async function listExpenseCategories() {
   const response = await api.get('/expenses/categories');
   return response.data.data.categories;

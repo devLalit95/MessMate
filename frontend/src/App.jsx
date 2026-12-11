@@ -1,6 +1,9 @@
 import { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query';
 import { BrowserRouter, Link, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { lazy, Suspense, useEffect, useState } from 'react';
+import { LayoutDashboard, Users, UserCheck, Utensils, ClipboardCheck, CalendarDays, Wallet, ShoppingBasket, Wrench, UserPlus, ChartColumn, Bell, Home, ReceiptText } from 'lucide-react';
+import AppShell from './layouts/AppShell.jsx';
+import ResidentShell from './layouts/ResidentShell.jsx';
 import {
   approveRegistration,
   getCurrentUser,
@@ -11,6 +14,7 @@ import { useAuthStore } from './features/auth/authStore.js';
 import { AuthFormLayout } from './features/auth/AuthFormLayout.jsx';
 import { getApiErrorMessage } from './features/auth/errors.js';
 import './features/auth/auth.css';
+import { ResidentDashboard } from './features/dashboard/ResidentDashboard.jsx';
 
 const LoginPage = lazy(() =>
   import('./features/auth/LoginPage.jsx').then((module) => ({
@@ -150,7 +154,34 @@ function ProtectedRoute({ children, requiredRole }) {
     return <Navigate to="/app" replace />;
   }
 
-  return children;
+  if (location.pathname === '/change-password') return children;
+  if (location.pathname === '/app' && data.user.role === 'admin') return <Navigate to="/admin/dashboard" replace />;
+  return data.user.role === 'admin' ? <AdminShell user={data.user}>{children}</AdminShell> : <ResidentShell nav={residentTabs} more={residentMore}>{children}</ResidentShell>;
+}
+
+const adminMenu = [
+  { to: '/admin/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  { section: 'People' }, { to: '/admin/residents', label: 'Residents', icon: Users }, { to: '/admin/registrations', label: 'Registrations', icon: UserCheck }, { to: '/admin/leave', label: 'Leave requests', icon: CalendarDays },
+  { section: 'Kitchen' }, { to: '/admin/meals', label: 'Meals', icon: Utensils }, { to: '/admin/attendance', label: 'Attendance', icon: ClipboardCheck }, { to: '/admin/guest-meals', label: 'Guest meals', icon: UserPlus }, { to: '/admin/voting', label: 'Voting & feedback', icon: ChartColumn },
+  { section: 'Finance' }, { to: '/admin/payments', label: 'Payments & bills', icon: Wallet }, { to: '/admin/expenses', label: 'Expenses', icon: ShoppingBasket },
+  { section: 'Community' }, { to: '/admin/complaints', label: 'Complaints', icon: Wrench }, { to: '/admin/notifications', label: 'Notifications', icon: Bell },
+];
+const residentTabs = [{ to: '/app', label: 'Home', icon: Home, end: true }, { to: '/meals', label: 'Meals', icon: Utensils }, { to: '/payments', label: 'Bills', icon: ReceiptText }, { to: '/leave', label: 'Leave', icon: CalendarDays }];
+const residentMore = [{ to: '/profile', label: 'Profile' }, { to: '/attendance', label: 'Attendance' }, { to: '/complaints', label: 'Complaints' }, { to: '/guest-meals', label: 'Guest meals' }, { to: '/voting', label: 'Voting' }, { to: '/notifications', label: 'Notifications' }];
+
+function AdminShell({ user, children }) {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const clearUser = useAuthStore((state) => state.clearUser);
+  const setLoggingOut = useAuthStore((state) => state.setLoggingOut);
+  const [error, setError] = useState('');
+  const page = adminMenu.find((item) => item.to === location.pathname)?.label || 'Dashboard';
+  const signOut = async () => {
+    setLoggingOut(true);
+    try { await logout(); await queryClient.cancelQueries(); clearUser(); queryClient.clear(); navigate('/login', { replace: true }); }
+    catch (requestError) { setLoggingOut(false); setError(getApiErrorMessage(requestError)); }
+  };
+  return <AppShell nav={adminMenu} user={user} onLogout={signOut} breadcrumbs={[{ label: 'Administration', to: '/admin/dashboard' }, { label: page }]}>{error && <p className="form-error" role="alert">{error}</p>}{children}</AppShell>;
 }
 
 function HomePage() {
@@ -167,10 +198,10 @@ function HomePage() {
     try {
       await Promise.all([
         logout(),
-        queryClient.cancelQueries({ queryKey: ['auth'] }),
+        queryClient.cancelQueries(),
       ]);
       clearUser();
-      queryClient.removeQueries({ queryKey: ['auth'] });
+      queryClient.clear();
       navigate('/login', { replace: true });
     } catch (error) {
       setLoggingOut(false);
@@ -200,7 +231,7 @@ function HomePage() {
           {isLoggingOut ? 'Logging out…' : 'Log out'}
         </button>
       </header>
-      <section className="welcome-panel">
+      {user?.role === 'resident' ? <ResidentDashboard user={user} /> : <section className="welcome-panel">
         <p className="eyebrow">Your MessMate account</p>
         <h1>Welcome, {user?.fullName}</h1>
         <p className="muted-copy">
@@ -277,7 +308,7 @@ function HomePage() {
             </Link>
           </div>
         )}
-      </section>
+      </section>}
     </main>
   );
 }

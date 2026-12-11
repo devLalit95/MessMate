@@ -20,18 +20,45 @@ export function createSwaggerSpec() {
         },
       },
       paths: {
+        '/payments/me': {
+          get: {
+            summary: 'List the authenticated resident’s payment history',
+            security: [{ accessCookie: [] }],
+            responses: { 200: { description: 'Resident payment history' }, 401: { description: 'Authentication required' }, 403: { description: 'Resident role required' } },
+          },
+        },
+        '/payments/{paymentId}/receipt': {
+          get: {
+            summary: 'Download a payment receipt as PDF (admin or payment owner)',
+            security: [{ accessCookie: [] }],
+            parameters: [{ name: 'paymentId', in: 'path', required: true, schema: { type: 'string' } }],
+            responses: { 200: { description: 'PDF receipt', content: { 'application/pdf': { schema: { type: 'string', format: 'binary' } } } }, 404: { description: 'Payment not found' } },
+          },
+        },
         '/dashboard': {
           get: {
             summary: 'Get the admin operations and financial dashboard',
+            description: 'Monthly amounts use the selected month. Outstanding dues and supplier payables are current balances across all periods; expected meals exclude active residents on approved leave.',
             security: [{ accessCookie: [] }],
-            responses: { 200: { description: 'Dashboard statistics and analytics' }, 403: { description: 'Admin role required' } },
+            parameters: [
+              { name: 'periodMonth', in: 'query', schema: { type: 'string', pattern: '^\\d{4}-(0[1-9]|1[0-2])$' }, description: 'Month for charges, collections and expenses (YYYY-MM)' },
+              { name: 'date', in: 'query', schema: { type: 'string', format: 'date' }, description: 'Date for attendance and expected meals' },
+            ],
+            responses: { 200: { description: 'Dashboard statistics and analytics' }, 400: { description: 'Invalid filters' }, 403: { description: 'Admin role required' } },
           },
         },
         '/dashboard/reports/{reportType}': {
           get: {
             summary: 'Get or export an admin report as JSON, Excel, or PDF',
+            description: 'The resident report filters by account creation date. Reports above 1,000 rows are rejected; narrow the date range.',
             security: [{ accessCookie: [] }],
-            responses: { 200: { description: 'Report generated' }, 403: { description: 'Admin role required' } },
+            parameters: [
+              { name: 'reportType', in: 'path', required: true, schema: { type: 'string', enum: ['residents', 'attendance', 'leaves', 'guest-meals', 'complaints', 'payments', 'expenses'] } },
+              { name: 'dateFrom', in: 'query', schema: { type: 'string', format: 'date' } },
+              { name: 'dateTo', in: 'query', schema: { type: 'string', format: 'date' } },
+              { name: 'format', in: 'query', schema: { type: 'string', enum: ['json', 'xlsx', 'pdf'], default: 'json' } },
+            ],
+            responses: { 200: { description: 'Report generated' }, 400: { description: 'Invalid filters' }, 403: { description: 'Admin role required' }, 413: { description: 'Report exceeds the row limit' } },
           },
         },
         '/auth/register': {

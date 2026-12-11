@@ -85,6 +85,25 @@ afterAll(async () => {
 });
 
 describe('resident payment APIs', () => {
+  it('restricts payment history and PDF receipts to the owner and administrators', async () => {
+    const admin = await createUser({ role: 'admin', email: 'receipt-admin@example.test' });
+    const resident = await createUser({ email: 'receipt-owner@example.test' });
+    const other = await createUser({ email: 'receipt-other@example.test' });
+    const payment = await Payment.create({ transactionId: 'PAY-RECEIPT-TEST', resident: resident._id, paymentDate: new Date('2026-12-12'), amount: '500.00', method: 'UPI', recordedBy: admin._id });
+    const ownerCookie = cookieFrom(await login(resident.email), 'messmate_access');
+    const otherCookie = cookieFrom(await login(other.email), 'messmate_access');
+    const adminCookie = cookieFrom(await login(admin.email), 'messmate_access');
+    const history = await request(app).get('/api/v1/payments/me').set('Cookie', ownerCookie);
+    expect(history.status).toBe(200);
+    expect(history.body.data.payments).toEqual([expect.objectContaining({ transactionId: 'PAY-RECEIPT-TEST', amount: '500.00' })]);
+    const receipt = await request(app).get(`/api/v1/payments/${payment.id}/receipt`).set('Cookie', ownerCookie);
+    expect(receipt.status).toBe(200);
+    expect(receipt.headers['content-type']).toContain('application/pdf');
+    expect((await request(app).get(`/api/v1/payments/${payment.id}/receipt`).set('Cookie', otherCookie)).status).toBe(404);
+    expect((await request(app).get(`/api/v1/payments/${payment.id}/receipt`).set('Cookie', adminCookie)).status).toBe(200);
+    expect((await request(app).get(`/api/v1/payments/${payment.id}/receipt`)).status).toBe(401);
+    expect((await request(app).get('/api/v1/payments/me?residentId=012345678901234567890123').set('Cookie', ownerCookie)).status).toBe(400);
+  });
   it('previews and confirms monthly bills from resident rent and attendance', async () => {
     const admin = await createUser({
       email: 'payment-admin@example.test',
@@ -206,6 +225,7 @@ describe('resident payment APIs', () => {
     expect(ownBills.body.data.bills[0]).toMatchObject({
       amountPaid: '5000.00',
       outstandingBalance: '1000.00',
+      percentPaid: 83.33,
       status: 'PARTIALLY_PAID',
     });
   });

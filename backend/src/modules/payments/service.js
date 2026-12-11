@@ -90,6 +90,9 @@ function formatBill(bill) {
     totalPayable: decimalText(bill.totalPayable),
     amountPaid: decimalText(bill.amountPaid),
     outstandingBalance: decimalText(bill.outstandingBalance),
+    percentPaid: new Decimal(decimalText(bill.totalPayable)).gt(0)
+      ? Decimal.min(new Decimal(decimalText(bill.amountPaid)).div(decimalText(bill.totalPayable)).mul(100), 100).toDecimalPlaces(2).toNumber()
+      : 0,
     dueDate: bill.dueDate.toISOString().slice(0, 10),
     status: effectiveBillStatus(bill),
   };
@@ -471,4 +474,14 @@ export async function listPayments(filters) {
       pages: Math.ceil(total / filters.limit),
     },
   };
+}
+
+export async function getReceipt(paymentId, user) {
+  if (!mongoose.isValidObjectId(paymentId)) throw new AppError('Payment not found', 404);
+  const query = { _id: paymentId };
+  if (user.role === 'resident') query.resident = user.id;
+  const payment = await Payment.findOne(query).populate('resident', 'fullName');
+  if (!payment) throw new AppError('Payment not found', 404);
+  const allocations = await PaymentAllocation.find({ payment: payment._id }).populate('bill', 'periodMonth').sort({ createdAt: 1 });
+  return { payment: formatPayment(payment), allocations: allocations.map((allocation) => ({ periodMonth: allocation.bill?.periodMonth || 'Unknown period', amount: decimalText(allocation.amount) })) };
 }

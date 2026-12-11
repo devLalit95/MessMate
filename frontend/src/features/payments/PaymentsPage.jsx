@@ -6,12 +6,16 @@ import {
   listBills,
   listOwnBills,
   listPayments,
+  listOwnPayments,
+  downloadPaymentReceipt,
   previewBills,
   recordPayment,
 } from '../auth/api.js';
 import { getApiErrorMessage } from '../auth/errors.js';
 import { useAuthStore } from '../auth/authStore.js';
 import { listResidents } from '../auth/api.js';
+import BillCard from '../../components/common/BillCard.jsx';
+import { PaymentHistoryList } from '../../components/domain/finance.jsx';
 
 function currentMonth() {
   const now = new Date();
@@ -52,10 +56,22 @@ export function PaymentsPage() {
   });
 
   const paymentQuery = useQuery({
-    queryKey: ['payments', 'history'],
-    queryFn: () => listPayments({ limit: 100 }),
-    enabled: isAdmin,
+    queryKey: ['payments', 'history', isAdmin ? 'admin' : 'own'],
+    queryFn: () => isAdmin ? listPayments({ limit: 100 }) : listOwnPayments({ limit: 100 }),
   });
+
+  const downloadReceipt = async (payment) => {
+    setActionError('');
+    try {
+      const blob = await downloadPaymentReceipt(payment.id);
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `receipt-${payment.transactionId}.pdf`;
+      link.click();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (error) { setActionError(getApiErrorMessage(error)); }
+  };
 
   const billingPayload = () => ({
     periodMonth,
@@ -295,48 +311,27 @@ export function PaymentsPage() {
         </div>
 
         {billQuery.isLoading && <p className="page-status">Loading bills…</p>}
-        {!billQuery.isLoading && bills.length === 0 && (
+        {billQuery.error && <p className="form-error" role="alert">{getApiErrorMessage(billQuery.error)}</p>}
+        {!billQuery.isLoading && !billQuery.error && bills.length === 0 && (
           <div className="empty-state">No bills found for this period.</div>
         )}
         {bills.length > 0 && (
           <ul className="bill-list">
             {bills.map((bill) => (
-              <li className="bill-card" key={bill.id}>
-                <div className="bill-card-heading">
-                  <div>
-                    {isAdmin && bill.residentName && <p className="eyebrow">{bill.residentName}</p>}
-                    <h2>{bill.periodMonth}</h2>
-                  </div>
-                  <span className={`status-badge status-${bill.status.toLowerCase().replaceAll(' ', '_')}`}>
-                    {bill.status.replaceAll('_', ' ')}
-                  </span>
-                </div>
-                <dl className="bill-details">
-                  <div><dt>Guest meals</dt><dd>₹{bill.guestMealCharges}</dd></div>
-                  <div><dt>Total payable</dt><dd>₹{bill.totalPayable}</dd></div>
-                  <div><dt>Paid</dt><dd>₹{bill.amountPaid}</dd></div>
-                  <div><dt>Balance</dt><dd>₹{bill.outstandingBalance}</dd></div>
-                  <div><dt>Due</dt><dd>{bill.dueDate}</dd></div>
-                </dl>
+              <li key={bill.id}>
+                {isAdmin && bill.residentName && <p className="eyebrow">{bill.residentName}</p>}
+                <BillCard bill={{ periodLabel: bill.periodMonth, dueLabel: bill.dueDate, status: bill.status, items: [{ label: 'Room rent', amount: bill.roomRent }, { label: 'Mess charges', amount: bill.messCharges }, { label: 'Guest meals', amount: bill.guestMealCharges }, ...(bill.additionalCharges || []).map((charge) => ({ label: charge.name, amount: charge.amount })), ...(bill.discount !== '0.00' ? [{ label: 'Discount', amount: `-${bill.discount}` }] : [])], total: bill.totalPayable, paid: bill.amountPaid, balance: bill.outstandingBalance, percentPaid: bill.percentPaid }} />
               </li>
             ))}
           </ul>
         )}
 
-        {isAdmin && payments.length > 0 && (
+        {paymentQuery.error && <p className="form-error" role="alert">{getApiErrorMessage(paymentQuery.error)}</p>}
+        {paymentQuery.isLoading && <p className="page-status">Loading payments…</p>}
+        {payments.length > 0 && (
           <div className="payment-history">
             <h2>Payment history</h2>
-            <ul className="payment-history-list">
-              {payments.map((payment) => (
-                <li key={payment.id}>
-                  <div>
-                    <strong>{payment.residentName || 'Resident'}</strong>
-                    <p>{payment.transactionId} · {payment.method}</p>
-                  </div>
-                  <strong>₹{payment.amount}</strong>
-                </li>
-              ))}
-            </ul>
+            <PaymentHistoryList payments={payments.map((payment) => ({ id: payment.id, dateLabel: isAdmin ? `${payment.residentName || 'Resident'} · ${payment.paymentDate}` : payment.paymentDate, methodLabel: payment.method, note: payment.transactionId, amount: payment.amount, onReceipt: () => downloadReceipt(payment) }))} />
           </div>
         )}
       </section>
