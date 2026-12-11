@@ -1,0 +1,159 @@
+/* MessMate theme, Tailwind v3 + shadcn/ui. Paste into index.css AFTER the @tailwind directives. */
+
+:root {
+  --radius: 0.625rem;
+  --mm-font-sans: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+  --mm-font-serif: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --background: 44 37% 92%;
+  --foreground: 53 12% 15%;
+  --card: 45 44% 96%;
+  --card-foreground: 53 12% 15%;
+  --popover: 45 44% 96%;
+  --popover-foreground: 53 12% 15%;
+  --primary: 96 31% 33%;
+  --primary-foreground: 45 44% 96%;
+  --secondary: 45 30% 87%;
+  --secondary-foreground: 53 12% 15%;
+  --muted: 45 30% 87%;
+  --muted-foreground: 48 10% 38%;
+  --accent: 82 32% 85%;
+  --accent-foreground: 53 12% 15%;
+  --destructive: 14 51% 47%;
+  --destructive-foreground: 45 44% 96%;
+  --border: 46 24% 80%;
+  --input: 46 24% 80%;
+  --ring: 96 31% 33%;
+  --success: 96 31% 33%;
+  --success-soft: 82 32% 85%;
+  --success-ink: 104 31% 24%;
+  --warning: 41 63% 49%;
+  --warning-soft: 45 70% 84%;
+  --warning-ink: 42 91% 25%;
+  --danger: 14 51% 47%;
+  --danger-soft: 21 57% 87%;
+  --danger-ink: 13 62% 35%;
+  --info: 203 29% 39%;
+  --info-soft: 200 28% 87%;
+  --info-ink: 203 34% 31%;
+  --chart-1: 96 31% 33%;
+  --chart-2: 41 63% 49%;
+  --chart-3: 14 51% 47%;
+  --chart-4: 203 29% 39%;
+  --chart-5: 66 23% 46%;
+  --sidebar: 46 33% 88%;
+  --sidebar-foreground: 53 12% 15%;
+  --sidebar-primary: 96 31% 33%;
+  --sidebar-primary-foreground: 45 44% 96%;
+  --sidebar-accent: 82 32% 85%;
+  --sidebar-accent-foreground: 53 12% 15%;
+  --sidebar-border: 46 24% 80%;
+  --sidebar-ring: 96 31% 33%;
+  --mm-shadow: 0 1px 2px rgba(60,50,30,.07), 0 4px 14px rgba(60,50,30,.05);
+}
+
+.dark {
+  --background: 86 14% 10%;
+  --foreground: 47 33% 89%;
+  --card: 87 13% 14%;
+  --card-foreground: 47 33% 89%;
+  --popover: 87 13% 14%;
+  --popover-foreground: 47 33% 89%;
+  --primary: 93 34% 62%;
+  --primary-foreground: 86 14% 10%;
+  --secondary: 87 12% 18%;
+  --secondary-foreground: 47 33% 89%;
+  --muted: 87 12% 18%;
+  --muted-foreground: 55 13% 61%;
+  --accent: 95 26% 18%;
+  --accent-foreground: 47 33% 89%;
+  --destructive: 16 60% 63%;
+  --destructive-foreground: 86 14% 10%;
+  --border: 90 14% 22%;
+  --input: 90 14% 22%;
+  --ring: 93 34% 62%;
+  --success: 93 34% 62%;
+  --success-soft: 95 26% 18%;
+  --success-ink: 93 42% 74%;
+  --warning: 42 70% 59%;
+  --warning-soft: 46 53% 19%;
+  --warning-ink: 43 74% 70%;
+  --danger: 16 60% 63%;
+  --danger-soft: 18 43% 18%;
+  --danger-ink: 15 73% 74%;
+  --info: 201 33% 66%;
+  --info-soft: 203 30% 19%;
+  --info-ink: 200 37% 77%;
+  --chart-1: 93 34% 62%;
+  --chart-2: 42 70% 59%;
+  --chart-3: 16 60% 63%;
+  --chart-4: 201 33% 66%;
+  --chart-5: 66 29% 63%;
+  --sidebar: 90 14% 8%;
+  --sidebar-foreground: 47 33% 89%;
+  --sidebar-primary: 93 34% 62%;
+  --sidebar-primary-foreground: 86 14% 10%;
+  --sidebar-accent: 87 13% 14%;
+  --sidebar-accent-foreground: 47 33% 89%;
+  --sidebar-border: 90 14% 22%;
+  --sidebar-ring: 93 34% 62%;
+  --mm-shadow: 0 1px 2px rgba(0,0,0,.35);
+}
+
+/* Version-agnostic aliases: components.css and the JSX kit only read --mm-* */
+:root {
+  --mm-background: hsl(var(--background));
+  --mm-foreground: hsl(var(--foreground));
+  --mm-card: hsl(var(--card));
+  --mm-card-foreground: hsl(var(--card-foreground));
+  --mm-popover: hsl(var(--popover));
+  --mm-popover-foreground: hsl(var(--popover-foreground));
+  --mm-primary: hsl(var(--primary));
+  --mm-primary-foreground: hsl(var(--primary-foreground));
+  --mm-secondary: hsl(var(--secondary));
+  --mm-secondary-foreground: hsl(var(--secondary-foreground));
+  --mm-muted: hsl(var(--muted));
+  --mm-muted-foreground: hsl(var(--muted-foreground));
+  --mm-accent: hsl(var(--accent));
+  --mm-accent-foreground: hsl(var(--accent-foreground));
+  --mm-destructive: hsl(var(--destructive));
+  --mm-destructive-foreground: hsl(var(--destructive-foreground));
+  --mm-border: hsl(var(--border));
+  --mm-input: hsl(var(--input));
+  --mm-ring: hsl(var(--ring));
+  --mm-success: hsl(var(--success));
+  --mm-success-soft: hsl(var(--success-soft));
+  --mm-success-ink: hsl(var(--success-ink));
+  --mm-warning: hsl(var(--warning));
+  --mm-warning-soft: hsl(var(--warning-soft));
+  --mm-warning-ink: hsl(var(--warning-ink));
+  --mm-danger: hsl(var(--danger));
+  --mm-danger-soft: hsl(var(--danger-soft));
+  --mm-danger-ink: hsl(var(--danger-ink));
+  --mm-info: hsl(var(--info));
+  --mm-info-soft: hsl(var(--info-soft));
+  --mm-info-ink: hsl(var(--info-ink));
+  --mm-chart-1: hsl(var(--chart-1));
+  --mm-chart-2: hsl(var(--chart-2));
+  --mm-chart-3: hsl(var(--chart-3));
+  --mm-chart-4: hsl(var(--chart-4));
+  --mm-chart-5: hsl(var(--chart-5));
+  --mm-sidebar: hsl(var(--sidebar));
+  --mm-sidebar-foreground: hsl(var(--sidebar-foreground));
+  --mm-sidebar-primary: hsl(var(--sidebar-primary));
+  --mm-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
+  --mm-sidebar-accent: hsl(var(--sidebar-accent));
+  --mm-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
+  --mm-sidebar-border: hsl(var(--sidebar-border));
+  --mm-sidebar-ring: hsl(var(--sidebar-ring));
+}
+
+@layer base {
+  * { @apply border-border; }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--mm-font-sans);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .35 0 0 0 0 .25 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .dark body { background-image: none; }
+  h1, h2, h3, h4 { font-family: var(--mm-font-serif); font-weight: 600; letter-spacing: -0.01em; }
+}

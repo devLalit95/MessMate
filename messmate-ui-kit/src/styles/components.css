@@ -1,0 +1,130 @@
+/* MessMate component + layout styles. Works with Tailwind v3 and v4.
+   Reads ONLY --mm-* aliases defined in theme.css / theme.v3.css. */
+
+/* ---------- Basics ---------- */
+.mm-num   { font-variant-numeric: tabular-nums; }
+.mm-label { font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--mm-muted-foreground); }
+.mm-title, [data-slot="card-title"] { font-family: var(--mm-font-serif); font-weight: 600; }
+.mm-card  { background: var(--mm-card); border: 1px solid var(--mm-border); border-radius: 14px; box-shadow: var(--mm-shadow); padding: 18px; }
+
+/* tone helper: set data-tone on any .mm-* element */
+[data-tone="success"] { --tone: var(--mm-success); --tone-soft: var(--mm-success-soft); --tone-ink: var(--mm-success-ink); }
+[data-tone="warning"] { --tone: var(--mm-warning); --tone-soft: var(--mm-warning-soft); --tone-ink: var(--mm-warning-ink); }
+[data-tone="danger"]  { --tone: var(--mm-danger);  --tone-soft: var(--mm-danger-soft);  --tone-ink: var(--mm-danger-ink); }
+[data-tone="info"]    { --tone: var(--mm-info);    --tone-soft: var(--mm-info-soft);    --tone-ink: var(--mm-info-ink); }
+[data-tone="neutral"], .mm-pill, .mm-stat, .mm-ticket { --tone: var(--mm-muted-foreground); --tone-soft: var(--mm-muted); --tone-ink: var(--mm-muted-foreground); }
+
+/* ---------- Status pill ---------- */
+.mm-pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 11px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; line-height: 1.4; background: var(--tone-soft); color: var(--tone-ink); white-space: nowrap; }
+.mm-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+/* ---------- Stat card ---------- */
+.mm-stat { position: relative; background: var(--mm-card); border: 1px solid var(--mm-border); border-radius: 14px;
+  box-shadow: var(--mm-shadow); padding: 16px 18px 16px 26px; }
+.mm-stat::before { content: ""; position: absolute; left: 10px; top: 16px; bottom: 16px; width: 3px; border-radius: 3px; background: var(--tone); }
+.mm-stat-value { font-size: 28px; font-weight: 600; letter-spacing: -.5px; margin: 6px 0 2px; font-variant-numeric: tabular-nums; }
+.mm-stat-note  { font-size: 13px; color: var(--mm-muted-foreground); }
+
+/* ---------- Meal ticket ---------- */
+.mm-ticket { display: grid; grid-template-columns: 1fr auto; background: var(--mm-card); border: 1px solid var(--mm-border);
+  border-radius: 14px; box-shadow: var(--mm-shadow); overflow: hidden; }
+.mm-ticket-main { padding: 16px 18px; }
+.mm-ticket-kind { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--tone-ink); }
+.mm-ticket-time { font-size: 12px; color: var(--mm-muted-foreground); font-variant-numeric: tabular-nums; }
+.mm-ticket-items { list-style: none; margin: 8px 0 0; padding: 0; font-size: 14px; }
+.mm-ticket-items li::before { content: "– "; color: var(--mm-muted-foreground); }
+.mm-ticket-stub { border-left: 1px dashed var(--mm-border); background: var(--mm-muted); min-width: 112px; padding: 14px 12px;
+  display: flex; flex-direction: column; justify-content: space-between; align-items: center; gap: 10px; text-align: center; }
+.mm-cutoff { font-size: 11px; color: var(--mm-muted-foreground); line-height: 1.3; }
+.mm-chip { font-size: 12px; font-weight: 500; padding: 7px 12px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--mm-border); background: var(--mm-card); color: var(--mm-foreground); transition: background .12s, border-color .12s; }
+.mm-chip:hover { border-color: var(--mm-muted-foreground); }
+.mm-chip[aria-pressed="true"] { background: var(--mm-primary); border-color: var(--mm-primary); color: var(--mm-primary-foreground); font-weight: 600; }
+.mm-chip:disabled { opacity: .5; cursor: not-allowed; }
+.mm-chip:focus-visible { outline: 3px solid var(--mm-success-soft); outline-offset: 2px; }
+
+/* ---------- Ledger (bills, payment history) ---------- */
+.mm-ledger { width: 100%; border-collapse: collapse; }
+.mm-ledger td { padding: 7px 0; border-bottom: 1px dotted var(--mm-border); font-size: 14px; }
+.mm-ledger td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.mm-ledger tr.mm-total td { border-top: 1px solid var(--mm-muted-foreground); border-bottom: 0; font-weight: 600; padding-top: 10px; }
+.mm-ledger tr.mm-reversal td { color: var(--mm-danger-ink); }
+.mm-progress { height: 10px; background: var(--mm-muted); border-radius: 999px; overflow: hidden; margin: 12px 0 4px; }
+.mm-progress > span { display: block; height: 100%; background: var(--mm-primary); border-radius: 999px; }
+.mm-split { display: flex; justify-content: space-between; font-size: 12px; color: var(--mm-muted-foreground); font-variant-numeric: tabular-nums; }
+.mm-divider { border: 0; border-top: 1px dashed var(--mm-border); margin: 12px 0; }
+
+/* ---------- Data table wrapper (works on shadcn <Table> or plain <table>) ---------- */
+.mm-table { overflow-x: auto; border: 1px solid var(--mm-border); border-radius: 14px; background: var(--mm-card); box-shadow: var(--mm-shadow); }
+.mm-table table { width: 100%; min-width: 520px; border-collapse: collapse; }
+.mm-table th { text-align: left; padding: 10px 14px; background: var(--mm-muted); border-bottom: 1px solid var(--mm-border);
+  font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--mm-muted-foreground); }
+.mm-table td { padding: 11px 14px; border-bottom: 1px solid var(--mm-border); font-size: 14px; }
+.mm-table tbody tr:last-child td { border-bottom: 0; }
+.mm-table tbody tr:hover { background: var(--mm-muted); }
+.mm-table .mm-right { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ---------- Notice / empty ---------- */
+.mm-notice { background: var(--mm-warning-soft); color: var(--mm-warning-ink); border-radius: 14px; border-left: 5px solid var(--mm-warning);
+  padding: 14px 16px; box-shadow: var(--mm-shadow); }
+.mm-notice strong { font-family: var(--mm-font-serif); font-size: 16px; color: var(--mm-foreground); }
+.mm-empty { text-align: center; padding: 30px 14px; border: 1.5px dashed var(--mm-border); border-radius: 14px; }
+.mm-plate { width: 54px; height: 54px; border-radius: 50%; border: 2px solid var(--mm-primary); margin: 0 auto 10px; position: relative; }
+.mm-plate::after { content: ""; position: absolute; inset: 9px; border: 1px dashed var(--mm-primary); border-radius: 50%; }
+
+/* ---------- Layout: admin shell ---------- */
+.mm-shell { display: grid; grid-template-columns: 260px 1fr; min-height: 100dvh; }
+.mm-sidebar { background: var(--mm-sidebar); border-right: 1px solid var(--mm-sidebar-border); padding: 20px 14px;
+  position: sticky; top: 0; height: 100dvh; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; }
+.mm-brand { font-family: var(--mm-font-serif); font-weight: 600; font-size: 24px; padding: 0 8px; }
+.mm-brand small { display: block; font-family: var(--mm-font-sans); font-weight: 400; font-size: 12px; color: var(--mm-muted-foreground); }
+.mm-nav { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+.mm-nav-section { margin: 14px 10px 4px; }
+.mm-nav-item { position: relative; display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 8px;
+  font-size: 14px; font-weight: 500; color: var(--mm-sidebar-foreground); text-decoration: none; }
+.mm-nav-item:hover { background: var(--mm-sidebar-accent); }
+.mm-nav-item[aria-current="page"] { background: var(--mm-sidebar-accent); font-weight: 600; }
+.mm-nav-item[aria-current="page"]::before { content: ""; position: absolute; left: -14px; top: 8px; bottom: 8px; width: 4px; border-radius: 0 4px 4px 0; background: var(--mm-sidebar-primary); }
+.mm-main { min-width: 0; display: flex; flex-direction: column; }
+.mm-topbar { position: sticky; top: 0; z-index: 20; height: 56px; padding: 0 24px; display: flex; align-items: center; justify-content: space-between;
+  background: var(--mm-background); border-bottom: 1px solid var(--mm-border); }
+.mm-page { width: 100%; max-width: 1280px; margin: 0 auto; padding: 24px; }
+.mm-page-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
+.mm-page-header h1 { font-size: 28px; line-height: 1.2; }
+.mm-page-header p { color: var(--mm-muted-foreground); font-size: 14px; margin-top: 2px; }
+.mm-menu-btn { display: none; }
+.mm-scrim { display: none; }
+
+/* grids */
+.mm-grid-stats { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.mm-grid-2     { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+.mm-stack      { display: flex; flex-direction: column; gap: 16px; }
+
+@media (max-width: 1023px) {
+  .mm-shell { grid-template-columns: 1fr; }
+  .mm-sidebar { position: fixed; inset: 0 auto 0 0; width: 280px; z-index: 40; transform: translateX(-100%); transition: transform .2s ease; }
+  .mm-sidebar[data-open="true"] { transform: none; }
+  .mm-scrim[data-open="true"] { display: block; position: fixed; inset: 0; z-index: 30; background: rgba(20, 18, 10, .45); }
+  .mm-menu-btn { display: inline-flex; }
+  .mm-topbar, .mm-page { padding-left: 16px; padding-right: 16px; }
+}
+
+/* ---------- Layout: resident shell (mobile-first) ---------- */
+.mm-resident { min-height: 100dvh; display: flex; flex-direction: column; }
+.mm-resident-bar { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--mm-border); background: var(--mm-background); position: sticky; top: 0; z-index: 20; }
+.mm-resident-body { width: 100%; max-width: 760px; margin: 0 auto; padding: 18px 16px 96px; }
+.mm-tabbar { position: fixed; inset: auto 0 0 0; z-index: 30; display: flex; justify-content: space-around; padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+  background: var(--mm-card); border-top: 1px solid var(--mm-border); }
+.mm-tab { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; font-size: 11px; font-weight: 500;
+  color: var(--mm-muted-foreground); text-decoration: none; border-radius: 8px; }
+.mm-tab[aria-current="page"] { color: var(--mm-primary); font-weight: 600; }
+@media (min-width: 768px) {
+  .mm-resident-body { padding-bottom: 32px; }
+  .mm-tabbar { position: static; border: 0; background: transparent; padding: 0; gap: 4px; }
+  .mm-tab { flex-direction: row; gap: 6px; padding: 8px 12px; font-size: 14px; }
+  .mm-tab[aria-current="page"] { background: var(--mm-accent); }
+  .mm-resident-bar { gap: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) { .mm-sidebar, .mm-chip { transition: none; } }

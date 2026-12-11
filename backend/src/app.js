@@ -18,6 +18,7 @@ import complaintRoutes from './modules/complaints/routes.js';
 import guestMealRoutes from './modules/guest-meals/routes.js';
 import votingRoutes from './modules/voting/routes.js';
 import notificationRoutes from './modules/notifications/routes.js';
+import dashboardRoutes from './modules/dashboard/routes.js';
 
 const app = express();
 
@@ -55,6 +56,7 @@ app.use('/api/v1/complaints', complaintRoutes);
 app.use('/api/v1/guest-meals', guestMealRoutes);
 app.use('/api/v1/voting', votingRoutes);
 app.use('/api/v1/notifications', notificationRoutes);
+app.use('/api/v1/dashboard', dashboardRoutes);
 app.use('/api/v1/docs', swaggerUi.serve, swaggerUi.setup(createSwaggerSpec()));
 app.use(notFoundHandler);
 app.use(errorHandler);

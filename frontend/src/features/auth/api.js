@@ -260,6 +260,19 @@ export async function getMonthlyExpenseReport(periodMonth) {
   return response.data.data.report;
 }
 
+export async function getAdminDashboard(params) {
+  const response = await api.get('/dashboard', { params });
+  return response.data.data;
+}
+
+export async function downloadDashboardReport(reportType, format, params) {
+  const response = await api.get(`/dashboard/reports/${reportType}`, {
+    params: { ...params, format },
+    responseType: 'blob',
+  });
+  return response.data;
+}
+
 export async function uploadExpenseReceipt(expenseId, file) {
   const formData = new FormData();
   formData.append('receipt', file);

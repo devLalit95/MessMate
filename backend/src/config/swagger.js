@@ -20,6 +20,20 @@ export function createSwaggerSpec() {
         },
       },
       paths: {
+        '/dashboard': {
+          get: {
+            summary: 'Get the admin operations and financial dashboard',
+            security: [{ accessCookie: [] }],
+            responses: { 200: { description: 'Dashboard statistics and analytics' }, 403: { description: 'Admin role required' } },
+          },
+        },
+        '/dashboard/reports/{reportType}': {
+          get: {
+            summary: 'Get or export an admin report as JSON, Excel, or PDF',
+            security: [{ accessCookie: [] }],
+            responses: { 200: { description: 'Report generated' }, 403: { description: 'Admin role required' } },
+          },
+        },
         '/auth/register': {
           post: {
             summary: 'Submit a resident registration for admin approval',

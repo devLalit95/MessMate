@@ -92,6 +92,11 @@ const NotificationsPage = lazy(() =>
     default: module.NotificationsPage,
   })),
 );
+const AdminDashboardPage = lazy(() =>
+  import('./features/dashboard/AdminDashboardPage.jsx').then((module) => ({
+    default: module.AdminDashboardPage,
+  })),
+);
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -203,6 +208,9 @@ function HomePage() {
         </p>
         {user?.role === 'admin' && (
           <div className="dashboard-actions">
+            <Link className="button button-primary" to="/admin/dashboard">
+              Dashboard & reports
+            </Link>
             <Link className="button button-primary" to="/admin/residents">
               Manage residents
             </Link>
@@ -374,6 +382,14 @@ function AppRoutes() {
         element={
           <ProtectedRoute>
             <HomePage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/dashboard"
+        element={
+          <ProtectedRoute requiredRole="admin">
+            <AdminDashboardPage />
           </ProtectedRoute>
         }
       />

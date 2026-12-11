@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MessMate – Design System Proposal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F3EDE0; --card:#FBF7EE; --sunk:#EAE2D0;
+  --ink:#241E17; --ink-2:#5E5445; --rule:#CFC4AC;
+  --turmeric:#D9971A; --turmeric-bg:#F6E3B0;
+  --chilli:#B4412A; --chilli-bg:#F2D2C7;
+  --leaf:#3F6B45; --leaf-bg:#D3E2CB;
+  --indigo:#2E4A6B; --indigo-bg:#CFDAE7;
+  --primary:var(--chilli); --on-primary:#FFF8EE;
+  --r:4px;
+  --serif:'Fraunces',Georgia,'Times New Roman',serif;
+  --sans:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+}
+:root[data-theme="dark"]{
+  --paper:#1B1712; --card:#242019; --sunk:#14110D;
+  --ink:#F0E8D8; --ink-2:#B3A78F; --rule:#3C352A;
+  --turmeric:#E8AE3A; --turmeric-bg:#4A3A14;
+  --chilli:#E2705A; --chilli-bg:#4A2318;
+  --leaf:#7DB586; --leaf-bg:#233A27;
+  --indigo:#86A8D1; --indigo-bg:#1F3047;
+  --primary:#E2705A; --on-primary:#1B1712;
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font:15px/1.55 var(--sans);padding:0 0 80px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:2px solid var(--ink);padding:18px 0;margin-bottom:28px}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font:700 26px var(--serif);letter-spacing:-.5px}
+.logo small{display:block;font:400 12px var(--sans);color:var(--ink-2);letter-spacing:0}
+h2{font:700 22px var(--serif);margin:44px 0 4px}
+.sub{color:var(--ink-2);margin-bottom:18px;font-size:14px;max-width:62ch}
+.label{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2)}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.sw{border:1px solid var(--rule);border-radius:var(--r);overflow:hidden;background:var(--card)}
+.sw i{display:block;height:54px}
+.sw div{padding:6px 8px;font:12px var(--mono)}
+.sw b{display:block;font:600 13px var(--sans)}
+
+/* ---------- Card ---------- */
+.card{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);padding:18px;position:relative}
+.card.ruled{border-top:3px solid var(--ink)}
+.card h3{font:700 17px var(--serif);margin-bottom:2px}
+.dash{border:0;border-top:1px dashed var(--rule);margin:12px 0}
+
+/* stat */
+.stat .num{font:500 30px var(--mono);letter-spacing:-1px;margin:6px 0 2px}
+.stat .note{font-size:13px;color:var(--ink-2)}
+.stat .tick{position:absolute;left:0;top:18px;bottom:18px;width:4px;background:var(--c,var(--ink))}
+.stat{padding-left:24px}
+
+/* ---------- Stamp badge ---------- */
+.stamp{display:inline-block;font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.07em;
+  padding:2px 8px;border:1.5px solid currentColor;border-radius:3px;transform:rotate(-1.5deg)}
+.s-paid{color:var(--leaf);background:var(--leaf-bg)}
+.s-part{color:#8A5F06;background:var(--turmeric-bg)}
+:root[data-theme="dark"] .s-part{color:var(--turmeric)}
+.s-over{color:var(--chilli);background:var(--chilli-bg)}
+.s-info{color:var(--indigo);background:var(--indigo-bg)}
+.s-none{color:var(--ink-2);background:var(--sunk)}
+
+/* ---------- Buttons ---------- */
+.btn{font:600 14px var(--sans);padding:9px 16px;border-radius:var(--r);border:1.5px solid var(--ink);
+  background:transparent;color:var(--ink);cursor:pointer;transition:transform .08s, box-shadow .08s}
+.btn:hover{box-shadow:2px 2px 0 var(--ink);transform:translate(-1px,-1px)}
+.btn:active{box-shadow:none;transform:none}
+.btn:focus-visible,.in:focus-visible,.chip:focus-visible{outline:3px solid var(--turmeric);outline-offset:2px}
+.btn.pri{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.btn.pri:hover{box-shadow:2px 2px 0 var(--ink)}
+.btn.ghost{border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.btn.ghost:hover{box-shadow:none;transform:none}
+.btn.danger{color:var(--chilli);border-color:var(--chilli)}
+.btn.danger:hover{box-shadow:2px 2px 0 var(--chilli)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* ---------- Inputs ---------- */
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2)}
+.in{font:15px var(--sans);padding:9px 10px;background:var(--paper);color:var(--ink);
+  border:0;border-bottom:2px solid var(--ink);border-radius:var(--r) var(--r) 0 0}
+.in:focus{outline:none;background:var(--turmeric-bg);color:#241E17}
+.in.err{border-bottom-color:var(--chilli)}
+.help{font-size:12px;color:var(--chilli)}
+
+/* ---------- Meal ticket ---------- */
+.ticket{display:grid;grid-template-columns:1fr auto;background:var(--card);border:1px solid var(--rule);border-radius:var(--r);position:relative}
+.ticket .main{padding:16px 18px}
+.ticket .stub{border-left:2px dashed var(--rule);padding:16px 14px;display:flex;flex-direction:column;
+  justify-content:space-between;align-items:center;min-width:104px;background:var(--sunk)}
+.ticket:before,.ticket:after{content:"";position:absolute;right:92px;width:14px;height:14px;border-radius:50%;
+  background:var(--paper);border:1px solid var(--rule)}
+.ticket:before{top:-8px}.ticket:after{bottom:-8px}
+.ticket .time{font:500 12px var(--mono);color:var(--ink-2)}
+.ticket .kind{font:700 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--c,var(--chilli))}
+.ticket ul{list-style:none;padding:0;margin:8px 0 0;font-size:14px}
+.ticket li:before{content:"– ";color:var(--ink-2)}
+.chip{font:600 12px var(--sans);padding:6px 10px;border:1.5px solid var(--ink);border-radius:99px;background:transparent;color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--leaf);border-color:var(--leaf);color:#FFF8EE}
+:root[data-theme="dark"] .chip[aria-pressed="true"]{color:#14110D}
+.cutoff{font:11px var(--mono);color:var(--ink-2);text-align:center}
+
+/* ---------- Bill (ledger) ---------- */
+.bill header{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.ledger{width:100%;border-collapse:collapse;margin-top:10px}
+.ledger td{padding:6px 0;border-bottom:1px dotted var(--rule);font-size:14px}
+.ledger td:last-child,.amt{text-align:right;font-family:var(--mono)}
+.ledger tr.total td{border-top:2px solid var(--ink);border-bottom:0;font-weight:600;padding-top:10px}
+.bar{height:8px;background:var(--sunk);border:1px solid var(--rule);border-radius:99px;overflow:hidden;margin:12px 0 4px}
+.bar span{display:block;height:100%;background:repeating-linear-gradient(135deg,var(--leaf) 0 6px,color-mix(in srgb,var(--leaf) 75%,var(--card)) 6px 12px)}
+.split{display:flex;justify-content:space-between;font:12px var(--mono);color:var(--ink-2)}
+
+/* ---------- Table ---------- */
+.tw{overflow-x:auto;border:1px solid var(--rule);border-radius:var(--r);background:var(--card)}
+table.t{width:100%;border-collapse:collapse;min-width:520px}
+.t th{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.08em;text-align:left;color:var(--ink-2);
+  padding:10px 14px;border-bottom:2px solid var(--ink)}
+.t td{padding:11px 14px;border-bottom:1px solid var(--rule);font-size:14px}
+.t tbody tr:nth-child(even){background:color-mix(in srgb,var(--sunk) 45%,transparent)}
+.t tbody tr:hover{background:var(--turmeric-bg);color:#241E17}
+.t td.n{font-family:var(--mono);text-align:right}
+.t th.n{text-align:right}
+
+/* ---------- Notice / empty / toast ---------- */
+.notice{background:var(--turmeric-bg);color:#241E17;border:1px solid #C9921F;border-radius:var(--r);padding:14px 16px 14px 18px;position:relative}
+.notice:before{content:"";position:absolute;top:-7px;left:50%;width:12px;height:12px;border-radius:50%;background:var(--chilli);border:2px solid #7e2a19}
+.notice b{font:700 16px var(--serif)}
+.empty{text-align:center;padding:30px 14px;border:1.5px dashed var(--rule);border-radius:var(--r)}
+.empty .plate{width:54px;height:54px;border-radius:50%;border:2px solid var(--ink-2);margin:0 auto 10px;position:relative}
+.empty .plate:after{content:"";position:absolute;inset:9px;border:1px dashed var(--ink-2);border-radius:50%}
+.toast{display:inline-flex;gap:10px;align-items:center;background:var(--ink);color:var(--paper);padding:10px 14px;border-radius:var(--r);font-size:14px;border-left:6px solid var(--leaf)}
+.skel{height:14px;border-radius:3px;background:linear-gradient(90deg,var(--sunk) 25%,var(--rule) 50%,var(--sunk) 75%);background-size:200% 100%;animation:sh 1.4s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.skel{animation:none}.btn{transition:none}}
+.rules li{margin:4px 0 4px 18px;font-size:14px}
+
+/* ===== v2: more natural ===== */
+:root{
+  --paper:#F2EEE3; --card:#FAF8F2; --sunk:#E8E3D4;
+  --ink:#2B2A22; --ink-2:#6A6656; --rule:#D8D2BF;
+  --turmeric:#CC9A2E; --turmeric-bg:#F3E5BA;
+  --chilli:#B5573A; --chilli-bg:#F1D9CC;
+  --leaf:#4F6F3A; --leaf-bg:#DCE5CC;
+  --indigo:#476A80; --indigo-bg:#D6E2E8;
+  --primary:var(--leaf); --on-primary:#FAF8F2;
+  --r:10px; --shadow:0 1px 2px rgba(60,50,30,.07),0 4px 14px rgba(60,50,30,.05);
+}
+:root[data-theme="dark"]{
+  --paper:#1A1D16; --card:#23271E; --sunk:#141610;
+  --ink:#ECE8D9; --ink-2:#A9A790; --rule:#384030;
+  --turmeric:#E0B54F; --turmeric-bg:#4A3E17;
+  --chilli:#D98466; --chilli-bg:#43271B;
+  --leaf:#9BBF7E; --leaf-bg:#2C3A22;
+  --indigo:#8DB2C6; --indigo-bg:#22343F;
+  --primary:#9BBF7E; --on-primary:#1A1D16;
+  --shadow:0 1px 2px rgba(0,0,0,.3);
+}
+body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .35 0 0 0 0 .25 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+header.top{border-bottom:1px solid var(--rule)}
+h2,.card h3,.logo{font-weight:600}
+.card{border-radius:14px;box-shadow:var(--shadow)}
+.card.ruled{border-top:1px solid var(--rule)}
+.stat .num,.amt,.ledger td:last-child,.t td.n,.split,.ticket .time{font-family:var(--sans);font-variant-numeric:tabular-nums}
+.stat .num{font-weight:600;letter-spacing:-.5px}
+.stat .tick{width:3px;border-radius:3px;left:10px}
+.stat{padding-left:26px}
+.label,.field label,.t th,.ticket .kind{font-family:var(--sans);font-weight:600;letter-spacing:.05em}
+.stamp{font:600 12px var(--sans);text-transform:none;letter-spacing:0;border:0;border-radius:99px;padding:3px 11px;transform:none}
+.stamp:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:1px}
+.btn{border:1px solid var(--rule);background:var(--card);border-radius:8px;font-weight:500}
+.btn:hover{box-shadow:var(--shadow);transform:translateY(-1px);border-color:var(--ink-2)}
+.btn.pri{background:var(--primary);border-color:var(--primary)}
+.btn.pri:hover{box-shadow:var(--shadow);filter:brightness(1.08)}
+.btn.danger{color:var(--chilli);border-color:var(--chilli-bg);background:var(--card)}
+.btn.danger:hover{box-shadow:var(--shadow)}
+.in{border:1px solid var(--rule);border-radius:8px;background:var(--card)}
+.in:focus{background:var(--card);color:var(--ink);border-color:var(--leaf);outline:3px solid var(--leaf-bg)}
+.in.err{border-color:var(--chilli)}
+.ticket{border-radius:14px;box-shadow:var(--shadow)}
+.ticket:before,.ticket:after{display:none}
+.ticket .stub{border-left:1px dashed var(--rule);border-radius:0 14px 14px 0;background:var(--sunk)}
+.chip{border:1px solid var(--rule);background:var(--card);font-weight:500}
+.chip[aria-pressed="true"]{border-color:var(--leaf)}
+.ledger tr.total td{border-top:1px solid var(--ink-2)}
+.bar{height:10px;border:0;background:var(--sunk)}
+.bar span{background:var(--leaf);border-radius:99px}
+.tw{border-radius:14px;box-shadow:var(--shadow)}
+.t th{border-bottom:1px solid var(--rule);background:var(--sunk)}
+.t tbody tr:nth-child(even){background:transparent}
+.t tbody tr:hover{background:var(--sunk);color:var(--ink)}
+.notice{border:0;border-radius:14px;background:var(--turmeric-bg);box-shadow:var(--shadow);border-left:5px solid var(--turmeric)}
+.notice:before{display:none}
+.empty{border-radius:14px}
+.empty .plate{border-color:var(--leaf);}
+.empty .plate:after{border-color:var(--leaf)}
+.toast{border-radius:10px;box-shadow:var(--shadow)}
+.sw{border-radius:12px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="logo">MessMate<small>Smarter Mess Management, Better Living.</small></div>
+  <div class="row"><span class="label">Design proposal v2</span>
+  <button class="btn" id="tg">Toggle night kitchen</button></div>
+</div></header>
+
+<main class="wrap">
+
+<h2>The idea: “the home kitchen”</h2>
+<p class="sub">Version 2 is calmer and more organic. It keeps the warm paper feel but drops the theatrical details (tilted stamps, hard shadows, notched tickets, monospace numbers). Colours come from the garden and the pantry: oat, leaf, clay, turmeric and river-stone. Surfaces are softly rounded, with a barely visible paper grain.</p>
+<ul class="rules">
+  <li><b>Oat paper, not white:</b> warm background with a faint grain, and no gradients on surfaces.</li>
+  <li><b>Soft edges:</b> hairline borders plus one very light shadow, and gentle hover lift on buttons.</li>
+  <li><b>Friendly radius:</b> 8px controls, 14px cards, pill badges.</li>
+  <li><b>Tidy numbers:</b> tabular figures in the body font, so amounts still line up without looking technical.</li>
+  <li><b>Status as quiet pills:</b> a coloured dot plus a short label on a tinted background.</li>
+</ul>
+
+<h2>Colour: garden and pantry</h2>
+<p class="sub">Earthy tones with fixed meanings, so financial status reads at a glance. Green is now the primary colour; clay red is reserved for overdue and destructive actions.</p>
+<div class="swatches">
+  <div class="sw"><i style="background:var(--paper)"></i><div><b>Oat</b>#F2EEE3 · page</div></div>
+  <div class="sw"><i style="background:var(--card)"></i><div><b>Cream</b>#FAF8F2 · surface</div></div>
+  <div class="sw"><i style="background:var(--ink)"></i><div><b>Bark</b>#2B2A22 · text</div></div>
+  <div class="sw"><i style="background:var(--chilli)"></i><div><b>Clay</b>#B5573A · overdue, danger</div></div>
+  <div class="sw"><i style="background:var(--turmeric)"></i><div><b>Turmeric</b>#CC9A2E · notices, partial</div></div>
+  <div class="sw"><i style="background:var(--leaf)"></i><div><b>Leaf</b>#4F6F3A · primary, paid</div></div>
+  <div class="sw"><i style="background:var(--indigo)"></i><div><b>River</b>#476A80 · info</div></div>
+</div>
+
+<h2>Type</h2>
+<div class="grid g2" style="margin-top:12px">
+  <div class="card"><span class="label">Headings · Fraunces</span><div style="font:700 30px var(--serif);margin-top:6px">Today’s Menu</div></div>
+  <div class="card"><span class="label">Body and numbers · IBM Plex Sans (tabular figures)</span>
+    <p style="margin-top:6px">Lunch closes at 11:30 AM. Balance due:</p>
+    <div style="font:600 26px var(--sans);font-variant-numeric:tabular-nums">₹ 4,250.00</div></div>
+</div>
+
+<h2>Stat cards</h2>
+<p class="sub">A slim coloured line on the left marks the meaning (money in, money owed, attention needed).</p>
+<div class="grid g4">
+  <div class="card stat"><i class="tick" style="--c:var(--leaf)"></i><span class="label">Payments received</span><div class="num">₹1,86,500</div><div class="note">December · 24 payments</div></div>
+  <div class="card stat"><i class="tick" style="--c:var(--chilli)"></i><span class="label">Outstanding dues</span><div class="num">₹42,300</div><div class="note">9 residents · 3 overdue</div></div>
+  <div class="card stat"><i class="tick" style="--c:var(--turmeric)"></i><span class="label">Supplier payables</span><div class="num">₹18,750</div><div class="note">4 unpaid expenses</div></div>
+  <div class="card stat"><i class="tick" style="--c:var(--indigo)"></i><span class="label">Dinner expected</span><div class="num">47</div><div class="note">+ 5 guest meals</div></div>
+</div>
+
+<h2>Meal ticket card</h2>
+<p class="sub">Menu on the left, attendance control in a separate panel on the right.</p>
+<div class="grid g2">
+  <div class="ticket" style="--c:var(--turmeric)">
+    <div class="main"><div class="kind" style="color:#8A6410">Lunch</div><div class="time">12:30 – 2:30 PM</div>
+      <ul><li>Rajma</li><li>Jeera rice</li><li>Phulka (3)</li><li>Salad, curd</li></ul></div>
+    <div class="stub"><button class="chip" aria-pressed="true">✓ I’m eating</button><span class="cutoff">closes<br>11:30 AM</span></div>
+  </div>
+  <div class="ticket" style="--c:var(--indigo)">
+    <div class="main"><div class="kind" style="color:var(--indigo)">Dinner</div><div class="time">8:00 – 10:00 PM</div>
+      <ul><li>Paneer butter masala</li><li>Roti</li><li>Dal tadka</li></ul></div>
+    <div class="stub"><button class="chip" aria-pressed="false" id="chip">Mark meal</button><span class="cutoff">closes<br>6:00 PM</span></div>
+  </div>
+</div>
+
+<h2>Bill card (ledger)</h2>
+<p class="sub">Itemised like a khata book, softened. Partial payments show as a simple progress bar.</p>
+<div class="grid g2">
+  <div class="card ruled bill">
+    <header><div><h3>December 2026 bill</h3><span class="label">Due 10 Dec · Room 204</span></div><span class="stamp s-part">Partly paid</span></header>
+    <table class="ledger">
+      <tr><td>Room rent</td><td>₹5,000.00</td></tr>
+      <tr><td>Mess charges (26 days)</td><td>₹2,340.00</td></tr>
+      <tr><td>Guest meals (2)</td><td>₹120.00</td></tr>
+      <tr class="total"><td>Total payable</td><td>₹7,460.00</td></tr>
+    </table>
+    <div class="bar"><span style="width:67%"></span></div>
+    <div class="split"><span>Paid ₹5,000</span><span>Balance ₹2,460</span></div>
+    <hr class="dash"><div class="row"><button class="btn ghost">Receipts</button></div>
+  </div>
+  <div class="card ruled bill">
+    <header><div><h3>Payment history</h3><span class="label">This bill</span></div></header>
+    <table class="ledger">
+      <tr><td>03 Dec · UPI</td><td>₹3,000.00</td></tr>
+      <tr><td>07 Dec · Cash</td><td>₹2,000.00</td></tr>
+      <tr><td style="color:var(--chilli)">08 Dec · Reversal</td><td style="color:var(--chilli)">− ₹0.00</td></tr>
+      <tr class="total"><td>Received</td><td>₹5,000.00</td></tr>
+    </table>
+    <p class="sub" style="margin:10px 0 0">Payments are never edited; corrections appear as their own reversal lines.</p>
+  </div>
+</div>
+
+<h2>Status stamps</h2>
+<div class="row" style="margin-top:10px">
+  <span class="stamp s-paid">Paid</span><span class="stamp s-part">Partially paid</span><span class="stamp s-over">Overdue</span>
+  <span class="stamp s-info">Under review</span><span class="stamp s-none">Cancelled</span>
+</div>
+
+<h2>Buttons &amp; form fields</h2>
+<div class="grid g2" style="margin-top:12px">
+  <div class="card"><span class="label">Buttons</span>
+    <div class="row" style="margin-top:12px"><button class="btn pri">Record payment</button><button class="btn">Edit</button><button class="btn danger">Reverse</button><button class="btn ghost">Cancel</button><button class="btn" disabled>Disabled</button></div></div>
+  <div class="card"><div class="grid" style="gap:14px">
+    <div class="field"><label for="a">Amount received</label><input id="a" class="in" value="3000.00"></div>
+    <div class="field"><label for="b">Transaction ref</label><input id="b" class="in err" value="UPI-"><span class="help">Reference is required for UPI payments.</span></div>
+  </div></div>
+</div>
+
+<h2>Table</h2>
+<div class="tw" style="margin-top:12px"><table class="t">
+  <thead><tr><th>Resident</th><th>Room</th><th>Status</th><th class="n">Balance</th></tr></thead>
+  <tbody>
+    <tr><td>Aarav Sharma</td><td>204</td><td><span class="stamp s-paid">Paid</span></td><td class="n">₹0.00</td></tr>
+    <tr><td>Rohit Negi</td><td>101</td><td><span class="stamp s-part">Partly paid</span></td><td class="n">₹2,460.00</td></tr>
+    <tr><td>Kunal Bisht</td><td>305</td><td><span class="stamp s-over">Overdue</span></td><td class="n">₹7,460.00</td></tr>
+  </tbody></table></div>
+
+<h2>Notice, empty, toast, loading</h2>
+<div class="grid g2" style="margin-top:14px">
+  <div class="notice"><b>Water tank cleaning</b><p style="font-size:14px;margin-top:4px">Sunday 8–11 AM. Please store water beforehand.</p><span class="label" style="color:#5E5445">Posted by Admin · 9 Dec</span></div>
+  <div class="empty"><div class="plate"></div><b style="font:700 16px var(--serif)">No complaints yet</b><p class="sub" style="margin:2px auto 12px">Anything broken? Tell us here.</p><button class="btn pri">New complaint</button></div>
+  <div><div class="toast">Payment of ₹3,000 recorded.</div></div>
+  <div class="card"><div class="skel" style="width:60%"></div><div class="skel" style="width:90%;margin-top:10px"></div><div class="skel" style="width:40%;margin-top:10px"></div></div>
+</div>
+
+<h2>Layout direction</h2>
+<ul class="rules">
+  <li><b>Admin:</b> left sidebar styled like a ledger index (serif section names, current page marked with a leaf-green marker), content on paper, dense tables.</li>
+  <li><b>Resident:</b> single-column, mobile-first. Meal tickets at the top, bill card next, notices below.</li>
+  <li><b>Implementation:</b> these map to Tailwind tokens and shadcn/ui variables (radius 8/14px, colours above), so every shadcn component inherits the look.</li>
+</ul>
+
+</main>
+<script>
+const r=document.documentElement;
+document.getElementById('tg').onclick=()=>r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';
+const c=document.getElementById('chip');
+c.onclick=()=>{const p=c.getAttribute('aria-pressed')==='true';c.setAttribute('aria-pressed',!p);c.textContent=p?'Mark meal':'✓ I’m eating'};
+</script>
+</body>
+</html>
