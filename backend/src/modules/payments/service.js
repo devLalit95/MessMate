@@ -287,6 +287,17 @@ export async function listBills(filters) {
   };
 }
 
+export async function getOwnBalanceSummary(residentId) {
+  if (!mongoose.isValidObjectId(residentId)) {
+    throw new AppError('Resident not found', 404);
+  }
+  const [summary] = await Bill.aggregate([
+    { $match: { resident: new mongoose.Types.ObjectId(residentId), status: { $ne: 'DRAFT' }, outstandingBalance: { $gt: mongoose.Types.Decimal128.fromString('0') } } },
+    { $group: { _id: null, outstandingBalance: { $sum: '$outstandingBalance' }, billCount: { $sum: 1 } } },
+  ]);
+  return { outstandingBalance: decimalText(summary?.outstandingBalance), billCount: summary?.billCount || 0 };
+}
+
 export async function listOwnBills(residentId, filters) {
   if (!mongoose.isValidObjectId(residentId)) {
     throw new AppError('Resident not found', 404);

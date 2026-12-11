@@ -15,6 +15,7 @@ import { AuthFormLayout } from './features/auth/AuthFormLayout.jsx';
 import { getApiErrorMessage } from './features/auth/errors.js';
 import './features/auth/auth.css';
 import { ResidentDashboard } from './features/dashboard/ResidentDashboard.jsx';
+import { ResidentSettingsPage } from './features/residents/ResidentSettingsPage.jsx';
 
 const LoginPage = lazy(() =>
   import('./features/auth/LoginPage.jsx').then((module) => ({
@@ -143,20 +144,13 @@ function ProtectedRoute({ children, requiredRole }) {
     return <Navigate to="/change-password" replace />;
   }
 
-  if (
-    !data.user.mustChangePassword &&
-    location.pathname === '/change-password'
-  ) {
-    return <Navigate to="/app" replace />;
-  }
-
   if (requiredRole && data.user.role !== requiredRole) {
     return <Navigate to="/app" replace />;
   }
 
   if (location.pathname === '/change-password') return children;
   if (location.pathname === '/app' && data.user.role === 'admin') return <Navigate to="/admin/dashboard" replace />;
-  return data.user.role === 'admin' ? <AdminShell user={data.user}>{children}</AdminShell> : <ResidentShell nav={residentTabs} more={residentMore}>{children}</ResidentShell>;
+  return data.user.role === 'admin' ? <AdminShell user={data.user}>{children}</AdminShell> : <ResidentShell user={data.user} nav={residentTabs} more={residentMore}>{children}</ResidentShell>;
 }
 
 const adminMenu = [
@@ -167,7 +161,7 @@ const adminMenu = [
   { section: 'Community' }, { to: '/admin/complaints', label: 'Complaints', icon: Wrench }, { to: '/admin/notifications', label: 'Notifications', icon: Bell },
 ];
 const residentTabs = [{ to: '/app', label: 'Home', icon: Home, end: true }, { to: '/meals', label: 'Meals', icon: Utensils }, { to: '/payments', label: 'Bills', icon: ReceiptText }, { to: '/leave', label: 'Leave', icon: CalendarDays }];
-const residentMore = [{ to: '/profile', label: 'Profile' }, { to: '/attendance', label: 'Attendance' }, { to: '/complaints', label: 'Complaints' }, { to: '/guest-meals', label: 'Guest meals' }, { to: '/voting', label: 'Voting' }, { to: '/notifications', label: 'Notifications' }];
+const residentMore = [{ to: '/profile', label: 'Profile' }, { to: '/attendance', label: 'Attendance' }, { to: '/complaints', label: 'Complaints' }, { to: '/guest-meals', label: 'Guest meals' }, { to: '/voting', label: 'Voting & feedback' }, { to: '/notifications', label: 'Notifications' }, { to: '/announcements', label: 'Announcements' }, { to: '/settings', label: 'Settings' }];
 
 function AdminShell({ user, children }) {
   const navigate = useNavigate();
@@ -568,6 +562,8 @@ function AppRoutes() {
           </ProtectedRoute>
         }
       />
+      <Route path="/announcements" element={<ProtectedRoute requiredRole="resident"><NotificationsPage announcementsOnly /></ProtectedRoute>} />
+      <Route path="/settings" element={<ProtectedRoute requiredRole="resident"><ResidentSettingsPage /></ProtectedRoute>} />
       <Route
         path="/payments"
         element={

@@ -23,7 +23,7 @@ function formatDateTime(value) {
   return value ? new Date(value).toLocaleString() : '';
 }
 
-export function NotificationsPage() {
+export function NotificationsPage({ announcementsOnly = false }) {
   const user = useAuthStore((state) => state.user);
   const isAdmin = user?.role === 'admin';
   const queryClient = useQueryClient();
@@ -59,6 +59,7 @@ export function NotificationsPage() {
       unreadOnly,
       typeFilter,
     ],
+    enabled: !announcementsOnly,
     queryFn: () => {
       const params = {
         unreadOnly: !isAdmin && unreadOnly ? 'true' : undefined,
@@ -153,7 +154,7 @@ export function NotificationsPage() {
       <section className="content-panel notifications-page">
         <div className="notifications-heading">
           <p className="eyebrow">{isAdmin ? 'Administration' : 'My account'}</p>
-          <h1>{isAdmin ? 'Notifications and announcements' : 'Notifications'}</h1>
+          <h1>{announcementsOnly ? 'Announcements' : isAdmin ? 'Notifications and announcements' : 'Notifications'}</h1>
           <p className="muted-copy">
             {isAdmin
               ? 'Publish announcements, broadcast menu updates, and send payment due reminders.'
@@ -313,7 +314,7 @@ export function NotificationsPage() {
           </>
         )}
 
-        <div className="notifications-panel">
+        {!announcementsOnly && <div className="notifications-panel">
           <div className="notifications-panel-header">
             <div>
               <p className="eyebrow">In-app inbox</p>
@@ -365,7 +366,8 @@ export function NotificationsPage() {
           </div>
 
           {notificationsQuery.isLoading && <p className="page-status">Loading notifications…</p>}
-          {!notificationsQuery.isLoading && notifications.length === 0 && (
+          {notificationsQuery.error && <p className="form-error" role="alert">{getApiErrorMessage(notificationsQuery.error)}</p>}
+          {!notificationsQuery.isLoading && !notificationsQuery.error && notifications.length === 0 && (
             <div className="empty-state">No notifications match these filters.</div>
           )}
           {notifications.length > 0 && (
@@ -405,7 +407,7 @@ export function NotificationsPage() {
               ))}
             </ul>
           )}
-        </div>
+        </div>}
 
         <div className="notifications-panel">
           <div className="notifications-panel-header">
@@ -429,7 +431,8 @@ export function NotificationsPage() {
           </div>
 
           {announcementsQuery.isLoading && <p className="page-status">Loading announcements…</p>}
-          {!announcementsQuery.isLoading && announcements.length === 0 && (
+          {announcementsQuery.error && <p className="form-error" role="alert">{getApiErrorMessage(announcementsQuery.error)}</p>}
+          {!announcementsQuery.isLoading && !announcementsQuery.error && announcements.length === 0 && (
             <div className="empty-state">No announcements have been published yet.</div>
           )}
           {announcements.length > 0 && (

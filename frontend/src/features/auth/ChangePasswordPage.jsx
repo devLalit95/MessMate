@@ -30,6 +30,7 @@ export function ChangePasswordPage() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const setUser = useAuthStore((state) => state.setUser);
+  const mustChangePassword = useAuthStore((state) => state.user?.mustChangePassword);
   const {
     register: registerField,
     handleSubmit,
@@ -47,8 +48,8 @@ export function ChangePasswordPage() {
 
   return (
     <AuthFormLayout
-      title="Change your temporary password"
-      description="Choose a new password before continuing to MessMate."
+      title={mustChangePassword ? 'Change your temporary password' : 'Change your password'}
+      description={mustChangePassword ? 'Choose a new password before continuing to MessMate.' : 'Enter your current password and choose a new one.'}
     >
       <form
         className="auth-form"
@@ -61,7 +62,7 @@ export function ChangePasswordPage() {
           <p className="form-error" role="alert">{getApiErrorMessage(mutation.error)}</p>
         )}
         <label className="field">
-          <span>Current temporary password</span>
+          <span>Current password</span>
           <input
             autoComplete="current-password"
             type="password"

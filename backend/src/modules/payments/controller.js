@@ -50,6 +50,11 @@ export const listOwnBills = asyncHandler(async (req, res) => {
   );
 });
 
+export const getOwnBalanceSummary = asyncHandler(async (req, res) => {
+  const summary = await paymentService.getOwnBalanceSummary(req.user.id);
+  return success(res, 'Resident balance retrieved successfully', { summary });
+});
+
 export const recordPayment = asyncHandler(async (req, res) => {
   const result = await paymentService.recordPayment(req.body, req.user.id);
   return success(

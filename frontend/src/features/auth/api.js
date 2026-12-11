@@ -208,6 +208,11 @@ export async function listOwnBills(params) {
   return response.data;
 }
 
+export async function getOwnBalanceSummary() {
+  const response = await api.get('/payments/bills/me/summary');
+  return response.data.data.summary;
+}
+
 export async function recordPayment(details) {
   const response = await api.post('/payments', details);
   return response.data.data;

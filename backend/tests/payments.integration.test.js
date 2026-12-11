@@ -85,6 +85,22 @@ afterAll(async () => {
 });
 
 describe('resident payment APIs', () => {
+  it('summarizes only the signed-in resident’s outstanding confirmed bills', async () => {
+    const admin = await createUser({ role: 'admin' });
+    const owner = await createUser();
+    const other = await createUser();
+    const bill = (resident, periodMonth, balance, status = 'UNPAID') => ({
+      resident: resident._id, periodMonth, periodStart: new Date(`${periodMonth}-01T00:00:00Z`), periodEnd: new Date(`${periodMonth}-28T00:00:00Z`), roomRent: '1000.00', messCharges: '0.00', guestMealCharges: '0.00', discount: '0.00', totalPayable: '1000.00', amountPaid: '0.00', outstandingBalance: balance, dueDate: new Date('2027-01-05T00:00:00Z'), status, generatedBy: admin._id,
+    });
+    await Bill.create([bill(owner, '2026-09', '123.45'), bill(owner, '2026-10', '200.55'), bill(owner, '2026-11', '100.00', 'DRAFT'), bill(other, '2026-09', '900.00')]);
+    const ownerCookie = cookieFrom(await login(owner.email), 'messmate_access');
+    const otherCookie = cookieFrom(await login(other.email), 'messmate_access');
+    const adminCookie = cookieFrom(await login(admin.email), 'messmate_access');
+    expect((await request(app).get('/api/v1/payments/bills/me/summary').set('Cookie', ownerCookie)).body.data.summary).toEqual({ outstandingBalance: '324.00', billCount: 2 });
+    expect((await request(app).get('/api/v1/payments/bills/me/summary').set('Cookie', otherCookie)).body.data.summary).toEqual({ outstandingBalance: '900.00', billCount: 1 });
+    expect((await request(app).get('/api/v1/payments/bills/me/summary').set('Cookie', adminCookie)).status).toBe(403);
+    expect((await request(app).get('/api/v1/payments/bills/me/summary')).status).toBe(401);
+  });
   it('restricts payment history and PDF receipts to the owner and administrators', async () => {
     const admin = await createUser({ role: 'admin', email: 'receipt-admin@example.test' });
     const resident = await createUser({ email: 'receipt-owner@example.test' });

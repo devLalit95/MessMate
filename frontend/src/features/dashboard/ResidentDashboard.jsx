@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { cancelAttendance, listMeals, listOwnAttendance, listOwnBills, listOwnNotifications, markAttendance } from '../auth/api.js';
 import { getApiErrorMessage } from '../auth/errors.js';
 import MealTicket from '../../components/common/MealTicket.jsx';
-import { DueBanner } from '../../components/domain/finance.jsx';
+import BillCard from '../../components/common/BillCard.jsx';
 import { CutoffCountdown } from '../../components/domain/kitchen.jsx';
 import StatusBadge from '../../components/common/StatusBadge.jsx';
+import './resident-dashboard.css';
 
 function localDate() {
   const date = new Date();
@@ -21,7 +22,6 @@ function LoadState({ query, children }) {
 
 export function ResidentDashboard({ user }) {
   const today = localDate();
-  const navigate = useNavigate();
   const queryClient = useQueryClient();
   const [now, setNow] = useState(() => Date.now());
   const [actionError, setActionError] = useState('');
@@ -38,10 +38,13 @@ export function ResidentDashboard({ user }) {
   const records = new Map((attendance.data?.data.attendance ?? []).map((item) => [item.mealId, item]));
   const bill = bills.data?.data.bills?.[0];
   const messages = notifications.data?.data.notifications ?? [];
-  return <div className="mm-stack">
-    <div><p className="muted-copy">Welcome,</p><h1 className="resident-welcome-name">{user?.fullName}</h1></div>
-    <LoadState query={bills}>{bill && bill.status !== 'PAID' && <DueBanner amount={bill.outstandingBalance} dueLabel={bill.dueDate} overdue={bill.status === 'OVERDUE'} onView={() => navigate('/payments')} actionLabel="View bill" />}</LoadState>
-    <div className="resident-dashboard-heading"><span className="mm-label">Today’s meals</span><Link to="/meals">Weekly menu</Link></div>
+  const firstName = user?.fullName?.trim().split(/\s+/)[0] || 'resident';
+  const dateLabel = new Intl.DateTimeFormat('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
+  const billCard = bill && { periodLabel: new Intl.DateTimeFormat('en-IN', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${bill.periodMonth}-01T00:00:00Z`)), dueLabel: bill.dueDate, status: bill.status, items: [{ label: 'Room rent', amount: bill.roomRent }, { label: 'Mess charges', amount: bill.messCharges }, { label: 'Guest meals', amount: bill.guestMealCharges }, ...bill.additionalCharges.map((item, index) => ({ label: `${item.name} (${index + 1})`, amount: item.amount })), { label: 'Discount', amount: bill.discount }], total: bill.totalPayable, paid: bill.amountPaid, balance: bill.outstandingBalance, percentPaid: bill.percentPaid };
+  return <div className="resident-home">
+    <div><p className="resident-home-crumb">Resident / Home</p><h1>Welcome, {firstName}</h1><p className="muted-copy">{dateLabel}</p></div>
+    <section className="resident-home-hero"><div><span className="mm-label">Your mess, your day</span><h2>What’s cooking today?</h2><p>Mark your meals before the cutoff and keep track of everything in one place.</p></div><Link className="mm-btn mm-btn-primary" to="/meals">Weekly menu</Link></section>
+    <div className="resident-home-grid"><section><div className="resident-home-section-title"><h2>Today’s meals</h2><Link className="mm-btn" to="/meals">View menu</Link></div>
     <LoadState query={meals}><LoadState query={attendance}>
       {actionError && <p className="form-error" role="alert">{actionError}</p>}
       {(meals.data?.data.meals ?? []).length ? <div className="mm-stack">{meals.data.data.meals.map((meal) => {
@@ -52,8 +55,9 @@ export function ResidentDashboard({ user }) {
         return <MealTicket key={meal.id} kind={meal.mealType} time={`${meal.startTime}–${meal.endTime}`} items={meal.menuItems} attending={present} locked={closed} loading={updateAttendance.isPending} onToggle={() => updateAttendance.mutate({ mealId: meal.id, cancel: present })} cutoffLabel={!closed && <CutoffCountdown deadline={meal.attendanceCutoff} />} />;
       })}</div> : <p className="muted-copy">No published meals for today.</p>}
       <Link to="/attendance">View attendance</Link>
-    </LoadState></LoadState>
-    <div className="resident-dashboard-heading"><span className="mm-label">Updates</span><Link to="/notifications">View all</Link></div>
-    <LoadState query={notifications}>{messages.length ? messages.map((item) => <article className="mm-ann" key={item.id}><strong>{item.title}</strong><p>{item.message}</p></article>) : <p className="muted-copy">No notifications yet.</p>}</LoadState>
+    </LoadState></LoadState></section>
+    <div className="resident-home-side"><LoadState query={bills}>{billCard ? <BillCard bill={billCard} footer={<Link className="mm-btn" to="/payments">View bills</Link>} /> : <article className="mm-card"><h3>Current bill</h3><p className="muted-copy">No bill for this month.</p><Link className="mm-btn" to="/payments">View bills</Link></article>}</LoadState>
+    <article className="mm-card resident-updates"><h3>Latest updates</h3><LoadState query={notifications}>{messages.length ? messages.map((item) => <div className="resident-update" key={item.id}><strong>{item.title}</strong><p>{item.message}</p></div>) : <p className="muted-copy">No notifications yet.</p>}</LoadState><Link className="mm-btn" to="/notifications">All notifications</Link></article></div></div>
+    <section><div className="resident-home-section-title"><h2>Quick actions</h2></div><div className="resident-quick-actions">{[{ title: 'Apply for leave', to: '/leave' }, { title: 'Request guest meal', to: '/guest-meals' }, { title: 'Report an issue', to: '/complaints' }].map((action) => <article className="mm-card" key={action.to}><h3>{action.title}</h3><Link className="mm-btn" to={action.to}>Open {action.title.toLowerCase()}</Link></article>)}</div></section>
   </div>;
 }

@@ -500,6 +500,13 @@ export function createSwaggerSpec() {
                 },
               },
             },
+            '/payments/bills/me/summary': {
+              get: {
+                summary: 'Get the signed-in resident’s total outstanding bill balance',
+                security: [{ accessCookie: [] }],
+                responses: { 200: { description: 'Outstanding balance and bill count' }, 403: { description: 'Resident role required' } },
+              },
+            },
             '/payments/bills/me': {
               get: {
                 summary: 'Get the current resident monthly bills',

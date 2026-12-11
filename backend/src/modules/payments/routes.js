@@ -7,6 +7,7 @@ import {
   generateBills,
   listBills,
   listOwnBills,
+  getOwnBalanceSummary,
   listPayments,
   listOwnPayments,
   downloadReceipt,
@@ -38,6 +39,11 @@ router.post(
   authorize('admin'),
   validateRequest(generateBillsSchema),
   generateBills,
+);
+router.get(
+  '/bills/me/summary',
+  authorize('resident'),
+  getOwnBalanceSummary,
 );
 router.get(
   '/bills/me',
