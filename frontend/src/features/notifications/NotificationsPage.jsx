@@ -1,3 +1,4 @@
+import { CardSkeleton, LoadingButton } from '../../components/common/feedback.jsx';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -230,13 +231,13 @@ export function NotificationsPage({ announcementsOnly = false }) {
                   />
                 </label>
               </div>
-              <button
+              <LoadingButton loading={publishMutation.isPending} loadingText="Publishing…"
                 className="button button-primary"
                 disabled={publishMutation.isPending}
                 type="submit"
               >
-                {publishMutation.isPending ? 'Publishing…' : 'Publish announcement'}
-              </button>
+                Publish announcement
+              </LoadingButton>
             </form>
 
             <form
@@ -303,13 +304,13 @@ export function NotificationsPage({ announcementsOnly = false }) {
                   />
                 </label>
               </div>
-              <button
+              <LoadingButton loading={duesMutation.isPending} loadingText="Sending…"
                 className="button button-primary"
                 disabled={duesMutation.isPending}
                 type="submit"
               >
-                {duesMutation.isPending ? 'Sending…' : 'Send due reminders'}
-              </button>
+                Send due reminders
+              </LoadingButton>
             </form>
           </>
         )}
@@ -325,14 +326,14 @@ export function NotificationsPage({ announcementsOnly = false }) {
               </h2>
             </div>
             {!isAdmin && unreadCount > 0 && (
-              <button
+              <LoadingButton loading={markAllReadMutation.isPending} loadingText="Updating…"
                 className="button button-secondary"
                 disabled={markAllReadMutation.isPending}
                 onClick={() => markAllReadMutation.mutate()}
                 type="button"
               >
-                {markAllReadMutation.isPending ? 'Updating…' : 'Mark all as read'}
-              </button>
+                Mark all as read
+              </LoadingButton>
             )}
           </div>
 
@@ -365,7 +366,7 @@ export function NotificationsPage({ announcementsOnly = false }) {
             </label>
           </div>
 
-          {notificationsQuery.isLoading && <p className="page-status">Loading notifications…</p>}
+          {notificationsQuery.isLoading && <CardSkeleton label="Loading notifications…" />}
           {notificationsQuery.error && <p className="form-error" role="alert">{getApiErrorMessage(notificationsQuery.error)}</p>}
           {!notificationsQuery.isLoading && !notificationsQuery.error && notifications.length === 0 && (
             <div className="empty-state">No notifications match these filters.</div>
@@ -430,7 +431,7 @@ export function NotificationsPage({ announcementsOnly = false }) {
             </label>
           </div>
 
-          {announcementsQuery.isLoading && <p className="page-status">Loading announcements…</p>}
+          {announcementsQuery.isLoading && <CardSkeleton label="Loading announcements…" />}
           {announcementsQuery.error && <p className="form-error" role="alert">{getApiErrorMessage(announcementsQuery.error)}</p>}
           {!announcementsQuery.isLoading && !announcementsQuery.error && announcements.length === 0 && (
             <div className="empty-state">No announcements have been published yet.</div>

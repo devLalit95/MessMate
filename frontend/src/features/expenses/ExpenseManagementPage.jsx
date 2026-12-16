@@ -1,3 +1,4 @@
+import { CardSkeleton, InlineLoader, LoadingButton } from '../../components/common/feedback.jsx';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -306,9 +307,9 @@ export function ExpenseManagementPage() {
                 onChange={(event) => setExpenseForm({ ...expenseForm, description: event.target.value })}
               />
             </label>
-            <button className="button button-primary" disabled={createMutation.isPending} type="submit">
-              {createMutation.isPending ? 'Saving…' : 'Save expense'}
-            </button>
+            <LoadingButton loading={createMutation.isPending} loadingText="Saving…" className="button button-primary" disabled={createMutation.isPending} type="submit">
+              Save expense
+            </LoadingButton>
           </form>
 
           <form
@@ -342,7 +343,7 @@ export function ExpenseManagementPage() {
             </div>
             <span className="muted-copy">{expenses.length} shown</span>
           </div>
-          {expensesQuery.isLoading && <p className="muted-copy">Loading expenses…</p>}
+          {expensesQuery.isLoading && <CardSkeleton label="Loading expenses…" />}
           {expensesQuery.error && (
             <p className="form-error" role="alert">{getApiErrorMessage(expensesQuery.error)}</p>
           )}
@@ -383,7 +384,7 @@ export function ExpenseManagementPage() {
 
                   {isExpanded && (
                     <div className="expense-details">
-                      {detailsQuery.isLoading && <p className="muted-copy">Loading payment history…</p>}
+                      {detailsQuery.isLoading && <InlineLoader dots label="Loading payment history…" />}
                       {detailsQuery.error && (
                         <p className="form-error" role="alert">{getApiErrorMessage(detailsQuery.error)}</p>
                       )}

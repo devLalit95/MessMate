@@ -1,3 +1,4 @@
+import { CardSkeleton } from '../../components/common/feedback.jsx';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
@@ -36,7 +37,7 @@ export function AdminDashboardPage() {
     <header className="app-header"><Link className="brand" to="/app"><span className="brand-mark">M</span><span>MessMate</span></Link><Link className="button button-secondary" to="/app">Home</Link></header>
     <section className="content-panel dashboard-page">
       <div className="dashboard-heading"><div><p className="eyebrow">Administration</p><h1>Dashboard & reports</h1><p className="muted-copy">A clear view of operations, billing, collections, and supplier payables.</p></div><div className="dashboard-filters"><label className="field"><span>Month</span><input type="month" value={periodMonth} onChange={(event) => setPeriodMonth(event.target.value)} /></label><label className="field"><span>Day</span><input type="date" value={date} onChange={(event) => setDate(event.target.value)} /></label></div></div>
-      {dashboard.isLoading && <p className="page-status">Loading dashboard…</p>}
+      {dashboard.isLoading && <CardSkeleton label="Loading dashboard…" />}
       {dashboard.error && <p className="form-error" role="alert">{getApiErrorMessage(dashboard.error)}</p>}
       {data && <>
         <section className="metric-grid" aria-label="Operational summary">

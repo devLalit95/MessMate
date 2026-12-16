@@ -1,3 +1,4 @@
+import { LoadingButton, TableSkeleton } from '../../components/common/feedback.jsx';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -157,7 +158,7 @@ export function LeavePage() {
                 />
               </label>
             </div>
-            <button
+            <LoadingButton loading={createMutation.isPending} loadingText="Submitting…"
               className="button button-primary"
               disabled={
                 createMutation.isPending ||
@@ -168,8 +169,8 @@ export function LeavePage() {
               }
               type="submit"
             >
-              {createMutation.isPending ? 'Submitting…' : 'Submit leave'}
-            </button>
+              Submit leave
+            </LoadingButton>
           </form>
         )}
 
@@ -186,7 +187,7 @@ export function LeavePage() {
           </label>
         </div>
 
-        {leaveQuery.isLoading && <p className="page-status">Loading leave requests…</p>}
+        {leaveQuery.isLoading && <TableSkeleton label="Loading leave requests…" />}
         {!leaveQuery.isLoading && leaves.length === 0 && (
           <div className="empty-state">No leave requests match this status.</div>
         )}

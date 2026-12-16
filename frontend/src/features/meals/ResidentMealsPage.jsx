@@ -1,3 +1,4 @@
+import { CardSkeleton, TableSkeleton } from '../../components/common/feedback.jsx';
 import { useEffect, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { cancelAttendance, listMeals, listOwnAttendance, markAttendance } from '../auth/api.js';
@@ -32,7 +33,7 @@ export function ResidentMealsPage() {
   const weeklyMeals = meals.data?.data.meals ?? [];
   return <main className="resident-meals"><header><p className="resident-meals-crumb">Resident / Meals &amp; menu</p><h1>Meals &amp; menu</h1><p className="muted-copy">Published menus and meal attendance</p></header>
     <section className="resident-meals-section"><h2>Today’s meal tickets</h2>
-      {(todayMeals.isLoading || attendance.isLoading) && <p role="status">Loading today’s meals…</p>}
+      {(todayMeals.isLoading || attendance.isLoading) && <CardSkeleton label="Loading today’s meals…" />}
       {(todayMeals.error || attendance.error || mutation.error) && <p className="form-error" role="alert">{getApiErrorMessage(todayMeals.error || attendance.error || mutation.error)}</p>}
       {!todayMeals.isLoading && !attendance.isLoading && !todayMeals.error && !attendance.error && (tickets.length ? <div className="resident-meal-tickets">{tickets.map((meal) => {
         const record = records.get(meal.id); const present = record?.status === 'PRESENT'; const closed = !meal.attendanceCutoff || now >= Date.parse(meal.attendanceCutoff);
@@ -40,7 +41,7 @@ export function ResidentMealsPage() {
       })}</div> : <p className="muted-copy">No published meals for today.</p>)}
     </section>
     <section className="resident-meals-section"><div className="resident-meals-heading"><h2>Weekly menu</h2><label className="field"><span>Week starts</span><input type="date" value={weekStart} onChange={(event) => { if (event.target.value) setWeekStart(event.target.value); }} /></label></div>
-      {meals.isLoading && <p role="status">Loading weekly menu…</p>}{meals.error && <div role="alert"><p className="form-error">{getApiErrorMessage(meals.error)}</p><button className="mm-btn" type="button" onClick={() => meals.refetch()}>Retry</button></div>}
+      {meals.isLoading && <TableSkeleton label="Loading weekly menu…" />}{meals.error && <div role="alert"><p className="form-error">{getApiErrorMessage(meals.error)}</p><button className="mm-btn" type="button" onClick={() => meals.refetch()}>Retry</button></div>}
       {!meals.isLoading && !meals.error && <div className="mm-table resident-week-table"><table><thead><tr><th>Day</th>{types.map((type) => <th key={type}>{type}</th>)}</tr></thead><tbody>{Array.from({ length: 7 }, (_, index) => { const date = addDays(weekStart, index); return <tr key={date}><th scope="row">{new Intl.DateTimeFormat('en-IN', { weekday: 'short', day: 'numeric', month: 'short' }).format(new Date(`${date}T12:00:00`))}</th>{types.map((type) => { const meal = weeklyMeals.find((item) => item.date === date && item.mealType === type); return <td key={type}>{meal ? meal.menuItems.join(', ') : '—'}</td>; })}</tr>; })}</tbody></table></div>}
     </section></main>;
 }

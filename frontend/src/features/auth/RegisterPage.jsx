@@ -1,3 +1,4 @@
+import { LoadingButton } from '../../components/common/feedback.jsx';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
@@ -92,9 +93,9 @@ export function RegisterPage() {
           <span className="field-hint">At least 12 characters.</span>
           {errors.password && <span className="field-error">{errors.password.message}</span>}
         </label>
-        <button className="button button-primary button-full" disabled={mutation.isPending} type="submit">
-          {mutation.isPending ? 'Submitting…' : 'Submit registration'}
-        </button>
+        <LoadingButton loading={mutation.isPending} loadingText="Submitting…" className="button button-primary button-full" disabled={mutation.isPending} type="submit">
+          Submit registration
+        </LoadingButton>
       </form>
       <p className="auth-footer">
         Already registered? <Link to="/login">Sign in</Link>

@@ -1,4 +1,5 @@
-import { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query';
+import { LoadingButton, PageLoader, TableSkeleton, TopProgress } from './components/common/feedback.jsx';
+import { QueryClient, QueryClientProvider, useIsFetching, useQuery } from '@tanstack/react-query';
 import { BrowserRouter, Link, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { LayoutDashboard, Users, UserCheck, Utensils, ClipboardCheck, CalendarDays, Wallet, ShoppingBasket, Wrench, UserPlus, ChartColumn, Bell, Home, ReceiptText } from 'lucide-react';
@@ -15,6 +16,7 @@ import { AuthFormLayout } from './features/auth/AuthFormLayout.jsx';
 import { getApiErrorMessage } from './features/auth/errors.js';
 import './features/auth/auth.css';
 import { ResidentDashboard } from './features/dashboard/ResidentDashboard.jsx';
+import { ResidentOverviewPage } from './features/dashboard/ResidentOverviewPage.jsx';
 import { ResidentMealsPage } from './features/meals/ResidentMealsPage.jsx';
 import { ResidentAttendancePage } from './features/attendance/ResidentAttendancePage.jsx';
 import { ResidentLeavePage } from './features/leave/ResidentLeavePage.jsx';
@@ -133,7 +135,7 @@ function ProtectedRoute({ children, requiredRole }) {
   }, [data?.user, setUser]);
 
   if (isLoading) {
-    return <main className="page-status" aria-live="polite">Checking your session…</main>;
+    return <PageLoader label="Checking your session…" />;
   }
 
   if (!data?.user) {
@@ -163,8 +165,8 @@ const adminMenu = [
   { section: 'Finance' }, { to: '/admin/payments', label: 'Payments & bills', icon: Wallet }, { to: '/admin/expenses', label: 'Expenses', icon: ShoppingBasket },
   { section: 'Community' }, { to: '/admin/complaints', label: 'Complaints', icon: Wrench }, { to: '/admin/notifications', label: 'Notifications', icon: Bell },
 ];
-const residentTabs = [{ to: '/app', label: 'Home', icon: Home, end: true }, { to: '/meals', label: 'Meals', icon: Utensils }, { to: '/payments', label: 'Bills', icon: ReceiptText }, { to: '/leave', label: 'Leave', icon: CalendarDays }];
-const residentMore = [{ to: '/profile', label: 'Profile' }, { to: '/attendance', label: 'Attendance' }, { to: '/complaints', label: 'Complaints' }, { to: '/guest-meals', label: 'Guest meals' }, { to: '/voting', label: 'Voting & feedback' }, { to: '/notifications', label: 'Notifications' }, { to: '/announcements', label: 'Announcements' }, { to: '/settings', label: 'Settings' }];
+const residentTabs = [{ to: '/app', label: 'Home', icon: Home, end: true }, { to: '/meals', label: 'Meals', icon: Utensils }, { to: '/payments', label: 'Bills', icon: ReceiptText, end: true }, { to: '/notifications', label: 'Notifications', icon: Bell }];
+const residentMore = [{ to: '/dashboard', label: 'Dashboard' }, { to: '/profile', label: 'Profile' }, { to: '/attendance', label: 'Attendance' }, { to: '/leave', label: 'Leave requests' }, { to: '/payments/history', label: 'Payment history' }, { to: '/complaints', label: 'Complaints' }, { to: '/guest-meals', label: 'Guest meals' }, { to: '/voting', label: 'Dish voting' }, { to: '/voting/feedback', label: 'Food feedback' }, { to: '/announcements', label: 'Announcements' }, { to: '/settings', label: 'Settings' }];
 
 function AdminShell({ user, children }) {
   const navigate = useNavigate();
@@ -224,9 +226,9 @@ function HomePage() {
           <span className="brand-mark" aria-hidden="true">M</span>
           <span>MessMate</span>
         </Link>
-        <button className="button button-secondary" disabled={isLoggingOut} onClick={handleLogout} type="button">
-          {isLoggingOut ? 'Logging out…' : 'Log out'}
-        </button>
+        <LoadingButton loading={isLoggingOut} loadingText="Logging out…" className="button button-secondary" disabled={isLoggingOut} onClick={handleLogout} type="button">
+          Log out
+        </LoadingButton>
       </header>
       {user?.role === 'resident' ? <ResidentDashboard user={user} /> : <section className="welcome-panel">
         <p className="eyebrow">Your MessMate account</p>
@@ -341,7 +343,7 @@ function AdminRegistrationsPage() {
         <h1>Resident registrations</h1>
         <p className="muted-copy">Review and approve accounts before residents can sign in.</p>
         {actionError && <p className="form-error" role="alert">{actionError}</p>}
-        {isLoading && <p className="page-status">Loading registrations…</p>}
+        {isLoading && <TableSkeleton label="Loading registrations…" />}
         {error && (
           <div className="empty-state" role="alert">
             <p>{getApiErrorMessage(error)}</p>
@@ -383,7 +385,7 @@ function AppRoutes() {
   const setLoggingOut = useAuthStore((state) => state.setLoggingOut);
 
   return (
-    <Suspense fallback={<main className="page-status">Loading page…</main>}>
+    <Suspense fallback={<PageLoader route />}>
     <Routes>
       <Route path="/" element={<Navigate to="/app" replace />} />
       <Route
@@ -567,6 +569,9 @@ function AppRoutes() {
       />
       <Route path="/announcements" element={<ProtectedRoute requiredRole="resident"><NotificationsPage announcementsOnly /></ProtectedRoute>} />
       <Route path="/settings" element={<ProtectedRoute requiredRole="resident"><ResidentSettingsPage /></ProtectedRoute>} />
+      <Route path="/dashboard" element={<ProtectedRoute requiredRole="resident"><ResidentOverviewPage /></ProtectedRoute>} />
+      <Route path="/payments/history" element={<ProtectedRoute requiredRole="resident"><PaymentsPage /></ProtectedRoute>} />
+      <Route path="/voting/feedback" element={<ProtectedRoute requiredRole="resident"><VotingPage /></ProtectedRoute>} />
       <Route
         path="/payments"
         element={
@@ -592,9 +597,17 @@ function AppRoutes() {
   );
 }
 
+function BackgroundProgress() {
+  const refreshing = useIsFetching({
+    predicate: (query) => query.state.data !== undefined && !query.meta?.sectionLoader,
+  });
+  return refreshing > 0 ? <TopProgress /> : null;
+}
+
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
+      <BackgroundProgress />
       <BrowserRouter>
         <AppRoutes />
       </BrowserRouter>

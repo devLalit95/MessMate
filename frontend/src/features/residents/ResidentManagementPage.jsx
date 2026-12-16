@@ -1,3 +1,4 @@
+import { TableSkeleton } from '../../components/common/feedback.jsx';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
@@ -330,7 +331,7 @@ export function ResidentManagementPage() {
             {getApiErrorMessage(statusMutation.error)}
           </p>
         )}
-        {isLoading && <p className="page-status">Loading residents…</p>}
+        {isLoading && <TableSkeleton label="Loading residents…" />}
         {error && (
           <div className="empty-state" role="alert">
             <p>{getApiErrorMessage(error)}</p>

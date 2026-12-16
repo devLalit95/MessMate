@@ -1,3 +1,4 @@
+import { LoadingButton } from '../../components/common/feedback.jsx';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
@@ -71,9 +72,9 @@ export function LoginPage({ onLogin }) {
         <Link className="auth-inline-link" to="/forgot-password">
           Forgot password?
         </Link>
-        <button className="button button-primary button-full" disabled={mutation.isPending} type="submit">
-          {mutation.isPending ? 'Signing in…' : 'Sign in'}
-        </button>
+        <LoadingButton loading={mutation.isPending} loadingText="Signing in…" className="button button-primary button-full" disabled={mutation.isPending} type="submit">
+          Sign in
+        </LoadingButton>
       </form>
       <p className="auth-footer">
         New to MessMate? <Link to="/register">Create a resident account</Link>

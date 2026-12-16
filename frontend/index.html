@@ -16,7 +16,18 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main class="mm-pageloader">
+        <span class="mm-pageloader-brand">MessMate</span>
+        <span class="mm-plate-loader" aria-hidden="true">
+          <span class="mm-plate-arc"></span>
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 3v8M3 3v5a3 3 0 006 0V3M6 11v10M17 3c-2 2-3 5-3 8h3v10"></path>
+          </svg>
+        </span>
+        <span class="mm-pageloader-label" role="status">Setting the table…</span>
+      </main>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

@@ -92,8 +92,7 @@
 .mm-alert[data-tone="neutral"]{border-color:var(--mm-border)}
 .mm-skel{height:14px;border-radius:4px;background:linear-gradient(90deg,var(--mm-muted) 25%,var(--mm-border) 50%,var(--mm-muted) 75%);background-size:200% 100%;animation:mm-sh 1.4s infinite}
 @keyframes mm-sh{to{background-position:-200% 0}}
-.mm-spin{width:22px;height:22px;border:3px solid var(--mm-muted);border-top-color:var(--mm-primary);border-radius:50%;animation:mm-sp .8s linear infinite;display:inline-block}@keyframes mm-sp{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.mm-skel,.mm-spin{animation:none}}
+@media (prefers-reduced-motion:reduce){.mm-skel{animation:none}}
 .mm-tip{position:relative;display:inline-flex}
 .mm-tip:hover::after,.mm-tip:focus-within::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:var(--mm-foreground);color:var(--mm-background);font-size:12px;padding:4px 8px;border-radius:6px;white-space:nowrap;z-index:50;pointer-events:none}
 .mm-state{text-align:center;padding:28px 14px}.mm-state .mm-big{font:600 46px var(--mm-font-serif);color:var(--mm-muted-foreground);line-height:1}

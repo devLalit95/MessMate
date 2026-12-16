@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { LoadingButton } from './feedback.jsx'
 
 function useNativeDialog(open, onClose) {
   const ref = useRef(null)
@@ -32,7 +33,7 @@ export function ConfirmDialog({ open, title, description, confirmLabel = 'Confir
     <Modal open={open} onClose={onClose} title={title}
       footer={<>
         <button type="button" className="mm-btn" onClick={onClose} disabled={loading}>{cancelLabel}</button>
-        <button type="button" className={`mm-btn ${tone === 'danger' ? 'mm-btn-danger' : 'mm-btn-primary'}`} onClick={onConfirm} disabled={loading}>{loading ? 'Please wait…' : confirmLabel}</button>
+        <LoadingButton className={`mm-btn ${tone === 'danger' ? 'mm-btn-danger' : 'mm-btn-primary'}`} onClick={onConfirm} loading={loading} loadingText="Please wait…">{confirmLabel}</LoadingButton>
       </>}>
       {description && <p className="text-sm text-muted-foreground">{description}</p>}
     </Modal>
@@ -48,7 +49,7 @@ export function ReasonDialog({ open, title, description, label = 'Reason (requir
     <Modal open={open} onClose={close} title={title}
       footer={<>
         <button type="button" className="mm-btn" onClick={close} disabled={loading}>Cancel</button>
-        <button type="button" className="mm-btn mm-btn-danger" disabled={!ok || loading} onClick={() => onConfirm(reason.trim())}>{loading ? 'Please wait…' : confirmLabel}</button>
+        <LoadingButton className="mm-btn mm-btn-danger" disabled={!ok} loading={loading} loadingText="Please wait…" onClick={() => onConfirm(reason.trim())}>{confirmLabel}</LoadingButton>
       </>}>
       {description && <p className="text-sm text-muted-foreground">{description}</p>}
       <div className="mm-field"><label htmlFor="mm-reason">{label}</label>
@@ -66,7 +67,7 @@ export function FormSheet({ open, onClose, title, onSubmit, submitLabel = 'Save'
         <div className="grid gap-4"><h2>{title}</h2>{children}</div>
         <div className="mm-dialog-foot">
           <button type="button" className="mm-btn" onClick={onClose} disabled={loading}>Cancel</button>
-          <button type="submit" className="mm-btn mm-btn-primary" disabled={loading}>{loading ? 'Saving…' : submitLabel}</button>
+          <LoadingButton type="submit" className="mm-btn mm-btn-primary" loading={loading} loadingText="Saving…">{submitLabel}</LoadingButton>
         </div>
       </form>
     </dialog>

@@ -1,3 +1,4 @@
+import { CardSkeleton, LoadingButton } from '../../components/common/feedback.jsx';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect } from 'react';
@@ -103,7 +104,7 @@ export function ResidentProfilePage() {
         <p className="resident-profile-crumb">Resident / My profile</p>
         <h1>My profile</h1>
         <p className="muted-copy">Manage permitted personal information</p>
-        {isLoading && <p className="page-status">Loading profile…</p>}
+        {isLoading && <CardSkeleton label="Loading profile…" />}
         {error && <p className="form-error" role="alert">{getApiErrorMessage(error)}</p>}
         {resident && (
           <div className="resident-profile-grid">
@@ -129,9 +130,9 @@ export function ResidentProfilePage() {
                 {field('emergencyPhone', 'Contact phone', 'tel')}
                 {field('emergencyRelationship', 'Relationship')}
               </fieldset>
-              <button className="mm-btn mm-btn-primary" disabled={mutation.isPending} type="submit">
-                {mutation.isPending ? 'Saving…' : 'Save changes'}
-              </button>
+              <LoadingButton loading={mutation.isPending} loadingText="Saving…" className="mm-btn mm-btn-primary" disabled={mutation.isPending} type="submit">
+                Save changes
+              </LoadingButton>
               {mutation.isSuccess && (
                 <p className="success-panel" role="status">Profile updated.</p>
               )}

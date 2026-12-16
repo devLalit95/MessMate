@@ -1,3 +1,4 @@
+import { LoadingButton, TableSkeleton } from '../../components/common/feedback.jsx';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -303,13 +304,13 @@ export function GuestMealPage() {
               <p className="guest-meal-estimate">
                 Estimated charge: ₹{estimatedTotal} ({requestForm.guestCount} × ₹{activeMealRate})
               </p>
-              <button
+              <LoadingButton loading={createMutation.isPending} loadingText="Submitting…"
                 className="button button-primary"
                 disabled={createMutation.isPending || !requestForm.date}
                 type="submit"
               >
-                {createMutation.isPending ? 'Submitting…' : 'Submit request'}
-              </button>
+                Submit request
+              </LoadingButton>
             </form>
           </>
         )}
@@ -372,13 +373,13 @@ export function GuestMealPage() {
                   />
                 </label>
               </div>
-              <button
+              <LoadingButton loading={configMutation.isPending} loadingText="Saving…"
                 className="button button-primary"
                 disabled={configMutation.isPending}
                 type="submit"
               >
-                {configMutation.isPending ? 'Saving…' : 'Save charges'}
-              </button>
+                Save charges
+              </LoadingButton>
             </form>
 
             <div className="guest-meal-panel">
@@ -396,7 +397,7 @@ export function GuestMealPage() {
                   />
                 </label>
               </div>
-              {dailyCountsQuery.isLoading && <p className="page-status">Loading daily counts…</p>}
+              {dailyCountsQuery.isLoading && <TableSkeleton label="Loading daily counts…" />}
               {dailyTotals && (
                 <dl className="guest-meal-stats-grid">
                   <div className="guest-meal-stat-card">
@@ -436,7 +437,7 @@ export function GuestMealPage() {
                   />
                 </label>
               </div>
-              {reportQuery.isLoading && <p className="page-status">Loading report…</p>}
+              {reportQuery.isLoading && <TableSkeleton label="Loading report…" />}
               {report && (
                 <>
                   <dl className="guest-meal-stats-grid">
@@ -517,7 +518,7 @@ export function GuestMealPage() {
           </label>
         </div>
 
-        {requestsQuery.isLoading && <p className="page-status">Loading guest meal requests…</p>}
+        {requestsQuery.isLoading && <TableSkeleton label="Loading guest meal requests…" />}
         {!requestsQuery.isLoading && requests.length === 0 && (
           <div className="empty-state">No guest meal requests match these filters.</div>
         )}
@@ -621,13 +622,13 @@ export function GuestMealPage() {
               >
                 Cancel
               </button>
-              <button
+              <LoadingButton loading={rejectMutation.isPending} loadingText="Rejecting…"
                 className="button button-primary"
                 disabled={rejectMutation.isPending || rejectionReason.trim().length < 5}
                 type="submit"
               >
-                {rejectMutation.isPending ? 'Rejecting…' : 'Confirm rejection'}
-              </button>
+                Confirm rejection
+              </LoadingButton>
             </div>
           </form>
         )}

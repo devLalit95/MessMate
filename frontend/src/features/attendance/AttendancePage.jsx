@@ -1,3 +1,4 @@
+import { CardSkeleton, TableSkeleton } from '../../components/common/feedback.jsx';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -121,7 +122,7 @@ export function AttendancePage() {
 
         {!isAdmin && (
           <>
-            {mealsQuery.isLoading && <p className="page-status">Loading meals…</p>}
+            {mealsQuery.isLoading && <CardSkeleton label="Loading meals…" />}
             {meals.length === 0 && !mealsQuery.isLoading && (
               <div className="empty-state">No published meals are available for this date.</div>
             )}
@@ -179,7 +180,7 @@ export function AttendancePage() {
                 <div><dt>Cancelled</dt><dd>{summary.CANCELLED}</dd></div>
               </dl>
             )}
-            {adminQuery.isLoading && <p className="page-status">Loading attendance…</p>}
+            {adminQuery.isLoading && <TableSkeleton label="Loading attendance…" />}
             {adminRecords.length === 0 && !adminQuery.isLoading && (
               <div className="empty-state">No attendance records exist for this date.</div>
             )}

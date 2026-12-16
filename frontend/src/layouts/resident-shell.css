@@ -13,4 +13,53 @@
 .resident-content{max-width:1300px;margin:auto;padding:22px 24px 40px}.resident-content>.app-shell{min-height:0;padding:0}.resident-content>.app-shell>.app-header>.brand{display:none}.resident-content>.app-shell>.app-header{justify-content:flex-end}
 .resident-layout-collapsed{grid-template-columns:68px minmax(0,1fr)}.resident-layout-collapsed .resident-nav-heading,.resident-layout-collapsed .resident-nav-link span,.resident-layout-collapsed .resident-brand small,.resident-layout-collapsed .resident-account>span:last-child{display:none}.resident-layout-collapsed .resident-brand{font-size:0}.resident-layout-collapsed .resident-brand:after{content:'M.';font-size:22px}.resident-layout-collapsed .resident-nav-link{justify-content:center}
 .resident-mobile-nav{display:none}
+.resident-mobile-more>div{max-height:calc(100dvh - 100px);overflow-y:auto}
+.resident-sidebar{padding:24px 14px 14px}.resident-brand{padding:0 10px 20px;font-size:25px;letter-spacing:-.04em}.resident-brand small{margin-top:3px;letter-spacing:0}.resident-nav-heading{margin:20px 11px 6px;font-size:10px;letter-spacing:.1em}.resident-nav-link{position:relative;min-height:40px;color:var(--mm-muted-foreground);transition:background .15s,color .15s}.resident-nav-link:hover,.resident-nav-link.active{color:var(--mm-foreground)}.resident-nav-link.active:before{content:'';position:absolute;left:-14px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--mm-primary)}.resident-account{margin-top:24px;padding:16px 8px 4px}.resident-topbar{height:64px;padding:0 28px;background:var(--mm-background)}.resident-top-brand{font:600 14px var(--mm-font-sans);color:var(--mm-muted-foreground)}.resident-content{max-width:1200px;padding:32px 32px 64px}.resident-content .mm-card{padding:22px}.resident-content .mm-btn{min-height:38px}.resident-content .content-panel{border-radius:16px}.resident-content :is(.resident-home,.resident-meals,.resident-attendance,.resident-leave,.resident-profile) h1{letter-spacing:-.025em;line-height:1.15}.resident-content :is(.resident-home-crumb,.resident-meals-crumb,.resident-attendance-crumb,.resident-leave-crumb,.resident-profile-crumb){margin-bottom:8px;font-size:12px}.resident-content .field>span{font-size:13px;font-weight:600}.resident-content :is(input,textarea,select){max-width:100%}.resident-content .mm-table{max-width:100%}.resident-content .mm-table th,.resident-content .mm-table td{vertical-align:top}.resident-content .mm-card p{line-height:1.55}.resident-content .app-shell>.app-header{margin-bottom:8px}
+@media(max-width:700px){.resident-topbar{height:58px;padding:0 16px}.resident-content{padding:24px 16px 104px}.resident-content .mm-card{padding:18px}.resident-mobile-nav{box-shadow:0 -4px 18px color-mix(in srgb,var(--mm-foreground) 6%,transparent)}.resident-mobile-nav>a,.resident-mobile-more summary{min-height:48px;justify-content:center}.resident-mobile-more>div{min-width:min(240px,90vw)}}
+
+/* Resident form controls share one compact size; multiline and file controls retain their natural behavior. */
+.resident-layout :is(.field, .mm-field) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]), select),
+.resident-layout input.mm-input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]),
+.resident-layout select.mm-input {
+  width: 100%;
+  min-width: 0;
+  height: 38px;
+  padding: 7px 10px;
+  border: 1px solid var(--mm-input);
+  border-radius: 8px;
+  background-color: var(--mm-card);
+  color: var(--mm-foreground);
+  font: 400 14px/1.4 var(--mm-font-sans);
+}
+.resident-layout :is(.field, .mm-field) textarea,
+.resident-layout textarea.mm-input {
+  width: 100%;
+  min-height: 78px;
+  padding: 8px 10px;
+  border: 1px solid var(--mm-input);
+  border-radius: 8px;
+  background-color: var(--mm-card);
+  color: var(--mm-foreground);
+  font: 400 14px/1.4 var(--mm-font-sans);
+  resize: vertical;
+}
+.resident-layout :is(.field, .mm-field) :is(input, select, textarea):focus-visible,
+.resident-layout .mm-input:focus-visible { outline: 3px solid var(--mm-success-soft); outline-offset: 1px; border-color: var(--mm-primary); }
+.resident-layout :is(.field, .mm-field) :is(input, select, textarea)[aria-invalid="true"] { border-color: var(--mm-danger); }
+@media(max-width:700px){.resident-layout :is(.field, .mm-field) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]),select,textarea),.resident-layout .mm-input{font-size:16px}}
 @media(max-width:700px){.resident-layout,.resident-layout-collapsed{display:block}.resident-sidebar,.resident-collapse{display:none}.resident-content{padding:18px 16px 100px}.resident-mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--mm-card);border-top:1px solid var(--mm-border);padding:6px 4px calc(8px + env(safe-area-inset-bottom))}.resident-mobile-nav>a,.resident-mobile-more summary{display:flex;flex:1;flex-direction:column;align-items:center;gap:2px;padding:6px 0;color:var(--mm-muted-foreground);font-size:11px;text-decoration:none;cursor:pointer}.resident-mobile-nav>a.active{color:var(--mm-primary);font-weight:600}.resident-mobile-more{position:relative;flex:1}.resident-mobile-more summary{list-style:none}.resident-mobile-more summary::-webkit-details-marker{display:none}.resident-mobile-more>div{position:absolute;right:4px;bottom:calc(100% + 10px);min-width:190px;padding:6px;border:1px solid var(--mm-border);border-radius:12px;background:var(--mm-card);box-shadow:var(--mm-shadow)}.resident-mobile-more>div a{display:block;padding:9px 12px;color:inherit;text-decoration:none;border-radius:8px}.resident-mobile-more>div a.active{background:var(--mm-accent)}}
+
+/* Compact resident components, retaining larger tap targets in mobile navigation. */
+.resident-layout .resident-content :is(.mm-card,.content-panel,.notifications-panel,.notification-card,.voting-panel,.complaint-card,.leave-card,.meal-card,.guest-meal-card){padding:16px;border-radius:12px}
+.resident-layout .resident-content :is(.button,.mm-btn){min-height:36px;padding:7px 12px;font-size:13px;line-height:1.3;border-radius:8px}
+.resident-layout .resident-content .mm-btn-sm{min-height:32px;padding:5px 10px;font-size:12px}
+.resident-layout .resident-content :is(.field,.mm-field){gap:4px}
+.resident-layout .resident-content :is(.field>span,.mm-field-label){font-size:12px}
+.resident-layout .resident-content :is(.mm-pill,.status-badge){font-size:12px;padding:3px 9px}
+.resident-layout .resident-content .mm-table :is(th,td){padding:8px 10px;font-size:13px}
+.resident-layout .resident-content :is(.empty-state,.mm-empty){padding:20px 14px}
+.resident-layout .resident-content :is(.resident-home,.resident-meals,.resident-attendance,.resident-leave){gap:20px}
+.resident-layout .resident-content :is(.resident-home-grid,.resident-profile-grid,.resident-leave-grid,.resident-attendance-grid,.resident-quick-actions){gap:12px}
+.resident-layout .resident-content :is(.resident-home .mm-ticket,.resident-meal-tickets .mm-ticket){min-height:92px}
+.resident-layout .resident-content :is(.resident-home .mm-ticket-main,.resident-meal-tickets .mm-ticket-main){padding:10px 12px}
+.resident-layout .resident-content :is(.resident-home .mm-ticket-items,.resident-meal-tickets .mm-ticket-items){font-size:15px}

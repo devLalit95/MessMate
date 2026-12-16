@@ -1,3 +1,4 @@
+import { CardSkeleton, InlineLoader, LoadingButton } from '../../components/common/feedback.jsx';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -220,13 +221,13 @@ function ComplaintPage() {
             {images.length > 0 && (
               <p className="muted-copy">{images.length} image{images.length === 1 ? '' : 's'} selected</p>
             )}
-            <button
+            <LoadingButton loading={createMutation.isPending} loadingText="Submitting…"
               className="button button-primary"
               disabled={createMutation.isPending || description.trim().length < 5}
               type="submit"
             >
-              {createMutation.isPending ? 'Submitting…' : 'Submit complaint'}
-            </button>
+              Submit complaint
+            </LoadingButton>
           </form>
         )}
 
@@ -238,7 +239,7 @@ function ComplaintPage() {
             </div>
             <span className="muted-copy">{complaints.length} shown</span>
           </div>
-          {complaintQuery.isLoading && <p className="page-status">Loading complaints…</p>}
+          {complaintQuery.isLoading && <CardSkeleton label="Loading complaints…" />}
           {!complaintQuery.isLoading && complaints.length === 0 && (
             <div className="empty-state">No complaints match this status.</div>
           )}
@@ -284,7 +285,7 @@ function ComplaintPage() {
 
                     {isExpanded && (
                       <div className="complaint-details">
-                        {detailQuery.isLoading && <p className="muted-copy">Loading complaint history…</p>}
+                        {detailQuery.isLoading && <InlineLoader dots label="Loading complaint history…" />}
                         {detailQuery.error && (
                           <p className="form-error" role="alert">{getApiErrorMessage(detailQuery.error)}</p>
                         )}

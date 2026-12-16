@@ -1,3 +1,4 @@
+import { LoadingButton } from '../../components/common/feedback.jsx';
 import { useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate } from 'react-router-dom';
@@ -28,5 +29,5 @@ export function ResidentSettingsPage() {
     }
   }
 
-  return <main className="app-shell"><section className="content-panel"><p className="eyebrow">My account</p><h1>Settings</h1><p className="muted-copy">Manage your account and session.</p><div className="dashboard-actions"><Link className="button button-secondary" to="/profile">Edit profile</Link><Link className="button button-secondary" to="/change-password">Change password</Link><button className="button button-secondary" type="button" disabled={isLoggingOut} onClick={signOut}>{isLoggingOut ? 'Logging out…' : 'Log out'}</button></div>{error && <p className="form-error" role="alert">{error}</p>}</section></main>;
+  return <main className="app-shell"><section className="content-panel"><p className="eyebrow">My account</p><h1>Settings</h1><p className="muted-copy">Manage your account and session.</p><div className="dashboard-actions"><Link className="button button-secondary" to="/profile">Edit profile</Link><Link className="button button-secondary" to="/change-password">Change password</Link><LoadingButton loading={isLoggingOut} loadingText="Logging out…" className="button button-secondary" type="button" disabled={isLoggingOut} onClick={signOut}>Log out</LoadingButton></div>{error && <p className="form-error" role="alert">{error}</p>}</section></main>;
 }

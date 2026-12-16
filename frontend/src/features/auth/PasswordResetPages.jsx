@@ -1,3 +1,4 @@
+import { LoadingButton } from '../../components/common/feedback.jsx';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
@@ -75,9 +76,9 @@ export function ForgotPasswordPage() {
           />
           {errors.email && <span className="field-error">{errors.email.message}</span>}
         </label>
-        <button className="button button-primary button-full" disabled={mutation.isPending} type="submit">
-          {mutation.isPending ? 'Requesting…' : 'Request reset'}
-        </button>
+        <LoadingButton loading={mutation.isPending} loadingText="Requesting…" className="button button-primary button-full" disabled={mutation.isPending} type="submit">
+          Request reset
+        </LoadingButton>
       </form>
       <p className="auth-footer"><Link to="/login">Back to sign in</Link></p>
     </AuthFormLayout>
@@ -159,9 +160,9 @@ export function ResetPasswordPage() {
             <span className="field-error">{errors.passwordConfirmation.message}</span>
           )}
         </label>
-        <button className="button button-primary button-full" disabled={mutation.isPending} type="submit">
-          {mutation.isPending ? 'Updating…' : 'Update password'}
-        </button>
+        <LoadingButton loading={mutation.isPending} loadingText="Updating…" className="button button-primary button-full" disabled={mutation.isPending} type="submit">
+          Update password
+        </LoadingButton>
       </form>
       <p className="auth-footer"><Link to="/login">Back to sign in</Link></p>
     </AuthFormLayout>

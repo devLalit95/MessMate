@@ -1,3 +1,4 @@
+import { CardSkeleton, LoadingButton } from '../../components/common/feedback.jsx';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -298,7 +299,7 @@ export function VotingPage() {
                 <span>Allow residents to change their vote before the deadline</span>
               </label>
             </div>
-            <button
+            <LoadingButton loading={createPollMutation.isPending} loadingText="Creating…"
               className="button button-primary"
               disabled={
                 createPollMutation.isPending ||
@@ -307,8 +308,8 @@ export function VotingPage() {
               }
               type="submit"
             >
-              {createPollMutation.isPending ? 'Creating…' : 'Create poll'}
-            </button>
+              Create poll
+            </LoadingButton>
           </form>
         )}
 
@@ -317,7 +318,7 @@ export function VotingPage() {
             <p className="eyebrow">Dish voting</p>
             <h2>{isAdmin ? 'All food polls' : 'Active polls and published results'}</h2>
           </div>
-          {pollsQuery.isLoading && <p className="page-status">Loading polls…</p>}
+          {pollsQuery.isLoading && <CardSkeleton label="Loading polls…" />}
           {!pollsQuery.isLoading && polls.length === 0 && (
             <div className="empty-state">No polls are available right now.</div>
           )}
@@ -450,7 +451,7 @@ export function VotingPage() {
           >
             <div>
               <p className="eyebrow">Food feedback</p>
-              <h2>Rate today&apos;s meal</h2>
+              <h2 id="food-feedback">Rate today&apos;s meal</h2>
             </div>
             <div className="voting-grid">
               <label className="field">
@@ -517,13 +518,13 @@ export function VotingPage() {
                 />
               </label>
             </div>
-            <button
+            <LoadingButton loading={feedbackMutation.isPending} loadingText="Submitting…"
               className="button button-primary"
               disabled={feedbackMutation.isPending || !feedbackForm.date}
               type="submit"
             >
-              {feedbackMutation.isPending ? 'Submitting…' : 'Submit feedback'}
-            </button>
+              Submit feedback
+            </LoadingButton>
           </form>
         )}
 
@@ -587,7 +588,7 @@ export function VotingPage() {
             </label>
           </div>
 
-          {feedbackQuery.isLoading && <p className="page-status">Loading feedback…</p>}
+          {feedbackQuery.isLoading && <CardSkeleton label="Loading feedback…" />}
           {!feedbackQuery.isLoading && feedbackItems.length === 0 && (
             <div className="empty-state">No food feedback matches these filters.</div>
           )}

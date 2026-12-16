@@ -1,3 +1,4 @@
+import { CardSkeleton, LoadingButton, LoadingOverlay } from '../../components/common/feedback.jsx';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -58,6 +59,7 @@ export function PaymentsPage() {
   const paymentQuery = useQuery({
     queryKey: ['payments', 'history', isAdmin ? 'admin' : 'own'],
     queryFn: () => isAdmin ? listPayments({ limit: 100 }) : listOwnPayments({ limit: 100 }),
+    meta: { sectionLoader: true },
   });
 
   const downloadReceipt = async (payment) => {
@@ -216,9 +218,9 @@ export function PaymentsPage() {
                   />
                 </label>
               </div>
-              <button className="button button-primary" disabled={!dueDate || previewMutation.isPending} type="submit">
-                {previewMutation.isPending ? 'Preparing…' : 'Preview bills'}
-              </button>
+              <LoadingButton loading={previewMutation.isPending} loadingText="Preparing…" className="button button-primary" disabled={!dueDate || previewMutation.isPending} type="submit">
+                Preview bills
+              </LoadingButton>
             </form>
 
             {preview && (
@@ -241,14 +243,14 @@ export function PaymentsPage() {
                   </ul>
                 )}
                 {preview.length > 0 && (
-                  <button
+                  <LoadingButton loading={generateMutation.isPending} loadingText="Generating…"
                     className="button button-primary"
                     disabled={generateMutation.isPending}
                     onClick={() => generateMutation.mutate()}
                     type="button"
                   >
-                    {generateMutation.isPending ? 'Generating…' : 'Confirm and generate'}
-                  </button>
+                    Confirm and generate
+                  </LoadingButton>
                 )}
               </div>
             )}
@@ -295,9 +297,9 @@ export function PaymentsPage() {
                   <input value={externalReference} onChange={(event) => setExternalReference(event.target.value)} />
                 </label>
               </div>
-              <button className="button button-primary" disabled={paymentMutation.isPending} type="submit">
-                {paymentMutation.isPending ? 'Recording…' : 'Record payment'}
-              </button>
+              <LoadingButton loading={paymentMutation.isPending} loadingText="Recording…" className="button button-primary" disabled={paymentMutation.isPending} type="submit">
+                Record payment
+              </LoadingButton>
             </form>
           </>
         )}
@@ -310,7 +312,7 @@ export function PaymentsPage() {
           </label>
         </div>
 
-        {billQuery.isLoading && <p className="page-status">Loading bills…</p>}
+        {billQuery.isLoading && <CardSkeleton label="Loading bills…" />}
         {billQuery.error && <p className="form-error" role="alert">{getApiErrorMessage(billQuery.error)}</p>}
         {!billQuery.isLoading && !billQuery.error && bills.length === 0 && (
           <div className="empty-state">No bills found for this period.</div>
@@ -327,11 +329,13 @@ export function PaymentsPage() {
         )}
 
         {paymentQuery.error && <p className="form-error" role="alert">{getApiErrorMessage(paymentQuery.error)}</p>}
-        {paymentQuery.isLoading && <p className="page-status">Loading payments…</p>}
-        {payments.length > 0 && (
-          <div className="payment-history">
+        {(!isAdmin || paymentQuery.isLoading || payments.length > 0) && (
+          <div className="payment-history" id="payment-history">
             <h2>Payment history</h2>
-            <PaymentHistoryList payments={payments.map((payment) => ({ id: payment.id, dateLabel: isAdmin ? `${payment.residentName || 'Resident'} · ${payment.paymentDate}` : payment.paymentDate, methodLabel: payment.method, note: payment.transactionId, amount: payment.amount, onReceipt: () => downloadReceipt(payment) }))} />
+            {paymentQuery.isLoading && <CardSkeleton label="Loading payments…" />}
+            {paymentQuery.data && <LoadingOverlay loading={paymentQuery.isRefetching} label="Updating payment history…">
+              <PaymentHistoryList payments={payments.map((payment) => ({ id: payment.id, dateLabel: isAdmin ? `${payment.residentName || 'Resident'} · ${payment.paymentDate}` : payment.paymentDate, methodLabel: payment.method, note: payment.transactionId, amount: payment.amount, onReceipt: () => downloadReceipt(payment) }))} />
+            </LoadingOverlay>}
           </div>
         )}
       </section>

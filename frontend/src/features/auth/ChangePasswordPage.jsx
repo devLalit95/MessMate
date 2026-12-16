@@ -1,3 +1,4 @@
+import { LoadingButton } from '../../components/common/feedback.jsx';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
@@ -98,9 +99,9 @@ export function ChangePasswordPage() {
             <span className="field-error">{errors.confirmation.message}</span>
           )}
         </label>
-        <button className="button button-primary button-full" disabled={mutation.isPending} type="submit">
-          {mutation.isPending ? 'Updating…' : 'Set new password'}
-        </button>
+        <LoadingButton loading={mutation.isPending} loadingText="Updating…" className="button button-primary button-full" disabled={mutation.isPending} type="submit">
+          Set new password
+        </LoadingButton>
       </form>
     </AuthFormLayout>
   );

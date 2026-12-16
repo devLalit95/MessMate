@@ -1,3 +1,4 @@
+import { CardSkeleton, LoadingButton } from '../../components/common/feedback.jsx';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -116,13 +117,13 @@ function MealForm({ meal, onClose, onSaved }) {
           <textarea name="description" rows="3" value={form.description} onChange={setField} />
         </label>
       </div>
-      <button
+      <LoadingButton loading={mutation.isPending} loadingText="Saving…"
         className="button button-primary"
         disabled={mutation.isPending || form.endTime <= form.startTime || !form.menuItems.trim()}
         type="submit"
       >
-        {mutation.isPending ? 'Saving…' : meal ? 'Save changes' : 'Create meal'}
-      </button>
+        {meal ? 'Save changes' : 'Create meal'}
+      </LoadingButton>
     </form>
   );
 }
@@ -234,7 +235,7 @@ export function MealManagementPage() {
           </label>
         </div>
 
-        {isLoading && <p className="page-status">Loading meals…</p>}
+        {isLoading && <CardSkeleton label="Loading meals…" />}
         {error && (
           <div className="empty-state" role="alert">
             <p>{getApiErrorMessage(error)}</p>

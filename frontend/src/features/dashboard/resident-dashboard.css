@@ -5,3 +5,27 @@
 .resident-home h1{font-size:34px}.resident-home-hero{padding:26px;border-radius:16px;gap:20px}.resident-home-hero h2{font-size:30px;margin:5px 0}.resident-home-hero p{max-width:55ch}.resident-home-grid{gap:16px}.resident-home .mm-stack{gap:12px}.resident-home .mm-ticket{min-height:112px}.resident-home .mm-ticket-main{display:grid;gap:5px;align-content:center;padding:12px 14px}.resident-home .mm-ticket-items{margin:0;font-size:17px;font-weight:600}.resident-home .mm-ticket-items li{display:inline}.resident-home .mm-ticket-items li::before{content:''}.resident-home .mm-ticket-items li+li::before{content:', '}.resident-home .mm-ticket-stub{min-width:116px;justify-content:center;background:transparent}.resident-home .mm-ticket:has(.mm-chip[aria-pressed="true"]){background:var(--mm-success-soft)}
 .resident-update{display:flex;gap:12px;align-items:flex-start;padding:12px 4px}.resident-update>div{min-width:0;flex:1}.resident-update-dot{width:8px;height:8px;margin-top:6px;flex:none;border-radius:50%;background:var(--mm-primary)}.resident-update-dot[data-read="true"]{background:var(--mm-border)}.resident-update time{font-size:12px;color:var(--mm-muted-foreground);white-space:nowrap}
 @media(max-width:760px){.resident-home h1{font-size:28px}.resident-home-hero{padding:20px}.resident-home-hero h2{font-size:26px}}
+.resident-home{gap:28px}.resident-home-hero{padding:30px 32px}.resident-home-hero .mm-label{color:var(--mm-success-ink);font-size:11px;letter-spacing:.1em}.resident-home-hero p{margin-top:6px}.resident-home-section-title{margin-bottom:16px}.resident-home-grid{gap:20px}.resident-home .mm-ticket{transition:border-color .15s,box-shadow .15s}.resident-home .mm-ticket:hover{border-color:var(--mm-primary)}.resident-quick-link{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--mm-foreground);transition:border-color .15s,transform .15s}.resident-quick-link:hover{border-color:var(--mm-primary);transform:translateY(-2px)}.resident-quick-link>span:nth-child(2){flex:1}.resident-quick-link strong,.resident-quick-link small{display:block}.resident-quick-link strong{font-size:14px}.resident-quick-link small{margin-top:3px;font-size:12px;color:var(--mm-muted-foreground)}.resident-quick-link>svg{color:var(--mm-muted-foreground);flex:none}.resident-quick-icon{width:40px;height:40px;display:grid;place-items:center;flex:none;border-radius:12px;background:var(--mm-accent);color:var(--mm-success-ink)}
+@media(max-width:760px){.resident-home{gap:22px}.resident-home-hero{padding:22px}.resident-quick-actions{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){.resident-quick-link:hover{transform:none}}
+
+/* Keep the home page aligned with the resident shell and its compact cards. */
+.resident-layout .app-shell:has(> .resident-home) > .app-header{display:none}
+.resident-layout .resident-home{gap:24px}
+.resident-home > div:first-child .muted-copy{margin-top:5px}
+.resident-layout .resident-home-hero{padding:24px 26px;align-items:center}
+.resident-home-hero > div{min-width:0;flex:1 1 300px}
+.resident-home-hero > .mm-btn{flex:none}
+.resident-layout .resident-home-grid{grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:20px;align-items:start}
+.resident-home-grid > section{display:grid;align-content:start;gap:12px}
+.resident-home-grid > section .resident-home-section-title{margin:0}
+.resident-home-grid > section > a{justify-self:start;margin-top:0}
+.resident-home-side{gap:12px}
+.resident-home-side .mm-card{min-width:0}
+.resident-home-side .mm-ledger{table-layout:fixed}
+.resident-home-side .mm-ledger td:first-child{overflow-wrap:anywhere;padding-right:12px}
+.resident-home-side .mm-ledger td:last-child{white-space:nowrap}
+.resident-quick-actions{align-items:stretch}
+.resident-quick-link{min-width:0}
+.resident-quick-link > span:nth-child(2){min-width:0}
+@media(max-width:850px){.resident-layout .resident-home-grid{grid-template-columns:minmax(0,1fr)}.resident-home-side{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+@media(max-width:600px){.resident-layout .resident-home{gap:20px}.resident-layout .resident-home-hero{padding:20px}.resident-home-side{grid-template-columns:minmax(0,1fr)}.resident-home-hero > .mm-btn{width:100%}.resident-home .resident-update time{font-size:11px}}
