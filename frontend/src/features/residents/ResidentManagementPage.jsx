@@ -1,6 +1,6 @@
 import './resident-management.css';
 import './resident-fields.css';
-import { TableSkeleton } from '../../components/common/feedback.jsx';
+import { LoadingButton, TableSkeleton } from '../../components/common/feedback.jsx';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
@@ -207,13 +207,15 @@ function ResidentForm({ resident, onClose, onSaved }) {
           ? 'Residents manage their own contact phone, address, and emergency contact.'
           : 'The resident must change this password at first sign-in.'}
       </p>
-      <button className="button button-primary" disabled={mutation.isPending} type="submit">
-        {mutation.isPending
-          ? 'Saving…'
-          : isEditing
-            ? 'Save changes'
-            : 'Create resident'}
-      </button>
+      <LoadingButton
+        className="button button-primary"
+        loading={mutation.isPending}
+        loadingText="Saving…"
+        disabled={mutation.isPending}
+        type="submit"
+      >
+        {isEditing ? 'Save changes' : 'Create resident'}
+      </LoadingButton>
     </form>
   );
 }
@@ -378,8 +380,10 @@ export function ResidentManagementPage() {
                         >
                           Edit
                         </button>
-                        <button
+                        <LoadingButton
                           className="button button-secondary"
+                          loading={statusMutation.isPending && statusMutation.variables?.residentId === resident.id}
+                          loadingText={resident.status === 'ACTIVE' ? 'Deactivating…' : 'Activating…'}
                           disabled={statusMutation.isPending}
                           onClick={() =>
                             statusMutation.mutate({
@@ -390,7 +394,7 @@ export function ResidentManagementPage() {
                           type="button"
                         >
                           {resident.status === 'ACTIVE' ? 'Deactivate' : 'Activate'}
-                        </button>
+                        </LoadingButton>
                       </>
                     )}
                   </div>

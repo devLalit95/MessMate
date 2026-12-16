@@ -1,5 +1,5 @@
 import './attendance.css';
-import { CardSkeleton, TableSkeleton } from '../../components/common/feedback.jsx';
+import { CardSkeleton, LoadingButton, TableSkeleton } from '../../components/common/feedback.jsx';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -144,25 +144,29 @@ export function AttendancePage() {
                             {attendance.status}
                           </span>
                           {canCancel && (
-                            <button
+                            <LoadingButton
                               className="button button-secondary"
+                              loading={cancelMutation.isPending && cancelMutation.variables === meal.id}
+                              loadingText="Cancelling…"
                               disabled={cancelMutation.isPending}
                               onClick={() => cancelMutation.mutate(meal.id)}
                               type="button"
                             >
                               Cancel
-                            </button>
+                            </LoadingButton>
                           )}
                         </div>
                       ) : (
-                        <button
+                        <LoadingButton
                           className="button button-primary"
+                          loading={markMutation.isPending && markMutation.variables === meal.id}
+                          loadingText="Marking…"
                           disabled={markMutation.isPending}
                           onClick={() => markMutation.mutate(meal.id)}
                           type="button"
                         >
                           Mark present
-                        </button>
+                        </LoadingButton>
                       )}
                     </li>
                   );
@@ -249,13 +253,15 @@ export function AttendancePage() {
                   >
                     Cancel
                   </button>
-                  <button
+                  <LoadingButton
                     className="button button-primary"
+                    loading={correctionMutation.isPending}
+                    loadingText="Saving…"
                     disabled={correctionMutation.isPending}
                     type="submit"
                   >
                     Save correction
-                  </button>
+                  </LoadingButton>
                 </div>
               </form>
             )}

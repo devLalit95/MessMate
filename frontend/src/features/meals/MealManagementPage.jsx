@@ -279,8 +279,10 @@ export function MealManagementPage() {
                       Edit
                     </button>
                     {meal.status !== 'PUBLISHED' ? (
-                      <button
+                      <LoadingButton
                         className="button button-primary"
+                        loading={statusMutation.isPending && statusMutation.variables?.mealId === meal.id}
+                        loadingText="Publishing…"
                         disabled={statusMutation.isPending}
                         onClick={() =>
                           statusMutation.mutate({
@@ -291,10 +293,12 @@ export function MealManagementPage() {
                         type="button"
                       >
                         Publish
-                      </button>
+                      </LoadingButton>
                     ) : (
-                      <button
+                      <LoadingButton
                         className="button button-secondary"
+                        loading={statusMutation.isPending && statusMutation.variables?.mealId === meal.id}
+                        loadingText="Cancelling…"
                         disabled={statusMutation.isPending}
                         onClick={() =>
                           statusMutation.mutate({
@@ -305,7 +309,7 @@ export function MealManagementPage() {
                         type="button"
                       >
                         Cancel
-                      </button>
+                      </LoadingButton>
                     )}
                   </div>
                 )}

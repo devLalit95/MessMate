@@ -312,18 +312,22 @@ export function VotingPage() {
 
                   <div className="voting-actions">
                     {!poll.resultsPublished && (
-                      <button
+                      <LoadingButton
                         className="button button-primary"
+                        loading={publishResultsMutation.isPending && publishResultsMutation.variables === poll.id}
+                        loadingText="Publishing…"
                         disabled={publishResultsMutation.isPending}
                         onClick={() => publishResultsMutation.mutate(poll.id)}
                         type="button"
                       >
                         Publish results
-                      </button>
+                      </LoadingButton>
                     )}
                     {poll.status === 'ACTIVE' ? (
-                      <button
+                      <LoadingButton
                         className="button button-secondary"
+                        loading={updatePollMutation.isPending && updatePollMutation.variables?.pollId === poll.id}
+                        loadingText="Closing…"
                         disabled={updatePollMutation.isPending}
                         onClick={() =>
                           updatePollMutation.mutate({
@@ -334,10 +338,12 @@ export function VotingPage() {
                         type="button"
                       >
                         Close poll
-                      </button>
+                      </LoadingButton>
                     ) : (
-                      <button
+                      <LoadingButton
                         className="button button-secondary"
+                        loading={updatePollMutation.isPending && updatePollMutation.variables?.pollId === poll.id}
+                        loadingText="Reopening…"
                         disabled={updatePollMutation.isPending}
                         onClick={() =>
                           updatePollMutation.mutate({
@@ -348,7 +354,7 @@ export function VotingPage() {
                         type="button"
                       >
                         Reopen poll
-                      </button>
+                      </LoadingButton>
                     )}
                   </div>
                 </li>

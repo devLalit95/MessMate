@@ -422,13 +422,15 @@ function ComplaintPage() {
                                 }))}
                               />
                             </label>
-                            <button
+                            <LoadingButton
                               className="button button-primary"
+                              loading={updateMutation.isPending && updateMutation.variables?.complaintId === complaint.id}
+                              loadingText="Saving…"
                               disabled={updateMutation.isPending}
                               type="submit"
                             >
                               Save update
-                            </button>
+                            </LoadingButton>
                           </form>
                         )}
 
@@ -459,13 +461,15 @@ function ComplaintPage() {
                                   }))}
                                 />
                               </label>
-                              <button
+                              <LoadingButton
                                 className="button button-primary"
+                                loading={feedbackMutation.isPending && feedbackMutation.variables?.complaintId === complaint.id}
+                                loadingText="Submitting…"
                                 disabled={feedbackMutation.isPending}
                                 type="submit"
                               >
                                 Submit feedback
-                              </button>
+                              </LoadingButton>
                             </form>
                           )}
                       </div>

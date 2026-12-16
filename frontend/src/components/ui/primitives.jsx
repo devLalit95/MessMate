@@ -62,9 +62,9 @@ export const Button = forwardRef(function Button(
       {...props}
     >
       {loading ? (
-        <span className="mm-inline-loader">
-          <Spinner size="sm" tone="current" />
-          <span>{loadingText || children}</span>
+        <span className="mm-loading-button-content">
+          <span aria-hidden="true">{children}</span>
+          <span className="mm-inline-loader"><Spinner size="sm" tone="current" />{loadingText}</span>
         </span>
       ) : (
         children

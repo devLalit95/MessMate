@@ -395,14 +395,16 @@ export function NotificationsPage({ announcementsOnly = false }) {
                     <p className="notification-meta">{formatDateTime(item.createdAt)}</p>
                   </div>
                   {!isAdmin && !item.isRead && (
-                    <button
+                    <LoadingButton
                       className="button button-secondary"
+                      loading={markReadMutation.isPending && markReadMutation.variables === item.id}
+                      loadingText="Updating…"
                       disabled={markReadMutation.isPending}
                       onClick={() => markReadMutation.mutate(item.id)}
                       type="button"
                     >
                       Mark as read
-                    </button>
+                    </LoadingButton>
                   )}
                 </li>
               ))}

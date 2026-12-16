@@ -329,9 +329,9 @@ export function ExpenseManagementPage() {
                 onChange={(event) => setCategoryName(event.target.value)}
               />
             </label>
-            <button className="button button-secondary" disabled={categoryMutation.isPending} type="submit">
+            <LoadingButton className="button button-secondary" loading={categoryMutation.isPending} loadingText="Adding…" disabled={categoryMutation.isPending} type="submit">
               Add category
-            </button>
+            </LoadingButton>
           </form>
         </section>
 
@@ -454,9 +454,9 @@ export function ExpenseManagementPage() {
                             />
                           </label>
                           <div className="expense-inline-actions">
-                            <button className="button button-primary" disabled={updateMutation.isPending} type="submit">
+                            <LoadingButton className="button button-primary" loading={updateMutation.isPending} loadingText="Saving…" disabled={updateMutation.isPending} type="submit">
                               Save changes
-                            </button>
+                            </LoadingButton>
                             <button className="button button-secondary" type="button" onClick={() => setEditingExpense(null)}>
                               Cancel
                             </button>
@@ -507,13 +507,15 @@ export function ExpenseManagementPage() {
                                 onChange={(event) => setReceiptFile(event.target.files?.[0] ?? null)}
                               />
                             </label>
-                            <button
+                            <LoadingButton
                               className="button button-secondary"
+                              loading={receiptMutation.isPending}
+                              loadingText="Uploading…"
                               disabled={!receiptFile || receiptMutation.isPending}
                               type="submit"
                             >
                               Upload receipt
-                            </button>
+                            </LoadingButton>
                           </form>
                           <form
                             className="expense-payment-form"
@@ -573,13 +575,15 @@ export function ExpenseManagementPage() {
                                 onChange={(event) => setPaymentForm({ ...paymentForm, notes: event.target.value })}
                               />
                             </label>
-                            <button
+                            <LoadingButton
                               className="button button-primary"
+                              loading={paymentMutation.isPending}
+                              loadingText="Recording…"
                               disabled={paymentMutation.isPending || expense.remainingAmount === '0.00'}
                               type="submit"
                             >
                               Record payment
-                            </button>
+                            </LoadingButton>
                           </form>
                           <div className="expense-audit">
                             <h3>Payment and audit history</h3>

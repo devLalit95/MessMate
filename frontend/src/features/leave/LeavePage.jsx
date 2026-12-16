@@ -213,25 +213,29 @@ export function LeavePage() {
                 </div>
                 <div className="leave-actions">
                   {!isAdmin && leave.status === 'PENDING' && (
-                    <button
+                    <LoadingButton
                       className="button button-secondary"
+                      loading={cancelMutation.isPending && cancelMutation.variables === leave.id}
+                      loadingText="Cancelling…"
                       disabled={cancelMutation.isPending}
                       onClick={() => cancelMutation.mutate(leave.id)}
                       type="button"
                     >
                       Cancel request
-                    </button>
+                    </LoadingButton>
                   )}
                   {isAdmin && leave.status === 'PENDING' && (
                     <>
-                      <button
+                      <LoadingButton
                         className="button button-primary"
+                        loading={approveMutation.isPending && approveMutation.variables === leave.id}
+                        loadingText="Approving…"
                         disabled={approveMutation.isPending}
                         onClick={() => approveMutation.mutate(leave.id)}
                         type="button"
                       >
                         Approve
-                      </button>
+                      </LoadingButton>
                       <button
                         className="button button-secondary"
                         onClick={() => setRejecting(leave)}
@@ -278,13 +282,15 @@ export function LeavePage() {
               >
                 Cancel
               </button>
-              <button
+              <LoadingButton
                 className="button button-primary"
+                loading={rejectMutation.isPending}
+                loadingText="Rejecting…"
                 disabled={rejectMutation.isPending}
                 type="submit"
               >
                 Reject leave
-              </button>
+              </LoadingButton>
             </div>
           </form>
         )}

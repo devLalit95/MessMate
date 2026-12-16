@@ -549,25 +549,29 @@ export function GuestMealPage() {
 
                 <div className="guest-meal-actions">
                   {!isAdmin && item.status === 'PENDING' && (
-                    <button
+                    <LoadingButton
                       className="button button-secondary"
+                      loading={cancelMutation.isPending && cancelMutation.variables === item.id}
+                      loadingText="Cancelling…"
                       disabled={cancelMutation.isPending}
                       onClick={() => cancelMutation.mutate(item.id)}
                       type="button"
                     >
                       Cancel request
-                    </button>
+                    </LoadingButton>
                   )}
                   {isAdmin && item.status === 'PENDING' && (
                     <>
-                      <button
+                      <LoadingButton
                         className="button button-primary"
+                        loading={approveMutation.isPending && approveMutation.variables === item.id}
+                        loadingText="Approving…"
                         disabled={approveMutation.isPending}
                         onClick={() => approveMutation.mutate(item.id)}
                         type="button"
                       >
                         Approve
-                      </button>
+                      </LoadingButton>
                       <button
                         className="button button-secondary"
                         onClick={() => setRejecting(item)}
