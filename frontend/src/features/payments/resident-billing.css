@@ -1,0 +1,19 @@
+.resident-billing-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mm-space-5);
+}
+
+.resident-billing-filter {
+  display: flex;
+  align-items: center;
+  gap: var(--mm-space-2);
+}
+
+.resident-billing-filter input {
+  width: 168px;
+}
+
+.resident-billing-current {
+  max-width: 680px;
+}

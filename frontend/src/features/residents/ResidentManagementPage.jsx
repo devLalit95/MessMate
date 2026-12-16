@@ -1,3 +1,5 @@
+import './resident-management.css';
+import './resident-fields.css';
 import { TableSkeleton } from '../../components/common/feedback.jsx';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';

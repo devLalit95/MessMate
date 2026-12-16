@@ -20,17 +20,22 @@ export function Breadcrumbs({ items, as: Cmp = 'a' }) {
 }
 
 /** tabs: [{ value, label, count? }]  Controlled. Render your own panels based on `value`. */
-export function Tabs({ tabs, value, onChange, className = '' }) {
+export function Tabs({ tabs, value, onChange, className = '', idPrefix, label }) {
   const idx = tabs.findIndex((t) => t.value === value)
   const onKey = (e) => {
-    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return
-    const n = (idx + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length
+    if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(e.key)) return
+    e.preventDefault()
+    const n = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1
+      : (idx + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length
+    e.currentTarget.querySelectorAll('[role="tab"]')[n]?.focus()
     onChange(tabs[n].value)
   }
   return (
-    <div className={`mm-utabs ${className}`} role="tablist" onKeyDown={onKey}>
+    <div className={`mm-utabs ${className}`} role="tablist" aria-label={label} onKeyDown={onKey}>
       {tabs.map((t) => (
         <button key={t.value} type="button" role="tab" className="mm-utab" aria-selected={t.value === value}
+          id={idPrefix ? `${idPrefix}-tab-${t.value}` : undefined}
+          aria-controls={idPrefix ? `${idPrefix}-panel-${t.value}` : undefined}
           tabIndex={t.value === value ? 0 : -1} onClick={() => onChange(t.value)}>
           {t.label}{t.count != null && <span className="mm-count">{t.count}</span>}
         </button>

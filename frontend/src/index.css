@@ -1,99 +1,71 @@
 @import "tailwindcss";
 @import "./styles/theme.css";
+@import "./styles/primitives.css";
 @import "./styles/components.css";
 @import "./styles/components.extra.css";
 @import "./styles/loaders.css";
+@import "./styles/resident-system.css";
 
 :root {
-  --sans: var(--mm-font-sans);
-  --mono: var(--mm-font-mono);
-  --shadow: var(--mm-shadow);
-  --text: var(--muted-foreground);
-  --text-h: var(--foreground);
-  --bg: var(--background);
-  --code-bg: var(--muted);
-  --accent-bg: var(--accent);
-  --accent-border: var(--ring);
-  --social-bg: var(--muted);
+  scrollbar-gutter: stable;
   color-scheme: light;
-  font-family: var(--sans);
-  font-size: 16px;
-  color: var(--foreground);
-  background-color: var(--background);
-  line-height: 1.55;
-  -webkit-font-smoothing: antialiased;
 }
+
 :root.dark { color-scheme: dark; }
 
-* {
-  box-sizing: border-box;
+@supports not (scrollbar-gutter: stable) {
+  html { overflow-y: scroll; }
 }
 
-body {
-  min-width: 320px;
-  min-height: 100vh;
-  margin: 0;
-  font-size: 15px;
-  color: var(--foreground);
-  background-color: var(--background);
+@layer base {
+  body {
+    min-block-size: 100vh;
+    font-family: var(--mm-font-sans);
+    font-size: var(--mm-text-body);
+    line-height: var(--mm-leading-body);
+    color: var(--mm-foreground);
+    background-color: var(--mm-background);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--mm-font-sans);
+    font-weight: 600;
+    line-height: var(--mm-leading-heading);
+    letter-spacing: -0.015em;
+  }
+
+  h1 { font-size: var(--mm-text-page); }
+  h2 { font-size: var(--mm-text-section); }
+  h3 { font-size: var(--mm-text-card); }
+
+  button, [role="button"], a { -webkit-tap-highlight-color: transparent; }
+
+  :focus-visible {
+    outline: 2px solid var(--mm-ring);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    color: var(--mm-primary-foreground);
+    background: var(--mm-primary);
+  }
 }
 
-h1,
-h2,
-h3,
-h4,
-p {
-  margin: 0;
+/* Preserve Fraunces serif selectively for brand wordmarks and welcome/auth headings */
+.mm-brand,
+.resident-brand,
+.auth-brand,
+.mm-auth-brand,
+.mm-pageloader-brand,
+.mm-welcome-heading {
+  font-family: var(--mm-font-serif);
 }
 
-h1,
-h2,
-h3,
-h4 {
-  color: var(--foreground);
-  font-weight: 600;
-  line-height: 1.2;
+/* Keep admin .mm-title serif if used explicitly in admin */
+.mm-shell .mm-title {
+  font-family: var(--mm-font-serif);
 }
 
-h1 {
-  font-size: clamp(2rem, 1.5rem + 2vw, 3.25rem);
-}
-
-h2 {
-  font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
-}
-
-img,
-svg,
-video {
-  display: block;
-  max-width: 100%;
-}
-
-button,
-input,
-textarea,
-select {
-  font: inherit;
-}
-
-button,
-[role="button"],
-a {
-  -webkit-tap-highlight-color: transparent;
-}
-
-:focus-visible {
-  outline: 3px solid var(--ring);
-  outline-offset: 2px;
-}
-
-::selection {
-  color: var(--primary-foreground);
-  background: var(--primary);
-}
-
-#root {
-  min-height: 100vh;
-  width: 100%;
-}
+#root { min-block-size: 100vh; }

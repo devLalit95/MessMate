@@ -1,3 +1,4 @@
+import './meal-management.css';
 import { CardSkeleton, LoadingButton } from '../../components/common/feedback.jsx';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';

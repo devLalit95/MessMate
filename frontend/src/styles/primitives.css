@@ -1,0 +1,216 @@
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--foreground);
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 12px;
+  color: var(--primary-foreground);
+  background: var(--primary);
+}
+
+.muted-copy,
+.field-hint {
+  color: var(--muted-foreground);
+}
+
+.field-hint,
+.field-error {
+  font-size: var(--mm-text-meta);
+  font-weight: 400;
+}
+
+.field-error,
+.form-error {
+  color: var(--destructive);
+}
+
+.form-error,
+.success-panel,
+.empty-state {
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--muted);
+}
+
+.form-error {
+  border-color: color-mix(in srgb, var(--destructive) 35%, var(--border));
+  background: color-mix(in srgb, var(--destructive) 8%, var(--card));
+}
+
+.success-panel {
+  margin-bottom: 18px;
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+}
+
+.button {
+  display: inline-flex;
+  min-height: var(--mm-button-min-height, 2.75rem);
+  align-items: center;
+  justify-content: center;
+  padding: var(--mm-button-padding, var(--mm-space-2) var(--mm-space-4));
+  border: 1px solid transparent;
+  border-radius: var(--mm-radius-control);
+  font: inherit;
+  font-size: var(--mm-button-font, var(--mm-text-body));
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.button-primary {
+  color: var(--primary-foreground);
+  background: var(--primary);
+}
+
+.button-primary:hover:not(:disabled) {
+  filter: brightness(0.94);
+}
+
+.button-secondary {
+  border-color: var(--border);
+  color: var(--foreground);
+  background: var(--card);
+}
+
+.button-secondary:hover:not(:disabled) {
+  background: var(--muted);
+}
+
+.button-full {
+  width: 100%;
+}
+
+.page-status {
+  display: grid;
+  min-height: 40vh;
+  place-content: center;
+  gap: 16px;
+  padding: 24px;
+  color: var(--muted-foreground);
+  text-align: center;
+}
+
+.app-shell {
+  min-inline-size: 0;
+  min-height: 100vh;
+  margin-inline: auto;
+  padding: var(--mm-page-gutter);
+}
+
+.app-header {
+  display: flex;
+  min-height: 56px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.welcome-panel,
+.content-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--mm-space-4);
+  padding: var(--mm-panel-padding, var(--mm-space-6));
+  border: var(--mm-border-line);
+  border-radius: var(--mm-radius-panel);
+  background: var(--card);
+  box-shadow: var(--mm-shadow);
+}
+
+.eyebrow {
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.dashboard-actions {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+}
+
+.status-badge {
+  display: inline-flex;
+  min-height: 24px;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+
+.status-inactive,
+.status-absent,
+.status-rejected,
+.status-partially_paid,
+.status-overdue,
+.status-cancelled {
+  color: var(--mm-destructive);
+  background: color-mix(in srgb, var(--mm-destructive) 10%, var(--mm-card));
+}
+
+.status-pending_approval,
+.status-pending,
+.status-unpaid,
+.status-draft {
+  color: var(--mm-muted-foreground);
+  background: var(--mm-muted);
+}
+
+.resident-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mm-space-2);
+}
+
+.field {
+  display: grid;
+  min-inline-size: 0;
+  gap: var(--mm-space-1);
+  font-size: var(--mm-text-control);
+  font-weight: 600;
+}
+
+.field :where(input:not([type="checkbox"], [type="radio"], [type="file"], [type="range"]), select, textarea) {
+  width: 100%;
+  min-inline-size: 0;
+  min-height: var(--mm-control-min-height, 2.875rem);
+  padding: var(--mm-control-padding, var(--mm-space-2) var(--mm-space-3));
+  border: 1px solid var(--mm-input);
+  border-radius: var(--mm-radius-control);
+  background: var(--mm-control-background, var(--mm-background));
+  color: var(--mm-foreground);
+  font-size: var(--mm-control-font, var(--mm-text-body));
+  font-weight: 400;
+}
+
+.field :where(input, select, textarea)[aria-invalid="true"] { border-color: var(--mm-danger); }
+.field textarea { resize: vertical; }
+
+@media (min-width: 40rem) {
+  .dashboard-actions { display: flex; flex-wrap: wrap; }
+}

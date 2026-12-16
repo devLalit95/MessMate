@@ -24,10 +24,6 @@
   width: min(100%, 12rem);
 }
 
-.expense-heading h1 {
-  font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
-}
-
 .expense-report {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
@@ -44,7 +40,7 @@
 }
 
 .expense-report span,
-.expense-amounts > span {
+.expense-amounts > :where(span) {
   color: var(--muted-foreground);
   font-size: 0.875rem;
 }
@@ -92,27 +88,6 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
-}
-
-.expense-form .field input,
-.expense-form .field select,
-.expense-form .field textarea,
-.expense-category-form .field input,
-.expense-payment-form .field input,
-.expense-payment-form .field select,
-.expense-receipt-form .field input,
-.expense-heading .field input {
-  width: 100%;
-  min-height: 44px;
-  padding: 9px 11px;
-  border: 1px solid var(--input);
-  border-radius: calc(var(--radius) - 0.25rem);
-  color: var(--foreground);
-  background: var(--background);
-}
-
-.expense-form .field textarea {
-  resize: vertical;
 }
 
 .expense-wide-field {
@@ -174,14 +149,14 @@
 .expense-status {
   padding: 2px 8px;
   border-radius: 999px;
-  color: var(--secondary-foreground) !important;
+  color: var(--secondary-foreground);
   background: var(--secondary);
-  font-size: 0.75rem !important;
+  font-size: 0.75rem;
   font-weight: 700;
 }
 
 .expense-status-unpaid {
-  color: var(--destructive) !important;
+  color: var(--destructive);
   background: color-mix(in srgb, var(--destructive) 10%, var(--card));
 }
 
@@ -204,8 +179,12 @@
   flex: 1;
 }
 
-.expense-receipt-form .field input {
+.expense-receipt-form input[type="file"] {
+  min-inline-size: 0;
+  max-inline-size: 100%;
   padding: 7px;
+  border: var(--mm-border-line);
+  border-radius: var(--mm-radius-control);
 }
 
 .expense-payment-form {

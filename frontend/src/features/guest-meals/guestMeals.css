@@ -7,16 +7,12 @@
   gap: 12px;
 }
 
-.guest-meal-heading h1 {
-  font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
-}
-
 .guest-meal-panel {
   display: grid;
   gap: 16px;
-  padding: 18px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  padding: var(--mm-panel-padding, var(--mm-card-padding));
+  border: var(--mm-border-line);
+  border-radius: var(--mm-radius-panel);
   background: var(--background);
 }
 
@@ -81,9 +77,9 @@
 .guest-meal-card {
   display: grid;
   gap: 12px;
-  padding: 16px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  padding: var(--mm-card-padding);
+  border: var(--mm-border-line);
+  border-radius: var(--mm-radius-panel);
   background: var(--background);
 }
 
@@ -159,7 +155,7 @@
 
 @media (min-width: 40rem) {
   .guest-meal-panel {
-    padding: 24px;
+    padding: var(--mm-panel-padding, var(--mm-space-6));
   }
 
   .guest-meal-grid {

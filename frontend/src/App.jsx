@@ -1,8 +1,9 @@
 import { LoadingButton, PageLoader, TableSkeleton, TopProgress } from './components/common/feedback.jsx';
+import { AppToaster } from './components/ui/Toast.jsx';
 import { QueryClient, QueryClientProvider, useIsFetching, useQuery } from '@tanstack/react-query';
 import { BrowserRouter, Link, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { LayoutDashboard, Users, UserCheck, Utensils, ClipboardCheck, CalendarDays, Wallet, ShoppingBasket, Wrench, UserPlus, ChartColumn, Bell, Home, ReceiptText } from 'lucide-react';
+import { LayoutDashboard, Users, UserCheck, Utensils, ClipboardCheck, CalendarDays, Wallet, ShoppingBasket, Wrench, UserPlus, ChartColumn, Bell } from 'lucide-react';
 import AppShell from './layouts/AppShell.jsx';
 import ResidentShell from './layouts/ResidentShell.jsx';
 import {
@@ -15,7 +16,6 @@ import { useAuthStore } from './features/auth/authStore.js';
 import { AuthFormLayout } from './features/auth/AuthFormLayout.jsx';
 import { getApiErrorMessage } from './features/auth/errors.js';
 import './features/auth/auth.css';
-import { ResidentDashboard } from './features/dashboard/ResidentDashboard.jsx';
 import { ResidentOverviewPage } from './features/dashboard/ResidentOverviewPage.jsx';
 import { ResidentMealsPage } from './features/meals/ResidentMealsPage.jsx';
 import { ResidentAttendancePage } from './features/attendance/ResidentAttendancePage.jsx';
@@ -52,11 +52,6 @@ const ResidentManagementPage = lazy(() =>
     default: module.ResidentManagementPage,
   })),
 );
-const ResidentProfilePage = lazy(() =>
-  import('./features/residents/ResidentProfilePage.jsx').then((module) => ({
-    default: module.ResidentProfilePage,
-  })),
-);
 const MealManagementPage = lazy(() =>
   import('./features/meals/MealManagementPage.jsx').then((module) => ({
     default: module.MealManagementPage,
@@ -77,6 +72,11 @@ const PaymentsPage = lazy(() =>
     default: module.PaymentsPage,
   })),
 );
+const ResidentBillingPage = lazy(() =>
+  import('./features/payments/ResidentBillingPage.jsx').then((module) => ({
+    default: module.ResidentBillingPage,
+  })),
+);
 const ExpenseManagementPage = lazy(() =>
   import('./features/expenses/ExpenseManagementPage.jsx').then((module) => ({
     default: module.ExpenseManagementPage,
@@ -87,9 +87,19 @@ const ComplaintPage = lazy(() =>
     default: module.ComplaintPage,
   })),
 );
+const ResidentMaintenancePage = lazy(() =>
+  import('./features/complaints/ResidentMaintenancePage.jsx').then((module) => ({
+    default: module.ResidentMaintenancePage,
+  })),
+);
 const GuestMealPage = lazy(() =>
   import('./features/guest-meals/GuestMealPage.jsx').then((module) => ({
     default: module.GuestMealPage,
+  })),
+);
+const ResidentGuestMealsPage = lazy(() =>
+  import('./features/guest-meals/ResidentGuestMealsPage.jsx').then((module) => ({
+    default: module.ResidentGuestMealsPage,
   })),
 );
 const VotingPage = lazy(() =>
@@ -97,9 +107,15 @@ const VotingPage = lazy(() =>
     default: module.VotingPage,
   })),
 );
+const ResidentFoodPollsPage = lazy(() => import('./features/voting/ResidentFoodPollsPage.jsx'));
 const NotificationsPage = lazy(() =>
   import('./features/notifications/NotificationsPage.jsx').then((module) => ({
     default: module.NotificationsPage,
+  })),
+);
+const ResidentUpdatesPage = lazy(() =>
+  import('./features/notifications/ResidentUpdatesPage.jsx').then((module) => ({
+    default: module.ResidentUpdatesPage,
   })),
 );
 const AdminDashboardPage = lazy(() =>
@@ -155,7 +171,10 @@ function ProtectedRoute({ children, requiredRole }) {
 
   if (location.pathname === '/change-password') return children;
   if (location.pathname === '/app' && data.user.role === 'admin') return <Navigate to="/admin/dashboard" replace />;
-  return data.user.role === 'admin' ? <AdminShell user={data.user}>{children}</AdminShell> : <ResidentShell user={data.user} nav={residentTabs} more={residentMore}>{children}</ResidentShell>;
+  const content = <Suspense fallback={<PageLoader route inShell />}>{children}</Suspense>;
+  return data.user.role === 'admin'
+    ? <AdminShell user={data.user}>{content}</AdminShell>
+    : <ResidentShell user={data.user}>{content}</ResidentShell>;
 }
 
 const adminMenu = [
@@ -165,8 +184,6 @@ const adminMenu = [
   { section: 'Finance' }, { to: '/admin/payments', label: 'Payments & bills', icon: Wallet }, { to: '/admin/expenses', label: 'Expenses', icon: ShoppingBasket },
   { section: 'Community' }, { to: '/admin/complaints', label: 'Complaints', icon: Wrench }, { to: '/admin/notifications', label: 'Notifications', icon: Bell },
 ];
-const residentTabs = [{ to: '/app', label: 'Home', icon: Home, end: true }, { to: '/meals', label: 'Meals', icon: Utensils }, { to: '/payments', label: 'Bills', icon: ReceiptText, end: true }, { to: '/notifications', label: 'Notifications', icon: Bell }];
-const residentMore = [{ to: '/dashboard', label: 'Dashboard' }, { to: '/profile', label: 'Profile' }, { to: '/attendance', label: 'Attendance' }, { to: '/leave', label: 'Leave requests' }, { to: '/payments/history', label: 'Payment history' }, { to: '/complaints', label: 'Complaints' }, { to: '/guest-meals', label: 'Guest meals' }, { to: '/voting', label: 'Dish voting' }, { to: '/voting/feedback', label: 'Food feedback' }, { to: '/announcements', label: 'Announcements' }, { to: '/settings', label: 'Settings' }];
 
 function AdminShell({ user, children }) {
   const navigate = useNavigate();
@@ -190,6 +207,10 @@ function HomePage() {
   const isLoggingOut = useAuthStore((state) => state.isLoggingOut);
   const navigate = useNavigate();
   const [logoutError, setLogoutError] = useState('');
+
+  if (user?.role === 'resident') {
+    return <ResidentOverviewPage user={user} />;
+  }
 
   const handleLogout = async () => {
     setLogoutError('');
@@ -230,7 +251,7 @@ function HomePage() {
           Log out
         </LoadingButton>
       </header>
-      {user?.role === 'resident' ? <ResidentDashboard user={user} /> : <section className="welcome-panel">
+      <section className="welcome-panel">
         <p className="eyebrow">Your MessMate account</p>
         <h1>Welcome, {user?.fullName}</h1>
         <p className="muted-copy">
@@ -276,38 +297,7 @@ function HomePage() {
             </Link>
           </div>
         )}
-        {user?.role === 'resident' && (
-          <div className="dashboard-actions">
-            <Link className="button button-primary" to="/profile">
-              View my profile
-            </Link>
-            <Link className="button button-secondary" to="/meals">
-              View weekly menu
-            </Link>
-            <Link className="button button-secondary" to="/attendance">
-              My attendance
-            </Link>
-            <Link className="button button-secondary" to="/leave">
-              Leave applications
-            </Link>
-            <Link className="button button-secondary" to="/payments">
-              My bills
-            </Link>
-            <Link className="button button-secondary" to="/complaints">
-              Maintenance complaints
-            </Link>
-            <Link className="button button-secondary" to="/guest-meals">
-              Guest meals
-            </Link>
-            <Link className="button button-secondary" to="/voting">
-              Dish voting &amp; feedback
-            </Link>
-            <Link className="button button-secondary" to="/notifications">
-              Notifications
-            </Link>
-          </div>
-        )}
-      </section>}
+      </section>
     </main>
   );
 }
@@ -407,6 +397,8 @@ function AppRoutes() {
       />
       <Route path="/forgot-password" element={<ForgotPasswordPage />} />
       <Route path="/reset-password" element={<ResetPasswordPage />} />
+
+      {/* Resident canonical routes */}
       <Route
         path="/app"
         element={
@@ -415,6 +407,97 @@ function AppRoutes() {
           </ProtectedRoute>
         }
       />
+      <Route
+        path="/overview"
+        element={
+          <ProtectedRoute requiredRole="resident">
+            <ResidentOverviewPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/meals"
+        element={
+          <ProtectedRoute requiredRole="resident">
+            <ResidentMealsPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/attendance"
+        element={
+          <ProtectedRoute requiredRole="resident">
+            <ResidentAttendancePage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/leave"
+        element={
+          <ProtectedRoute requiredRole="resident">
+            <ResidentLeavePage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/payments"
+        element={
+          <ProtectedRoute requiredRole="resident">
+            <ResidentBillingPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/food-and-polls"
+        element={
+          <ProtectedRoute requiredRole="resident">
+            <ResidentFoodPollsPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/complaints"
+        element={
+          <ProtectedRoute requiredRole="resident">
+            <ResidentMaintenancePage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/guest-meals"
+        element={
+          <ProtectedRoute requiredRole="resident">
+            <ResidentGuestMealsPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/updates"
+        element={
+          <ProtectedRoute requiredRole="resident">
+            <ResidentUpdatesPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/settings"
+        element={
+          <ProtectedRoute requiredRole="resident">
+            <ResidentSettingsPage />
+          </ProtectedRoute>
+        }
+      />
+
+      {/* Resident legacy route redirects */}
+      <Route path="/dashboard" element={<Navigate to="/app" replace />} />
+      <Route path="/payments/history" element={<Navigate to="/payments?tab=history" replace />} />
+      <Route path="/voting" element={<Navigate to="/food-and-polls" replace />} />
+      <Route path="/voting/feedback" element={<Navigate to="/food-and-polls?tab=feedback" replace />} />
+      <Route path="/notifications" element={<Navigate to="/updates?tab=notifications" replace />} />
+      <Route path="/announcements" element={<Navigate to="/updates?tab=announcements" replace />} />
+      <Route path="/profile" element={<Navigate to="/settings?tab=profile" replace />} />
+
+      {/* Admin routes (preserved intact) */}
       <Route
         path="/admin/dashboard"
         element={
@@ -432,26 +515,10 @@ function AppRoutes() {
         }
       />
       <Route
-        path="/profile"
-        element={
-          <ProtectedRoute requiredRole="resident">
-            <ResidentProfilePage />
-          </ProtectedRoute>
-        }
-      />
-      <Route
         path="/admin/meals"
         element={
           <ProtectedRoute requiredRole="admin">
             <MealManagementPage />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/meals"
-        element={
-          <ProtectedRoute requiredRole="resident">
-            <ResidentMealsPage />
           </ProtectedRoute>
         }
       />
@@ -464,26 +531,10 @@ function AppRoutes() {
         }
       />
       <Route
-        path="/attendance"
-        element={
-          <ProtectedRoute requiredRole="resident">
-            <ResidentAttendancePage />
-          </ProtectedRoute>
-        }
-      />
-      <Route
         path="/admin/leave"
         element={
           <ProtectedRoute requiredRole="admin">
             <LeavePage />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/leave"
-        element={
-          <ProtectedRoute requiredRole="resident">
-            <ResidentLeavePage />
           </ProtectedRoute>
         }
       />
@@ -512,25 +563,9 @@ function AppRoutes() {
         }
       />
       <Route
-        path="/complaints"
-        element={
-          <ProtectedRoute requiredRole="resident">
-            <ComplaintPage />
-          </ProtectedRoute>
-        }
-      />
-      <Route
         path="/admin/guest-meals"
         element={
           <ProtectedRoute requiredRole="admin">
-            <GuestMealPage />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/guest-meals"
-        element={
-          <ProtectedRoute requiredRole="resident">
             <GuestMealPage />
           </ProtectedRoute>
         }
@@ -544,39 +579,10 @@ function AppRoutes() {
         }
       />
       <Route
-        path="/voting"
-        element={
-          <ProtectedRoute requiredRole="resident">
-            <VotingPage />
-          </ProtectedRoute>
-        }
-      />
-      <Route
         path="/admin/notifications"
         element={
           <ProtectedRoute requiredRole="admin">
             <NotificationsPage />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/notifications"
-        element={
-          <ProtectedRoute requiredRole="resident">
-            <NotificationsPage />
-          </ProtectedRoute>
-        }
-      />
-      <Route path="/announcements" element={<ProtectedRoute requiredRole="resident"><NotificationsPage announcementsOnly /></ProtectedRoute>} />
-      <Route path="/settings" element={<ProtectedRoute requiredRole="resident"><ResidentSettingsPage /></ProtectedRoute>} />
-      <Route path="/dashboard" element={<ProtectedRoute requiredRole="resident"><ResidentOverviewPage /></ProtectedRoute>} />
-      <Route path="/payments/history" element={<ProtectedRoute requiredRole="resident"><PaymentsPage /></ProtectedRoute>} />
-      <Route path="/voting/feedback" element={<ProtectedRoute requiredRole="resident"><VotingPage /></ProtectedRoute>} />
-      <Route
-        path="/payments"
-        element={
-          <ProtectedRoute requiredRole="resident">
-            <PaymentsPage />
           </ProtectedRoute>
         }
       />
@@ -608,6 +614,7 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <BackgroundProgress />
+      <AppToaster />
       <BrowserRouter>
         <AppRoutes />
       </BrowserRouter>

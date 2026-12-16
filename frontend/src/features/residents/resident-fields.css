@@ -1,0 +1,20 @@
+.resident-contact-fields {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  margin: 0;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.resident-contact-fields legend {
+  padding-inline: 5px;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+@media (min-width: 64rem) {
+  .resident-form .resident-contact-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

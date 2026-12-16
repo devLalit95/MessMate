@@ -1,0 +1,158 @@
+.resident-page-heading {
+  display: grid;
+  gap: 16px;
+  align-items: start;
+}
+
+.resident-form {
+  display: grid;
+  gap: 18px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+}
+
+.resident-form-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.resident-form-heading h2 {
+  margin-top: 4px;
+  font-size: 1.25rem;
+}
+
+.resident-form-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.resident-filters {
+  display: grid;
+  gap: 12px;
+  align-items: end;
+}
+
+.resident-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.resident-list-card {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+}
+
+.resident-list-main {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.resident-list-main > p {
+  color: var(--muted-foreground);
+}
+
+.resident-list-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.resident-list-title h2 {
+  font-size: 1.05rem;
+}
+
+.resident-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 10px 0 0;
+}
+
+.resident-details > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.resident-details dt {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+.resident-details dd {
+  margin: 2px 0 0;
+  color: var(--foreground);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.pagination {
+  display: grid;
+  gap: 12px;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.pagination > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+@media (min-width: 40rem) {
+  .resident-page-heading {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .resident-form {
+    padding: 24px;
+  }
+
+  .resident-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .resident-contact-fields legend {
+    grid-column: 1 / -1;
+  }
+
+  .resident-filters {
+    grid-template-columns: minmax(0, 1fr) minmax(180px, 0.5fr) auto;
+  }
+
+  .resident-list-card {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    padding: 20px;
+  }
+
+  .resident-details {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .resident-actions {
+    justify-content: flex-end;
+  }
+
+  .pagination {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+
+}

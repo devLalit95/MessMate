@@ -37,8 +37,8 @@ export function TopProgress() {
   return <div className="mm-topprogress" role="progressbar" aria-label="Updating page"><span /></div>
 }
 
-export function PageLoader({ label = 'Setting the table…', route = false }) {
-  return <main className="mm-pageloader">
+export function PageLoader({ label = 'Setting the table…', route = false, inShell = false }) {
+  return <main className="mm-pageloader" data-in-shell={inShell || undefined}>
     {route && <TopProgress />}
     <span className="mm-pageloader-brand">MessMate</span>
     <span className="mm-plate-loader" aria-hidden="true">

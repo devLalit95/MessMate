@@ -8,7 +8,7 @@ export default function BillCard({ bill, footer }) {
     <div className="mm-card">
       <div className="flex items-start justify-between gap-2">
         <div>
-          <h3 className="font-serif text-lg font-semibold">{bill.periodLabel} bill</h3>
+          <h3 className="text-[15px] font-semibold text-foreground">{bill.periodLabel} bill</h3>
           <span className="mm-label">Due {bill.dueLabel}{bill.room ? ` · Room ${bill.room}` : ''}</span>
         </div>
         <StatusBadge status={bill.status} />

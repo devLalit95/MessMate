@@ -20,28 +20,8 @@
   gap: 8px;
 }
 
-.complaint-heading h1 {
-  font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
-}
-
 .complaint-heading .field {
   width: min(100%, 14rem);
-}
-
-.complaint-heading .field select,
-.complaint-form .field select,
-.complaint-form .field textarea,
-.complaint-admin-form .field select,
-.complaint-admin-form .field input,
-.complaint-admin-form .field textarea,
-.complaint-feedback-form .field textarea {
-  width: 100%;
-  min-height: 44px;
-  padding: 9px 11px;
-  border: 1px solid var(--input);
-  border-radius: calc(var(--radius) - 0.25rem);
-  color: var(--foreground);
-  background: var(--background);
 }
 
 .complaint-form,
@@ -51,9 +31,9 @@
 }
 
 .complaint-form {
-  padding: 18px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  padding: var(--mm-panel-padding, var(--mm-card-padding));
+  border: var(--mm-border-line);
+  border-radius: var(--mm-radius-panel);
   background: var(--background);
 }
 
@@ -71,13 +51,9 @@
   grid-column: 1 / -1;
 }
 
-.complaint-form .field textarea,
-.complaint-admin-form .field textarea,
-.complaint-feedback-form .field textarea {
-  resize: vertical;
-}
-
 .complaint-images input {
+  min-inline-size: 0;
+  max-inline-size: 100%;
   padding: 7px;
   border: 1px solid var(--input);
   border-radius: calc(var(--radius) - 0.25rem);
@@ -96,9 +72,9 @@
 .complaint-card {
   display: grid;
   gap: 14px;
-  padding: 16px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  padding: var(--mm-card-padding);
+  border: var(--mm-border-line);
+  border-radius: var(--mm-radius-panel);
   background: var(--background);
 }
 

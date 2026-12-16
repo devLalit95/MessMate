@@ -1,15 +1,23 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { addDays, format, getDay, isSameDay, startOfMonth, isWithinInterval } from 'date-fns'
 import { Star } from 'lucide-react'
 import StatusBadge from '../common/StatusBadge'
 import { Avatar, InfoRow, Tag } from '../common/data'
 
 export function StarRating({ value = 0, onChange, readOnly, size = 26, label = 'Rating' }) {
+  const name = useId()
   return (
-    <div className="mm-stars" role={readOnly ? 'img' : 'radiogroup'} aria-label={`${label}: ${value} of 5`}>
-      {[1, 2, 3, 4, 5].map((n) => (
-        <button key={n} type="button" data-on={n <= value} disabled={readOnly} aria-label={`${n} star${n > 1 ? 's' : ''}`} onClick={() => onChange?.(n)}>
-          <Star size={size} fill={n <= value ? 'currentColor' : 'none'} /></button>))}
+    <div className="mm-stars" role={readOnly ? 'img' : 'radiogroup'} aria-label={readOnly ? `${label}: ${value} of 5` : label}>
+      {[1, 2, 3, 4, 5].map((n) => {
+        const star = <Star size={size} fill={n <= value ? 'currentColor' : 'none'} aria-hidden="true" />
+        return readOnly ? <span key={n} data-on={n <= value}>{star}</span> : (
+          <label key={n} data-on={n <= value}>
+            <input className="sr-only" type="radio" name={name} value={n} checked={n === value}
+              aria-label={`${n} star${n > 1 ? 's' : ''}`} onChange={() => onChange?.(n)} />
+            {star}
+          </label>
+        )
+      })}
     </div>
   )
 }

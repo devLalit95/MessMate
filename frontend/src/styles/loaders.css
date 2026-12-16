@@ -59,6 +59,7 @@
   background: var(--mm-background);
   text-align: center;
 }
+.mm-pageloader[data-in-shell] { min-height: min(50dvh, 360px); }
 .mm-pageloader-brand { font: 600 28px var(--mm-font-serif); }
 .mm-pageloader-label { color: var(--mm-muted-foreground); font-size: 14px; }
 .mm-plate-loader {
